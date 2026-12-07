@@ -119,7 +119,8 @@ Lassen Sie die Seitenleiste offen, bis das Dokument fertig ist; der Bericht samm
 3. **„2. Setzen“.** Berechnet die Trennungen, schreibt sie in einem Durchgang, prüft sie am neuen PDF
    und nimmt Abweichungen selbst zurück. Zwei Zahlen gehören zusammen:
    - „Abdeckung dort … %“: gesetzte von möglichen Strichen in den nachgerechneten Zeilen. Das ist
-     Kriterium 3; bestanden ab 95 %.
+     Kriterium 3; bestanden ab 95 %. Mehr als 100 % gibt es nicht: Setzt ein Absatz mehr Striche, als
+     ohne Sicherheitsabstand am Zeilenende stünden, zählt er trotzdem nur bis zu dieser Zahl.
    - „Nachgerechnet: X von Y Zeilen im PDF“: wie viel des Dokuments das überhaupt betrifft. Diese
      Zahl wird nur berichtet und entscheidet nicht über das Bestehen. Notieren Sie sie trotzdem: Sie
      zeigt, wo die nächste Runde ansetzen muss.

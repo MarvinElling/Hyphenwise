@@ -179,11 +179,13 @@
       for (const x of live) {
         const match = align.get("k" + x.key);
         fin.hyphens += x.kept.length;
-        if (!match) { fin.unmatched++; continue; }
+        // Nicht wiedergefunden: zählt nicht als bestätigt, auch wenn Export 2 ihn noch bestätigt hatte
+        if (!match) { fin.unmatched++; x.verified = 0; continue; }
         const mid = midLine(x.kept, match).length;
         fin.midLine += mid;
         fin.loneFragment += loneFragments(x.text, x.kept, match);
         fin.hyphensVerified += x.kept.length - mid;
+        x.verified = x.kept.length - mid;
         countPages(fin.pages, x.kept, match);
       }
       return fin;
@@ -198,6 +200,7 @@
         ideal: 0, userShyLineEnds: 0, noWidth: { count: 0, fonts: {} }, failed: [], hyphensPlanned: 0, warnings: [],
       };
       let left0 = null;
+      let planned = [];
       try {
         const pre = await hasLeftovers();
         left0 = pre.left;
@@ -216,7 +219,7 @@
         rep.stage = "planen";
         log("Planen …");
         const tPlan = clock();
-        const planned = planAll(rep, snap, first.pdf);
+        planned = planAll(rep, snap, first.pdf);
         rep.planMs = Math.round(clock() - tPlan);
         rep.paragraphsPlanned = planned.length;
         rep.hyphensPlanned = planned.reduce((s, x) => s + x.plan.hyphens.length, 0);
@@ -251,6 +254,7 @@
           const ids = applied.ids[x.key];
           for (const h of v.drop) dropIds.push(ids[x.plan.hyphens.indexOf(h)]);
           x.kept = v.keep;
+          x.verified = v.keep.length;
           if (match) countPages(pages, x.kept, match);
         }
         rep.verify = v2;
@@ -269,12 +273,12 @@
       } catch (e) {
         rep.error = errText(e);
       } finally {
-        await finishSet(rep, start, t0, left0);
+        await finishSet(rep, start, t0, left0, planned);
       }
       return rep;
     }
 
-    async function finishSet(rep, start, t0, left0) {
+    async function finishSet(rep, start, t0, left0, planned) {
       try {
         const left1 = await call("countLeftovers");
         rep.rangesNow = left1.ranges;
@@ -284,8 +288,12 @@
         rep.leftoverError = errText(e);
       }
       const f = rep.final;
-      const verified = f ? f.hyphensVerified : 0;
       state.setHyphens = f ? f.hyphens : 0;
+      // Die Idealzahl ist der Umbruch ohne Sicherheitsabstand, kein Höchstwert: Mit Abstand können in einem
+      // Absatz auch mehr Zeilen an einem Strich enden. Jeder Absatz zählt darum höchstens mit seiner
+      // Idealzahl, die Abdeckung misst nur Verluste und bleibt bei höchstens 100 %.
+      const verified = f ? planned.reduce((s, x) => s + Math.min(x.verified || 0, x.plan.ideal), 0) : 0;
+      rep.idealCounted = verified;
       // Abdeckung (a): nur nachgerechnete Absätze; (b): hochgerechnet auf alle zugeordneten Fließtextzeilen
       rep.coverage = rep.ideal ? Math.round((1000 * verified) / rep.ideal) / 10 : null;
       const scale = rep.linesPassedGate ? (rep.linesPassedGate + rep.linesNotPlanned) / rep.linesPassedGate : null;

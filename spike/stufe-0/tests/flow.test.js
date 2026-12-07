@@ -148,6 +148,30 @@ test("Ein abweichender Export führt zur Rücknahme statt zu falschen Strichen",
   assert.strictEqual(rep.rangesNow, 0);
 });
 
+test("Nach einer Rücknahme zählt nur, was Export 3 bestätigt (Abdeckung)", async () => {
+  const server = fakeServer();
+  // Export 2 bestätigt alles, die Prüfung verwirft aber einen Strich; Export 3 zeigt dann keinen Strich mehr
+  const realExport = server.exportPdf;
+  let n = 0;
+  server.exportPdf = async () => (n++ === 2 ? { base64: pdf("0-plain.pdf"), bytes: 1, ms: 1 } : realExport());
+  let first = true;
+  const Planner = Object.assign({}, libs.Planner, {
+    verify(plan, match) {
+      const v = libs.Planner.verify(plan, match);
+      if (first && v.keep.length) { first = false; return Object.assign({}, v, { keep: v.keep.slice(1), drop: v.drop.concat(v.keep[0]) }); }
+      return v;
+    },
+  });
+  const rep = await F.createFlow(server, Object.assign({}, libs, { Planner })).runSet();
+  assert.strictEqual(rep.rollback.removed, 1);
+  assert.strictEqual(rep.exports, 3);
+  assert.strictEqual(rep.final.unmatched, 15);
+  assert.strictEqual(rep.final.hyphensVerified, 0);
+  assert.strictEqual(rep.idealCounted, 0); // keine Bestätigung aus Export 2 übernehmen
+  assert.strictEqual(rep.coverage, 0);
+  assert.strictEqual(rep.ok, false);
+});
+
 test("Fehler nach dem Schreiben: Schritt, Fehler und verbliebene Striche stehen im Bericht", async () => {
   const server = fakeServer();
   const realExport = server.exportPdf;
