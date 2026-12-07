@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "6d38cfcb04af70a57607bd8f698938755f1b68b3",
+    "node_id": "C_kwDOA3rOD9oAKDZkMzhjZmNiMDRhZjcwYTU3NjA3YmQ4ZjY5ODkzODc1NWYxYjY4YjM",
+    "commit": {
+      "author": {
+        "name": "Arthur Rosendahl",
+        "email": "arthur.rosendahl@scilifelab.uu.se",
+        "date": "2025-02-20T21:37:47Z"
+      },
+      "committer": {
+        "name": "Arthur Rosendahl",
+        "email": "arthur.rosendahl@scilifelab.uu.se",
+        "date": "2025-02-20T21:37:47Z"
+      },
+      "message": "Major update to German patterns\n  [de-1996] [de-1901] [de-ch-1901]\nThis brings them in line with the latest release\nof dehyph-exptl (v1.0 2024-02-28).",
+      "tree": {
+        "sha": "5fab189603f2bb20fbb3255dc93e54f602b1ce68",
+        "url": "https://api.github.com/repos/hyphenation/tex-hyphen/git/trees/5fab189603f2bb20fbb3255dc93e54f602b1ce68"
+      },
+      "url": "https://api.github.com/repos/hyphenation/tex-hyphen/git/commits/6d38cfcb04af70a57607bd8f698938755f1b68b3",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAAZcAAAAHc3NoLXJzYQAAAAMBAAEAAAGBAPhcgZcvao2a6vpCK4naZR\nbGsX3Khpq7ygXj8WA0rz5mxZDsnesyCoBbdmrihBd64pxXRMCyOpMirU0PU35BIdnV1ZS5\nkqy70nxijsFtMwpHss+oIBG/DKaIkuA9LY+iO5/GIcv8msC96lleQJu38CNqEjnS9/M//0\nrLNCmfuqGPe9EWHNEuMG3ugm5bMc9T9qmNuyjodcz7CdZzc9MHMfIkfvTPUPVZFj7X/L+i\nEpQLJveKquJBL+q5inoWx/qf4/dPDZ8o3ANxtgwPl9/VXanbbjzw5fAd6yy/4mMWDbcYXA\nQKMukn2HwCTtJwXyYiz9Q87BgsIgetPBAKG4hKy9CFCShkGHD0c5p8oFVy22I1Ah51VFu5\nOL60uCnyCe+F6ZkYHDbC/k/1u7HFfmgqCK7qgfac/PxtrCdWOAJKWW7Ur0/cyTvbXiVWto\nMjaA+uppAARtSgBgN/XqKNBUulqM+ln2ZB48N90ur8CBLxnSDHiAJtcWlFM/tuLl4c0uUu\n/wAAAANnaXQAAAAAAAAABnNoYTUxMgAAAZQAAAAMcnNhLXNoYTItNTEyAAABgNbzEFZM+1\nTsY0w4t7dmWKi875VOUW166SHqYZTlcNyVqEmBA2mUVJSkpdV7vp9tdDqAVXKpLRFGDQFQ\nzBEbfw0dKoZj30s/jf/EolSCg4vH/Q25Nq+TzTWyYxGoOMN7EpAK6Lp6+FZddzq6uyy23V\n/AAFLrYQpHMfrkvMXMCEnygzCrW76kuy+jgMfhMfEfuITrQnptG2Cu3GhJvg0KXxyJLofe\n67IMg4fV/FPkLyC1+Zr/t0yzj+abg8Imk3qs9InEgapBqwjKnKE8M/mhzFtp/SUIRLyZZc\nKhZlU73kxpWoN1xdlL6SIv4s3ieD3f0wqKv+q1/eE+GJDjp50KIv4WBewKRiEnc+fIa5cp\nyudS2cBLLKhuXpdqgaVNbuNxfsIawXTSghN7pr4lBmhOLKBcB34RRpwmducMfUBeImo3dB\nfqvacyFoVsmkwaIiOWghtnIYtaA/UtHUSED3aNwJkIfkn1n/J36t9Bf4xWso3KZirfCDdA\nTG8hsGWnUGlOTA==\n-----END SSH SIGNATURE-----",
+        "payload": "tree 5fab189603f2bb20fbb3255dc93e54f602b1ce68\nparent 972d33098142dbb02a03d034a6bb9c1fdb3e21b1\nauthor Arthur Rosendahl <arthur.rosendahl@scilifelab.uu.se> 1740087467 +0100\ncommitter Arthur Rosendahl <arthur.rosendahl@scilifelab.uu.se> 1740087467 +0100\n\nMajor update to German patterns\n  [de-1996] [de-1901] [de-ch-1901]\nThis brings them in line with the latest release\nof dehyph-exptl (v1.0 2024-02-28).\n",
+        "verified_at": "2025-02-20T21:44:21Z"
+      }
+    },
+    "url": "https://api.github.com/repos/hyphenation/tex-hyphen/commits/6d38cfcb04af70a57607bd8f698938755f1b68b3",
+    "html_url": "https://github.com/hyphenation/tex-hyphen/commit/6d38cfcb04af70a57607bd8f698938755f1b68b3",
+    "comments_url": "https://api.github.com/repos/hyphenation/tex-hyphen/commits/6d38cfcb04af70a57607bd8f698938755f1b68b3/comments",
+    "author": {
+      "login": "reutenauer",
+      "id": 60508,
+      "node_id": "MDQ6VXNlcjYwNTA4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/60508?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/reutenauer",
+      "html_url": "https://github.com/reutenauer",
+      "followers_url": "https://api.github.com/users/reutenauer/followers",
+      "following_url": "https://api.github.com/users/reutenauer/following{/other_user}",
+      "gists_url": "https://api.github.com/users/reutenauer/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/reutenauer/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/reutenauer/subscriptions",
+      "organizations_url": "https://api.github.com/users/reutenauer/orgs",
+      "repos_url": "https://api.github.com/users/reutenauer/repos",
+      "events_url": "https://api.github.com/users/reutenauer/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/reutenauer/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "reutenauer",
+      "id": 60508,
+      "node_id": "MDQ6VXNlcjYwNTA4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/60508?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/reutenauer",
+      "html_url": "https://github.com/reutenauer",
+      "followers_url": "https://api.github.com/users/reutenauer/followers",
+      "following_url": "https://api.github.com/users/reutenauer/following{/other_user}",
+      "gists_url": "https://api.github.com/users/reutenauer/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/reutenauer/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/reutenauer/subscriptions",
+      "organizations_url": "https://api.github.com/users/reutenauer/orgs",
+      "repos_url": "https://api.github.com/users/reutenauer/repos",
+      "events_url": "https://api.github.com/users/reutenauer/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/reutenauer/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "972d33098142dbb02a03d034a6bb9c1fdb3e21b1",
+        "url": "https://api.github.com/repos/hyphenation/tex-hyphen/commits/972d33098142dbb02a03d034a6bb9c1fdb3e21b1",
+        "html_url": "https://github.com/hyphenation/tex-hyphen/commit/972d33098142dbb02a03d034a6bb9c1fdb3e21b1"
+      }
+    ]
+  }
+]

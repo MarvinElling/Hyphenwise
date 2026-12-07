@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  body { font: 13px Arial, sans-serif; margin: 12px; color: #202124; }
+  h3 { margin: 0 0 8px; }
+  button { display: block; width: 100%; margin: 6px 0; padding: 8px; font: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  .note { background: #fef7e0; padding: 8px; border-radius: 4px; }
+  .ok { color: #137333; font-weight: bold; }
+  .bad { color: #c5221f; font-weight: bold; }
+  #log { white-space: pre-wrap; font-size: 12px; margin: 8px 0; }
+  textarea { width: 100%; height: 160px; font: 11px monospace; box-sizing: border-box; }
+  details { margin: 8px 0; }
+</style>
+</head>
+<body>
+<h3>Hyphenwise – Stufe 0</h3>
+<p style="font-size:11px;margin-top:-4px">Stand __BUILD__</p>
+<p class="note">Nur in einer Kopie verwenden. Der Bericht enthält keine Dokumenttexte, nur Zahlen, Statusangaben, Absatz- und Seitennummern und Schriftnamen. Bildschirmfotos zeigen dagegen Text.</p>
+<button id="gate">1. Grundprüfung</button>
+<button id="set">2. Setzen</button>
+<button id="remove">3. Entfernen</button>
+<details>
+  <summary>Weitere Messungen</summary>
+  <button id="bench100">Benannte Bereiche: 100</button>
+  <button id="bench1000">Benannte Bereiche: 1000</button>
+  <button id="sleep">Zeitgrenze prüfen (45 Sekunden)</button>
+</details>
+<div id="status"></div>
+<div id="log"></div>
+<h4>Bericht</h4>
+<textarea id="report" readonly></textarea>
+<button id="copy">Bericht kopieren</button>
+<p style="font-size:11px">Falls Kopieren nicht klappt: ins Berichtsfeld klicken, Strg+A, dann Strg+C.</p>
+<!--LIBS-->
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  // google.script.run als Promise: server.name(args) ruft die gleichnamige Funktion in Code.gs auf
+  const server = new Proxy({}, {
+    get: (_, name) => (...args) => new Promise((resolve, reject) => {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+    }),
+  });
+  const logLine = (msg) => { $("log").textContent += msg + "\n"; };
+  const flow = HyphenwiseFlow.createFlow(server, {
+    Core: HyphenwiseCore, Patterns: HyphenwisePatternsDe1996, Pdf: HyphenwisePdf, Align: HyphenwiseAlign,
+    Layout: HyphenwiseLayout, Planner: HyphenwisePlanner, inflate: HyphenwiseFlow.browserInflate,
+  }, { log: logLine });
+  const report = { tool: "hyphenwise-stufe-0", build: "__BUILD__", patterns: HyphenwisePatternsDe1996.source, runs: [] };
+  const buttons = ["gate", "set", "remove", "bench100", "bench1000", "sleep"];
+
+  const pct = (x) => (x === null || x === undefined ? "–" : x + " %");
+
+  function summary(r) {
+    if (r.error && r.run !== "zeitgrenze") {
+      return "Fehler" + (r.stage && r.stage !== "start" ? " im Schritt „" + r.stage + "“" : "") + ": " + r.error +
+        (r.rangesNow ? " Im Dokument stehen " + r.rangesNow + " gesetzte Striche: bitte „3. Entfernen“ drücken." : "");
+    }
+    if (r.run === "grundpruefung") return r.ok ? "Grundprüfung bestanden." : "Grundprüfung nicht bestanden" + (r.reason ? " (" + r.reason + ")" : "") + ".";
+    if (r.run === "setzen") {
+      const seen = " Nachgerechnet: " + (r.linesPassedGate || 0) + " von " + r.linesTotal + " Zeilen im PDF.";
+      if (!r.hyphensPlanned) return "Nichts zu setzen." + seen;
+      const f = r.final;
+      const v = r.verify;
+      return (r.ok ? "Gesetzt: " : "Gesetzt, aber mit Auffälligkeiten: ") + f.hyphens + " Striche auf " + r.pages + " Seiten in " +
+        Math.round(r.totalMs / 100) / 10 + " s. Zurückgenommen: " + v.drop + ". Im neuen PDF nicht gefunden: " + v.unmatched +
+        " Absätze. Mitten in der Zeile: " + f.midLine + ". Wortteil allein: " + f.loneFragment + "." +
+        (Object.keys(f.pages || {}).length ? " Striche auf den Seiten: " + Object.keys(f.pages).join(", ") + "." : "") + seen +
+        " Abdeckung dort " + pct(r.coverage) + ", geschätzt für alle zugeordneten Absätze " + pct(r.coverageEstimate) + "." +
+        (r.noWidth.count ? " Ohne bekannte Strichbreite: " + r.noWidth.count + " Trennstellen." : "") +
+        (r.rollbackIncomplete ? " Rücknahme unvollständig!" : "") +
+        (r.warnings.length ? " Hinweise: " + r.warnings.join(", ") + "." : "");
+    }
+    if (r.run === "entfernen") {
+      const same = r.identical === true ? "ja" : r.identical === false ? "nein" : "nicht prüfbar";
+      return "Entfernt: " + r.removed + (r.expected ? " von " + r.expected + " gesetzten" : " (vorher nichts gesetzt)") + ". Text zeichengleich: " + same + "." +
+        (r.notHyphen ? " Markierungen ohne ihr Zeichen: " + r.notHyphen + "." : "") + (r.tabChanged ? " Achtung: anderer Tab als beim Setzen." : "");
+    }
+    if (r.run === "bereiche") return r.n + " Bereiche: anlegen " + r.addMs + " ms, lesen " + r.getMs + " ms, löschen " + r.removeMs + " ms.";
+    if (r.run === "zeitgrenze") return r.ok ? "45 Sekunden gingen durch (" + r.callMs + " ms)." : "Abbruch nach " + r.callMs + " ms: " + r.error;
+    return "";
+  }
+
+  async function runButton(id, fn) {
+    buttons.forEach((b) => { $(b).disabled = true; });
+    $("log").textContent = "";
+    $("status").textContent = "Läuft …";
+    $("status").className = "";
+    let r;
+    try {
+      r = await fn();
+    } catch (e) {
+      r = { run: id, ok: false, error: String((e && e.message) || e) };
+    }
+    r.at = new Date().toISOString();
+    report.runs.push(r);
+    $("report").value = JSON.stringify(report, null, 1);
+    $("status").textContent = summary(r);
+    $("status").className = r.ok === true ? "ok" : r.ok === null ? "" : "bad";
+    buttons.forEach((b) => { $(b).disabled = false; });
+  }
+
+  $("gate").onclick = () => runButton("grundpruefung", flow.runGate);
+  $("set").onclick = () => runButton("setzen", flow.runSet);
+  $("remove").onclick = () => runButton("entfernen", flow.runRemove);
+  $("bench100").onclick = () => runButton("bereiche", () => flow.runBench(100));
+  $("bench1000").onclick = () => runButton("bereiche", () => flow.runBench(1000));
+  $("sleep").onclick = () => runButton("zeitgrenze", () => flow.runSleep(45));
+  $("copy").onclick = async () => {
+    const area = $("report");
+    try { await navigator.clipboard.writeText(area.value); }
+    catch (e) { area.select(); document.execCommand("copy"); }
+  };
+})();
+</script>
+</body>
+</html>
