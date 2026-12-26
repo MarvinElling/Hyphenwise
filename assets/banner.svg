@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140" viewBox="0 0 220 140" role="img" aria-label="Hyphenwise">
+  <rect width="220" height="140" fill="#123d3b"/>
+  <g stroke="#39847b" stroke-width="2" fill="none">
+    <path d="M-12 8h95M-12 17h60M-12 26h76M-12 35h46M146 104h96M163 113h79M142 122h100M117 131h125"/>
+  </g>
+  <g transform="translate(78 8) scale(.5)">
+    <path fill="#fffff4" d="M30 30h16v68H30zm52 0h16v68H82z"/>
+    <path fill="#bcf58a" d="M51 56h26v16H51z"/>
+  </g>
+  <text x="110" y="94" fill="#fffff4" text-anchor="middle" font-family="DejaVu Sans" font-size="26" font-weight="700" letter-spacing="-1">Hyphenwise</text>
+</svg>

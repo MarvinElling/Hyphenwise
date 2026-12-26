@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Silbentrennung für Google Docs · Hyphenwise</title>
+<meta name="description" content="Trennstellen für Deutsch, US-Englisch und britisches Englisch kostenlos im Browser prüfen. Vorschau auf das quelloffene Add-on für Google Docs.">
+<link rel="canonical" href="https://marvinelling.github.io/Hyphenwise/">
+<link rel="alternate" hreflang="de" href="https://marvinelling.github.io/Hyphenwise/">
+<link rel="alternate" hreflang="en" href="https://marvinelling.github.io/Hyphenwise/index-en.html">
+<link rel="icon" href="assets/icon-48.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><img src="assets/icon-48.png" width="38" height="38" alt="">Hyphenwise</a>
+<nav aria-label="Navigation"><a href="help.html">Hilfe</a><a href="https://github.com/MarvinElling/Hyphenwise">GitHub</a>
+<a href="index-en.html" lang="en">English</a></nav>
+</header><main><div class="intro">
+<section>
+<p class="eyebrow">Silbentrennung für Google Docs · Open Source</p>
+<h1>Kleinere Lücken im Blocksatz</h1>
+<p class="lead">Hyphenwise findet passende Trennstellen für Deutsch und Englisch und prüft die Zeilenenden im PDF. Dein Original bleibt unverändert.</p>
+<a class="action" href="#guide">So funktioniert es</a>
+<p class="small">Die Wortprobe ist kostenlos und ohne Anmeldung nutzbar. Das Add-on wird derzeit privat getestet.</p>
+</section>
+<div class="try">
+<p id="fallback">Für die lokale Wortprobe JavaScript aktivieren.</p>
+<form id="demo" hidden autocomplete="off">
+<label for="language">Sprache des Wortes</label>
+<select id="language"><option value="de-DE" selected>Deutsch</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select>
+<label for="word">Ein Wort ausprobieren</label>
+<input id="word" value="Schifffahrt" maxlength="128" spellcheck="false" autocapitalize="off" autocomplete="off">
+<button type="submit">Trennstellen anzeigen</button>
+<div role="status" aria-live="polite" aria-atomic="true"><span id="marked"></span><p id="note"></p></div>
+</form>
+<p class="hint">Diese Wortprobe läuft lokal. Im Dokument entscheiden zusätzlich der Kontext und der freie Platz am Zeilenende.</p>
+</div></div>
+<section id="guide" class="guide"><h2>So funktioniert der Satz in Docs</h2><div class="steps"><section><h3>1. Private Kopie erstellen</h3><p>Wähle das Dokument in Hyphenwise aus. Das Add-on legt eine separate Kopie in deiner Ablage an. Öffne Hyphenwise in dieser Kopie.</p></section><section><h3>2. Trennstellen prüfen</h3><p>Wähle die Sprache und starte die Vorprüfung. Ein Klick in der Wortvorschau schützt den Begriff im ganzen Text. Prüfe danach erneut.</p></section><section><h3>3. Geprüftes PDF sichern</h3><p>Bestätige die Änderungen. Lade das geprüfte PDF herunter oder speichere es privat in Drive. Entferne die Trennungen, bevor du weiterarbeitest.</p></section></div></section>
+<details><summary>Welche Dokumente eignen sich?</summary><p>Fließtext in einem Dokument mit einem Tab, einer Spalte und Seitenformat. Wähle Deutsch, US-Englisch oder britisches Englisch für das ganze Dokument. Unklare Stellen werden übersprungen. Mehr dazu unter <a href="help.html">Hilfe</a>.</p></details>
+<details><summary>Warum eine Kopie?</summary><p>Die Bindestriche bleiben als Zeichen im Text und können die Suche, das Kopieren und das Vorlesen beeinflussen. Hyphenwise eignet sich für die fertige Ausgabe eines Textes. Spätere Änderungen am Original gelangen nicht in die Kopie.</p></details>
+<details><summary>Kann ich mitmachen?</summary><p>Ja. Die Anwendung ist kostenlos und der eigene Code steht unter der MIT-Lizenz. Für die Sprachdaten gelten die jeweiligen Lizenzen. <a href="https://github.com/MarvinElling/Hyphenwise">Zum Projekt</a></p></details>
+<script src="words.js"></script><script src="app.js"></script></main>
+<footer><span>Hyphenwise · Kostenlos · Open Source</span>
+<nav aria-label="Rechtliches"><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzung</a><a href="notices.txt">Lizenzen</a></nav>
+</footer></body></html>

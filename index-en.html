@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hyphenation for Google Docs · Hyphenwise</title>
+<meta name="description" content="Try free German, US and UK English hyphenation in your browser and preview the open-source add-on for Google Docs.">
+<link rel="canonical" href="https://marvinelling.github.io/Hyphenwise/index-en.html">
+<link rel="alternate" hreflang="de" href="https://marvinelling.github.io/Hyphenwise/">
+<link rel="alternate" hreflang="en" href="https://marvinelling.github.io/Hyphenwise/index-en.html">
+<link rel="icon" href="assets/icon-48.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="logo" href="index-en.html"><img src="assets/icon-48.png" width="38" height="38" alt="">Hyphenwise</a>
+<nav aria-label="Navigation"><a href="help-en.html">Support</a><a href="https://github.com/MarvinElling/Hyphenwise">GitHub</a>
+<a href="index.html" lang="de">Deutsch</a></nav>
+</header><main><div class="intro">
+<section>
+<p class="eyebrow">Hyphenation for Google Docs · Open Source</p>
+<h1>Less space between words</h1>
+<p class="lead">Hyphenwise finds line breaks for German and English, then verifies them in the PDF. Your original stays unchanged.</p>
+<a class="action" href="#guide">How it works</a>
+<p class="small">The free word demo needs no sign-in. The add-on is currently in private testing.</p>
+</section>
+<div class="try">
+<p id="fallback">Enable JavaScript for the local demo.</p>
+<form id="demo" hidden autocomplete="off">
+<label for="language">Language</label>
+<select id="language"><option value="de-DE">German</option><option value="en-US" selected>English (US)</option><option value="en-GB">English (UK)</option></select>
+<label for="word">Try a word</label>
+<input id="word" value="universities" maxlength="128" spellcheck="false" autocapitalize="off" autocomplete="off">
+<button type="submit">Show break points</button>
+<div role="status" aria-live="polite" aria-atomic="true"><span id="marked"></span><p id="note"></p></div>
+</form>
+<p class="hint">This demo runs locally. In documents, context and the space left on each line also affect the result.</p>
+</div></div>
+<section id="guide" class="guide"><h2>How it works in Docs</h2><div class="steps"><section><h3>1. Make a private copy</h3><p>Select the document in Hyphenwise. The add-on creates a separate copy in My Drive. Open Hyphenwise in that copy.</p></section><section><h3>2. Review the plan</h3><p>Choose the language and check the document. Click a suggested break to protect that word throughout your text. Check again after changes.</p></section><section><h3>3. Save the verified PDF</h3><p>Confirm the changes. Download the checked PDF or save it privately in Drive. Remove the breaks before editing further.</p></section></div></section>
+<details><summary>Which documents are supported?</summary><p>Use body text in a single tab, in Pages mode, with one column. Select German, US or UK English for the entire document. Uncertain passages are skipped. Read more in <a href="help-en.html">Support</a>.</p></details>
+<details><summary>Why a copy?</summary><p>The hyphens are real characters and can affect search, copying and screen readers. Use Hyphenwise for final output. Later changes to the original are not synced to the copy.</p></details>
+<details><summary>Can I contribute?</summary><p>Yes. The tool is free and the project code is MIT licensed. Language data has separate licenses. <a href="https://github.com/MarvinElling/Hyphenwise">Project repository</a></p></details>
+<script src="words.js"></script><script src="app.js"></script></main>
+<footer><span>Hyphenwise · Free · Open Source</span>
+<nav aria-label="Policies"><a href="privacy-en.html">Privacy</a><a href="terms-en.html">Terms of service</a><a href="notices.txt">Licenses</a></nav>
+</footer></body></html>
