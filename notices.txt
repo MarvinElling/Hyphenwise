@@ -156,10 +156,11 @@ Princeton University and LICENSEE agrees to preserve same.
 ## City and personal names
 
 The selection of city names in src/names.js is adapted from [GeoNames](https://www.geonames.org/),
-cities15000 and cities500 (DE, AT, CH, LI, LU), December 26, 2026. GeoNames data is licensed under
+cities15000 and cities500 (DE, AT, CH, LI, LU, GB, IE, US, CA, AU, NZ), December 26, 2026. GeoNames data is licensed under
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
-Hyphenwise selects individual spellings from the city name and ASCII fields,
-removes duplicates and combines them with other name sources. GeoNames provides
+Hyphenwise selects spellings from the city name and ASCII fields, local variants
+with matching transliterations, and selected town components and endings.
+It removes duplicates and combines them with other name sources. GeoNames provides
 this information without warranties. The personal name selection uses
 [Wikidata Names](https://names.toolforge.org/) by Sascha Brawer and Wikidata
 contributors, released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
