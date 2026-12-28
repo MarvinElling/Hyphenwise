@@ -1,6 +1,6 @@
 # Google Workspace Marketplace · Einreichungsentwurf
 
-Der Eintrag gehört zum allgemeinen Kandidaten. Den Text erst nach einem erfolgreichen Installationstest der tatsächlich eingereichten Version verwenden.
+Der Eintrag gehört zum allgemeinen Kandidaten. Die Texte und Bilder sind für das Formular vorbereitet. Die Einreichung steht noch aus. Vor der Freigabe die endgültige Installation in Google Docs testen.
 
 ## Gemeinsame Angaben
 
@@ -8,7 +8,7 @@ Der Eintrag gehört zum allgemeinen Kandidaten. Den Text erst nach einem erfolgr
 |---|---|
 | Name | Hyphenwise |
 | Anwendung | Google Workspace-Add-on für Docs |
-| Kategorie | Produktivität |
+| Kategorie | Office Applications |
 | Preis | Kostenlos |
 | Oberflächensprachen | Deutsch und Englisch |
 | Dokumentsprachen | Deutsch nach neuer Rechtschreibung, Englisch US und UK |
@@ -24,29 +24,29 @@ Der Eintrag gehört zum allgemeinen Kandidaten. Den Text erst nach einem erfolgr
 
 **Kurzbeschreibung**
 
-Silbentrennung für Deutsch und Englisch in Google Docs. Trennstellen prüfen, Namen schützen und ein geprüftes PDF aus einer privaten Arbeitskopie erstellen.
+Silbentrennung für Deutsch und Englisch in Google Docs. Trennstellen prüfen, Namen schützen und aus einer privaten Arbeitskopie ein geprüftes PDF erstellen.
 
 **Beschreibung**
 
-Hyphenwise hilft bei großen Lücken im Blocksatz. Das kostenlose Open-Source-Add-on prüft den tatsächlichen PDF-Umbruch und bietet passende Trennstellen an. Du kannst Deutsch, US-Englisch oder britisches Englisch für das ganze Dokument wählen.
+Hyphenwise hilft bei großen Lücken im Blocksatz. Das kostenlose Open-Source-Add-on prüft den Zeilenumbruch im PDF, das Google Docs exportiert. Wähle Deutsch, US-Englisch oder britisches Englisch für das Dokument.
 
-Erstelle eine private Kopie und öffne Hyphenwise dort erneut. Prüfe den Plan, schütze Namen und Fachbegriffe und bestätige den Satz. Wähle Ausgewogen für höchstens zwei aufeinanderfolgende Trennzeilen pro Absatz oder Kompakt für engere Wortabstände. Speichere das geprüfte PDF in Drive oder lade es direkt herunter.
+Erstelle eine private Arbeitskopie und öffne Hyphenwise dort erneut. Prüfe die vorgeschlagenen Trennstellen, schütze Namen und Fachbegriffe und bestätige die Änderungen. „Ausgewogen“ begrenzt aufeinanderfolgende Trennzeilen auf zwei pro Absatz. „Kompakt“ strebt engere Wortabstände an. Lade das geprüfte PDF herunter oder speichere es privat in Drive.
 
-Die Arbeitskopie enthält echte Bindestriche. Entferne sie vor dem Weiterarbeiten. Die Namensprüfung kann unbekannte Namen übersehen. Nutze Fließtext im Seitenformat mit einem Tab, einer Spalte und ohne offene Änderungsvorschläge. Unklare Bereiche werden ausgelassen. Die Wortanalyse läuft in der Seitenleiste. Das Original bleibt unverändert.
+Das Original bleibt unverändert. Die Arbeitskopie enthält echte Bindestriche. Entferne sie vor dem Weiterarbeiten mit Hyphenwise. Die Namensprüfung kann unbekannte Namen übersehen. Prüfe deshalb die Vorschau. Verwende Fließtext im Seitenformat mit einem Tab, einer Spalte und ohne offene Änderungsvorschläge. Hyphenwise lässt unklare Bereiche aus. Die Wortanalyse läuft in der Seitenleiste.
 
 ## English
 
 **Short description**
 
-Hyphenate German and English text in Google Docs. Review breaks, protect names and create a checked PDF from a private working copy.
+Hyphenate German and English text in Google Docs. Review suggested breaks, protect names and create a checked PDF from a private working copy.
 
 **Description**
 
-Hyphenwise helps reduce wide gaps in justified text. This free and open-source add-on reads PDF line breaks and suggests where to divide words. Choose German, American English or British English for the entire document.
+Hyphenwise helps reduce wide gaps in justified text. This free, open-source add-on checks line breaks in the PDF exported by Google Docs. Choose German, American English or British English for the document.
 
-Make a private working copy and open Hyphenwise there. Review breaks, protect names and technical terms, then confirm the changes. Balanced limits consecutive hyphenation to two lines per paragraph. Compact prioritizes tighter word spacing. Save the verified PDF privately in Drive or download it.
+Create a private working copy and open Hyphenwise there. Review suggested breaks, protect names and technical terms, then confirm the changes. Balanced limits consecutive hyphenated lines to two per paragraph. Compact aims for tighter spacing. Download the checked PDF or save it privately in Drive.
 
-The copy contains hard hyphens. Remove them before editing further. Name detection can miss unfamiliar terms. Use body text in Pages mode with one tab, one column and no open suggestions. Uncertain areas may be skipped. Word analysis runs in the sidebar. Your original stays unchanged.
+The original stays unchanged. The working copy contains hard hyphens. Remove them with Hyphenwise before you continue editing. Name detection can miss unfamiliar names, so check the preview. Use body text in Pages mode with one tab, one column and no unresolved suggestions. Hyphenwise skips sections it cannot reliably process. Word analysis runs in the sidebar.
 
 ## Material für die Einreichung
 
