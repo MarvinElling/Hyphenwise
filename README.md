@@ -46,7 +46,7 @@ Der zweite Befehl erzeugt drei getrennte ZIP-Dateien mit Prüfsummen in einem ne
 
 ## Messungen
 
-- [RC3 mit sechs echten Docs-Läufen, unbekannten Namen und britischen Druckbelegen](docs/evidence/2026-12-27-kontext-uk.md). Die öffentliche Wortprobe bleibt auf RC2.
+- [RC3 mit sechs echten Docs-Läufen, unbekannten Namen und britischen Druckbelegen](docs/evidence/2026-12-27-kontext-uk.md). Die [Wortprobe](https://marvinelling.github.io/Hyphenwise/) nutzt RC3. Die [Pakete mit Prüfsummen](https://github.com/MarvinElling/Hyphenwise/releases/tag/v0.1.0-rc.3) stehen als Vorabversion bereit.
 - [RC2 mit 4.500 Wortformen, vier echten Docs-Läufen und einer Prüfung nach Neustart](docs/evidence/2026-12-27-namen.md)
 - [Frühere Wortfugen- und Namenprobe mit zwölf Sprachläufen und sieben Dokumenttests](docs/evidence/2026-12-26-wortfugen.md)
 - [Frühere Sprachprüfung mit 2.400 Wortformen je Variante](docs/evidence/2026-12-26-sprachpruefung.md) und [Vergleich zum aktuellen Sprachkern](spike/stufe-0/audit/language/regression.md)

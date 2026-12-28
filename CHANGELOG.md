@@ -4,7 +4,7 @@
 
 - Deutliche Titel und Namensfelder schützen unbekannte Schreibweisen auch vor und nach ihrer Nennung in derselben Prüfung. Schwächere Hinweise wirken lokal. Ein zusätzlicher Schalter schützt Großanfänge.
 - Das britische Paket ergänzt belegte Varianten und berücksichtigt weitere Endungen. Die US-Worttrennung bleibt im Vergleich unverändert. Die lokale Wortprobe zeigt eng benachbarte Alternativen als einzelne Wörter an.
-- [Sechs private Docs-Läufe, 935 geprüfte Trennungen und 22 britische Fachberichte](docs/evidence/2026-12-27-kontext-uk.md) dokumentieren Wirkung und Grenzen. Die Berechtigungen bleiben unverändert. Die öffentliche Website bleibt bei RC2.
+- [Sechs private Docs-Läufe, 935 geprüfte Trennungen und 22 britische Fachberichte](docs/evidence/2026-12-27-kontext-uk.md) dokumentieren Wirkung und Grenzen. Die Berechtigungen bleiben unverändert. Seit dem 28. Dezember 2026 sind die [Wortprobe](https://marvinelling.github.io/Hyphenwise/) und die [RC3-Pakete](https://github.com/MarvinElling/Hyphenwise/releases/tag/v0.1.0-rc.3) öffentlich verfügbar.
 
 ## 0.1.0-rc.2 · 27. Dezember 2026
 

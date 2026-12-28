@@ -1,8 +1,8 @@
 # Freigabe von Hyphenwise 0.1.0-rc.3
 
-**Stand 27. Dezember 2026. Für private Erprobung mit synthetischen Dokumenten geeignet. Für die öffentliche Installation im Marketplace noch nicht freigegeben.** Das Produkt steht kostenlos unter der MIT-Lizenz für den eigenen Code bereit. Die Sprachdaten behalten ihre eigenen [Lizenz- und Quellenangaben](../THIRD_PARTY_NOTICES.md).
+**Stand 28. Dezember 2026. Für private Erprobung mit synthetischen Dokumenten geeignet. Für die öffentliche Installation im Marketplace noch nicht freigegeben.** Das Produkt steht kostenlos unter der MIT-Lizenz für den eigenen Code bereit. Die Sprachdaten behalten ihre eigenen [Lizenz- und Quellenangaben](../THIRD_PARTY_NOTICES.md).
 
-Öffentlich ist die [Hyphenwise-Projektseite](https://marvinelling.github.io/Hyphenwise/) mit einer kostenlosen Wortprobe. Die Installation des Add-ons bleibt privat. [Bericht zu Namen und Website](evidence/2026-12-27-namen.md)
+Die [Hyphenwise-Projektseite](https://marvinelling.github.io/Hyphenwise/) bietet eine kostenlose Wortprobe. Die [Vorabversion RC3](https://github.com/MarvinElling/Hyphenwise/releases/tag/v0.1.0-rc.3) enthält Quellcode, Add-on, Website und SHA-256-Prüfsummen. Die Installation des Add-ons bleibt privat. [Bericht zu Namen und Website](evidence/2026-12-27-namen.md)
 
 ## Was geprüft ist
 
@@ -47,11 +47,11 @@ cd output/kandidat
 sha256sum --check SHA256SUMS
 ```
 
-Der [Paketbau](../scripts/release.py) kopiert ausschließlich die [geprüfte Dateiauswahl](../scripts/source-files.txt) in einen leeren Ordner, prüft den Stand und erzeugt das Add-on und die Website ein zweites Mal. Er bricht bei ungleichen Bytes, falschen Berechtigungen oder verdächtigen Pfaden ab. Die Prüfung deckt nicht alle denkbaren privaten Daten ab. Vor jeder Freigabe auch manuell prüfen. ZIP-Dateien enthalten feste Reihenfolge und Zeitstempel. Eine Prüfsumme ist keine Signatur. Die [CI-Konfiguration](../.github/workflows/test.yml) wurde lokal nachgebildet. Es wurde kein Remote-Lauf ausgelöst.
+Der [Paketbau](../scripts/release.py) kopiert ausschließlich die [geprüfte Dateiauswahl](../scripts/source-files.txt) in einen leeren Ordner, prüft den Stand und erzeugt das Add-on und die Website ein zweites Mal. Er bricht bei ungleichen Bytes, falschen Berechtigungen oder verdächtigen Pfaden ab. Die Prüfung deckt nicht alle denkbaren privaten Daten ab. Vor jeder Freigabe auch manuell prüfen. ZIP-Dateien enthalten feste Reihenfolge und Zeitstempel. Eine Prüfsumme ist keine Signatur. Die [Prüfung auf GitHub](https://github.com/MarvinElling/Hyphenwise/actions/runs/52256346404) war mit Node.js 24 und 26 erfolgreich.
 
 - **Source** enthält die geprüften Projektdateien und synthetischen Testdokumente ohne Git-Historie, private Proben oder Build-Ausgaben. Vor einer öffentlichen Übertragung auch die Autorendaten der bisherigen Commit-Historie prüfen.
 - **Add-on** enthält ausschließlich `appsscript.json`, `Code.gs`, `Sidebar.html`, Lizenz und Quellenhinweise. Nur die ersten drei Dateien ins vorgesehene Apps-Script-Projekt übernehmen. Die allgemeine Fassung getrennt vom privaten Testprojekt betreiben.
-- **Site** enthält die lokal aktualisierte Wortprobe, Hilfe, Datenschutzhinweise und Nutzungsbedingungen in zwei Sprachen. Nach dem Entpacken `index.html` öffnen. Die öffentliche Seite entspricht weiterhin RC2. Der frühere HTTPS-Abgleich gilt nur für diese Fassung.
+- **Site** enthält die aktualisierte Wortprobe, Hilfe, Datenschutzhinweise und Nutzungsbedingungen in zwei Sprachen. Nach dem Entpacken `index.html` öffnen. Nach der [Veröffentlichung über GitHub Pages](https://github.com/MarvinElling/Hyphenwise/actions/runs/52256343106) am 28. Dezember 2026 stimmten alle 19 über HTTPS abgerufenen Dateien bytegenau mit dem RC3-Paket überein.
 
 ## Vor der öffentlichen Freigabe
 
