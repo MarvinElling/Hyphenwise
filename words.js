@@ -124,6 +124,7 @@
    */
   function findBreaks(text, hyphenator) {
     if (text.length > MAX_PARAGRAPH) return [];
+    if (hyphenator.forText && /\s/u.test(text)) hyphenator = hyphenator.forText(text);
     const out = [];
     const re = /\S+/g;
     let m;
@@ -516,14 +517,14 @@ Princeton University and LICENSEE agrees to preserve same.
     "Lucy Mary Peter Sam Sarah Steve Susan Will Jörg Frank Georg Lena Leni Maria Klaus Rainer "+
     "Ute Elias Leon Luise Finn Paula Elise Alice Joan Robin Hugh Ellie Henry Lucas Leah Harry "+
     "Jana Lars Karin Helga Inga Ruth Nils Hanna Jakob Anton Pia Kurt Rudi Simon Oskar "+
-    "Andrea Benno Sonja Anke André René Björn Jürgen Martin Grace Brian Oscar Chloe").split(" "));
+    "Andrea Benno Sonja Anke André René Björn Jürgen Martin Grace Brian Oscar Chloe Céline Élodie Noémie Chloé Gaëlle Amélie Émilie José María François Anaïs Andréa").split(" "));
   const commonEnglish = new Set(["Will","Mark","Bill","Grace","Rose","May"]);
   for (const w of index.given.split(" ")) firstNames.add(w);
-  const attribution = /(?:^|\s)(?:(?:written|edited|translated|illustrated|reviewed|prepared|presented|reported|interviewed|designed|published|directed|produced|approved|signed|created|endorsed|read)\s+by|according\s+to|(?:heard|statement|letter|message|report|quote|response)\s+from)\s+$/iu;
+  const attribution = /(?:^|\s)(?:(?:written|edited|translated|illustrated|reviewed|prepared|presented|reported|interviewed|designed|published|directed|produced|approved|signed|created|endorsed|read)\s+by|(?:according|(?:with\s+)?thanks)\s+to|(?:heard(?:\s+back)?|statement|letter|message|report|quote|response|reply|note|feedback|advice)\s+from)\s+$/iu;
   const surnameEnd = /(?:scheidt|scheid|thaler|berger|dorfer|mann|stein|meier|mayer|witz|schmidt|huber|müller|häuser|bach|berg|burg|son|sen)$/u;
-  const cueDE = /(?:^|[\s(])(?:Herrn?|Frau|Doktor|Prof(?:essor(?:in)?)?\.?|Dr\.(?:-Ing\.|\s+(?:med|jur|rer\.\s+nat|phil|habil)\.)?|Dipl\.-(?:Ing|Kfm|Psych)\.|Stadt|Landkreis|Gemeinde|Familie|Firma|Universität)[^\S\r\n]+$/iu;
+  const cueDE = /(?:^|[\s(])(?:Herrn?|Frau|Doktor(?:in)?|Prof(?:essor(?:in)?)?\.?|Dr\.(?:-Ing\.|\s+(?:med(?:\.\s+dent)?|jur|rer\.\s+(?:nat|pol)|phil|habil|iur|theol|techn)\.)?|Dipl\.-(?:Ing|Kfm|Psych|Phys|Math|Biol|Päd)\.|Stadt|Landkreis|Gemeinde|Familie|Firma|Universität)[^\S\r\n]+$/iu;
   const cueEN = /(?:^|[\s(])(?:Mr|Mrs|Ms|Miss|Prof|Professor|Dr|Sir|Dame|Lord|Lady|city of|town of|village of|University of)\.?[^\S\r\n]+$/iu;
-  const initial = /(?:^|[\s(])\p{Lu}\.(?:-?\p{Lu}\.)?[\t \u00a0\u202f]+$/u;
+  const initial = /(?:^|[\s(])\p{Lu}\.(?:[-‐‑]?\p{Lu}\.)?[\t \u00a0\u202f]+$/u;
   const abbrev = /(?:^|\s)(?:z\.\s*B|u\.\s*[aU]|i\.\s*d\.\s*R|i\.\s*V|o\.\s*Ä|d\.\s*h|z\.\s*T|a\.\s*D|v\.\s*a|s\.\s*o)\.\s+$/u;
   const corporate = /^(?:\s*,)?\s+(?:GmbH|AG|KG|KGaA|GbR|gGmbH|OHG|SE|UG|Ltd|Limited|Inc|Corp|Corporation|LLC|LLP|plc|PLC)(?![\p{L}\p{M}\d])/u;
   const linkWord = /(?:^|\s)(?:and|or|of|the|to|in|by|for|on|at|from|with|without|a|an|as|vs|into|about)\s+$/u;
@@ -544,12 +545,48 @@ Princeton University and LICENSEE agrees to preserve same.
     if ((lang === "de-DE" ? ambiguous : ambiguousEN).has(term)) return false;
     return names.has(term) || deNames.has(term);
   }
-  // Signals from the same paragraph only. Never change offsets in the original text.
-  function isName(locale, raw, text = "", at = 0) {
+  // Distinguish an explicit credit from an ordinary preposition ("by", "von")
+  // and a date in a citation from an arbitrary number after a word.
+  const creditDE = /(?:^|[\s(])(?:(?:Familienname|Nachname|Vorname)\s+(?:ist|lautet)|(?:Gesprächspartner(?:in)?|Ansprechpartner(?:in)?|Verfasser(?:in)?|Autor(?:in)?)\s+heißt|(?:Nachname|Familienname|Vorname|Name|Autor(?:in)?(?:\s+des\s+(?:Vorworts|Nachworts|Beitrags))?|Verfasser(?:in)?|Herausgeber(?:in)?|Ansprechpartner(?:in)?|Kontakt|Redaktion|Übersetzung)(?:\s*\((?:Pflichtfeld|optional)\))?\s*[:：]|(?:Bericht|Text|Beitrag|Übersetzung|Foto|Brief|Artikel|Buch|Studie|Interview|Kommentar|herausgegeben|übersetzt|verfasst|geschrieben|erstellt|bearbeitet|geprüft|vorgelegt|unterzeichnet|korrigiert|betreut|gelesen)\s+von)\s+$/iu;
+  const creditEN = /(?:^|[\s(])(?:(?:surname|last name|family name|first name)\s+is|(?:surname|last name|family name|first name|name|author|editor|contact|reporter|translator|by)(?:\s*\((?:required|optional)\))?\s*[:：]|(?:proofread|checked|compiled|contributed|submitted|authored|co-authored|co-written|adapted|revised|text|report|article|chapter|photo|photograph|photography|translation|interview|foreword|preface)\s+by)\s+$/iu;
+  const roleDE = /(?:^|[\s(])(?:Liebe[rn]?|Guten Tag|Hallo|Bürgermeister(?:in)?|(?:Bundes)?(?:[Kk]anzler|[Pp]räsident|[Mm]inister|[Vv]orsitzende[rn]?)(?:in)?|Professorin|(?:Rechts)?(?:[Aa]nwalt|[Aa]nwältin)|Pfarrer(?:in)?|Graf|Gräfin|Prinz(?:essin)?|Freiherr|Richter(?:in)?|Trainer(?:in)?|Direktor(?:in)?|Gutachter(?:in)?|Autor(?:in)?|Kolleg(?:e|in))\s+$/u;
+  const roleEN = /(?:^|[\s(])(?:Dear|Hello|Hi|Mx|Revd?|Reverend|Ambassador|Detective|Principal|Inspector|Senator|President|Chancellor|Mayor|Councillor|Counsel|Justice|Judge|Captain|Capt|General|Doctor|Father|Prince|Princess|King|Queen|Governor|Secretary|Minister|Coach)\.?\s+$/u;
+  const citation = /^(?:\s+et\s+al\.|,\s+(?:Prof\.|Dr\.|geb\.|geboren|Dipl\.-(?:Ing|Kfm|Phys)\.|Ph\.?D|MdB|MdL|MD|MA|MSc|MP|KC|OBE|MBE|Jr\.?|Sr\.?|Esq\.?)(?![\p{L}\d]))/u;
+  const speechDE = /^(?:\s+(?:sagte|sagt|erklärt(?:e)?|schreibt|schrieb|betont(?:e)?|berichtet(?:e)?|antwortet(?:e)?|meint(?:e)?|fragte|warnte|zufolge))\b/u;
+  const speechEN = /^\s+(?:said|says|reported|wrote|writes|explained|replied|responded|argued|asked|added|stated|noted|commented|suggested|claims)\b/u;
+  const speakerDE = /(?:^|\s)(?:sagte|erklärte|schrieb|antwortete|fragte|meinte|betonte|berichtete|unterschrieb|unterzeichnete|(?:Korrektur|Übersetzung|Bearbeitung|Redaktion)\s+durch)\s+$/iu;
+  const speakerEN = /(?:^|\s)(?:said|replied|explained|asked|wrote|added|noted|argued|stated|(?:spoke|speaking|talked)\s+(?:to|with))\s+$/iu;
+  const particleGroup = /(?:^|\s)(?:van (?:der|den|de)|von und zu|de la|de los)\s+$/u;
+  // Invitations, subject headings and "by" phrases routinely address groups
+  // or label columns. A title like Dr. still overrides this local filter.
+  const ordinaryDE = /(?:innen|enden|ungen|itäten|verbände[n]?|schaften|vorschriften|richtlinien|personal|abteilung|bedingungen|gruppen|behörden|mitglieder|leser|kunden|teilnehmer)$/iu;
+  const ordinaryEN = /(?:ants|ents|ees|eers|tions|ities|ments|ories|ponents|colleagues|members|students|teachers|readers|guests|experts|staff|team|department|committee|assembly|board|council|programme?|subject|region|year)$/iu;
+  function weakCue(de, term, left, after) {
+    if ((de ? ordinaryDE : ordinaryEN).test(term) ||
+        (de && /(?:^|\s)(?:der|die|dem|den|das|des|ein|eine|einer|einem|eines|einen)\s+$/iu.test(left))) return false;
+    // A year alone labels many reports. Require an actual reference context.
+    if (/^\s+\((?:18|19|20)\d\d[a-z]?\)/u.test(after) &&
+        ((de ? /(?:^|\s)(?:bei|nach|vgl\.|siehe)\s+$/iu : /(?:^|\s)(?:see|cf\.)\s+$/iu).test(left) ||
+        /^\s+\(\d{4}[a-z]?\)\s+(?:describes|suggests|reports|argues|writes|notes|beschreibt|berichtet|schreibt|zeigt)\b/u.test(after))) return true;
+    if (de) return creditDE.test(left) || roleDE.test(left) ||
+      speakerDE.test(left) || speechDE.test(after);
+    return creditEN.test(left) || roleEN.test(left) || attribution.test(left) ||
+      /^By\s+$/u.test(left) || speakerEN.test(left) || speechEN.test(after);
+  }
+  // A single initial can be a section number, a year can be a report date
+  // and a salutation can address an entire audience. Keep these cues local.
+  const personDE = /(?:^|[\s(])(?:Nachname|Familienname|Vorname|Autor(?:in)?|Verfasser(?:in)?)(?:\s*\((?:Pflichtfeld|optional)\))?\s*[:：]\s+$/iu;
+  const placeDE = /(?:^|[\s(])(?:Stadt|Landkreis|Gemeinde|Universität)\s+$/iu;
+  const personEN = /(?:^|[\s(])(?:(?:Mr|Mrs|Ms|Miss|Prof|Professor|Dr|Mx)\.?|(?:surname|last name|family name|first name|author)(?:\s*\((?:required|optional)\))?\s*[:：])\s+$/iu;
+  // Never change offsets in the original text. For document-wide evidence we
+  // use the narrower set of cues and exclude known homographs.
+  function isName(locale, raw, text = "", at = 0, carry = false) {
     const term = raw.normalize("NFC");
     if (term.length > 128 || !title.test(term)) return false;
-    if (known(locale, term) || (firstNames.has(term) && term.length < 6 && !commonEnglish.has(term))) return true;
     const de = locale === "de-DE", cue = de ? cueDE : cueEN;
+    const common = (de ? ambiguous : ambiguousEN).has(term);
+    if (carry && common) return false;
+    if (known(locale, term) || (firstNames.has(term) && term.length < 6 && !commonEnglish.has(term))) return !carry;
     if (term.includes("-")) {
       const parts = term.split("-");
       if (parts.some(part => familyClues.has(part)) &&
@@ -560,7 +597,21 @@ Princeton University and LICENSEE agrees to preserve same.
     const left = text.slice(Math.max(0,at-96),at).normalize("NFC").split(/[\r\n]/).pop()
       .replace(/[„“”"'»«(\[]+$/u,"");
     const after = text.slice(at+raw.length,at+raw.length+64).normalize("NFC").split(/[\r\n]/,1)[0];
-    if (corporate.test(after) || cue.test(left) || (!de && attribution.test(left))) return true;
+    if (carry) {
+      const withoutParticle = left.replace(surnamePrefix," ");
+      const person = s => de ? (personDE.test(s) || (cueDE.test(s) && !placeDE.test(s))) : personEN.test(s);
+      if (person(left) || person(withoutParticle) || corporate.test(after)) return true;
+      const prev = /(?:^|\s)(\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)*)\s+$/u.exec(withoutParticle);
+      return !!prev && !commonEnglish.has(prev[1]) && personal(locale,prev[1],term) &&
+        person(withoutParticle.slice(0, prev.index).trimEnd() + " ");
+    }
+    if (corporate.test(after) || cue.test(left) || (de ? personDE : personEN).test(left) ||
+        citation.test(after) || particleGroup.test(left)) return true;
+    if (!common && weakCue(de,term,left,after)) return true;
+    // Ranks can themselves be in the first-name index. Do not turn a plural
+    // heading into a person in the fallback pass ("General Requirements").
+    if (!de && ((ordinaryEN.test(term) && roleEN.test(left)) ||
+        /(?:^|\s)(?:section|chapter|part|table|column|file|report)\s+(?:is|was)\s+(?:called|named|titled)\s+$/iu.test(left))) return false;
     if (abbrev.test(left)) return false;
     // Keep the blank before a particle, and only remove complete words.
     // In particular, "Alexander" must never lose "der" or "Linda" lose "da".
@@ -578,6 +629,16 @@ Princeton University and LICENSEE agrees to preserve same.
     }
     // Title case is common around short function words in headings.
     return !de && /(?:^|\s)\p{Ll}+\s+$/u.test(left) && !linkWord.test(left);
+  }
+  function documentNames(locale, paragraphs) {
+    const found = new Set();
+    for (const {text} of paragraphs) {
+      for (const {0:word,index} of text.matchAll(/(?<![\p{L}\p{M}\d_@./-])[\p{Lu}\p{Lt}][\p{L}\p{M}-]+(?![\p{L}\p{M}\d_@/-]|\.\p{L})/gu)) {
+        if (word.length >= 6 && word.length <= 256 && isName(locale,word,text,index,true))
+          found.add(word.normalize("NFC"));
+      }
+    }
+    return found;
   }
   const en = new Map(), loans = new Map();
   function add(map, item) {
@@ -642,7 +703,7 @@ Princeton University and LICENSEE agrees to preserve same.
     for (const m of word.matchAll(/\p{L}\p{M}*/gu)) if (++n===k) return m.index+m[0].length;
     return -1;
   }
-  const api = { isName, ambiguousName, boundary };
+  const api = { isName, documentNames, ambiguousName, boundary };
   if (typeof module === "object" && module.exports) module.exports=api;
   else root.HyphenwiseStructure=api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
@@ -668,9 +729,44 @@ Princeton University and LICENSEE agrees to preserve same.
       "dem-o-crat", "dem-o-crats", "dem-o-crat-ic", "dem-o-crat-i-cal-ly",
       "stale-ness", "homey-ness", "chilli-ness", "pain-ful", "spell-ing",
     ],
-    // Bei konkurrierenden Fugen nur die unstrittigen Stellen anbieten.
-    "en-GB": ["smaller", "in-forma-tion", "en-viron-ment", "busy-ness", "spell-ing"],
+    // Documented UK settings. Keep the upstream patterns and the US data separate.
+    "en-GB": ["smaller", "in-for-ma-tion", "en-vi-ron-ment", "busy-ness", "spell-ing",
+      "pris-tine"],
   };
+  // BSI 4.2 and printed British examples. Only a narrow set of productive
+  // endings is covered. A bare -ness or -ment match would split lioness or cement.
+  const britishStem = new Map();
+  for (const [ending,roots] of [
+    ["ness","brisk calm cheap clever crass extreme flaccid foreign gibbous ironical odd severe solemn supreme"],
+    ["ment","amaze debar embalm encircle odd"],
+    ["less","brief loss"],
+    ["able","adjust arrest assign charge clean close interpret loan recharge sing spell spill use"],
+  ]) {
+    for (const stem of roots.split(" ")) {
+      const word = stem + ending;
+      britishStem.set(word,stem.length);
+      if (ending==="ment") britishStem.set(word+"s",stem.length);
+      if (ending==="ness") britishStem.set(word+"es",stem.length);
+    }
+  }
+  const britishClusters = [
+    /[cp](tiv(?:e(?:s|ly|ness)?|it(?:y|ies)))$/,
+    /(?:n|ces|pos)(sib(?:le|ly|ilit(?:y|ies)))$/,
+    /l(tations?)$/,
+  ];
+  function britishBreaks(word, base) {
+    let at = britishStem.get(word);
+    // At an explicit stem boundary keep solemn-ness, never solem-nness.
+    if (at) return [...base.filter(p=>Math.abs(p-at)>1),at].sort((a,b)=>a-b);
+    // Alternative divisions (e.g. effect-ive and the attested effec-tive)
+    // remain alternatives. A row is allowed to receive only one break.
+    for (const re of britishClusters) {
+      const match = re.exec(word);
+      if (match) { at = word.length - match[1].length; break; }
+    }
+    if (!at || at < 3 || word.length-at < 3 || base.includes(at)) return base;
+    return [...base,at].sort((a,b)=>a-b);
+  }
   const hints = {
     de: new Set("der das dem ein eine einer eines einem einen im auf mit bei durch für sowie und oder ist sind werden wird nicht auch sich zum zur aus nach über vom von zu als können haben".split(" ")),
     en: new Set("the this that these those each every and or but for from of with into their they we our your you which who when where while are is were have has been can would should to without about".split(" ")),
@@ -696,7 +792,7 @@ Princeton University and LICENSEE agrees to preserve same.
     return p;
   }
   const cache = new Map();
-  function select(locale, protectedText = "") {
+  function select(locale, protectedText = "", keepCapitals = false) {
     const p = get(locale);
     const key = s => s.normalize("NFC").toLowerCase();
     const protectedWords = new Set(key(protectedText).split(/[\s,;]+/).filter(Boolean));
@@ -712,13 +808,17 @@ Princeton University and LICENSEE agrees to preserve same.
     const exceptions = new Set([...p.exceptions,...editorial[locale]].map(x=>x.replaceAll("-","")));
     const isName = (term, text, start) => structure.isName(locale,term,text,start);
     const boundary = word => structure.boundary(locale,word);
-    const protects = token => protectedWords.has(key(token)) || (locale === "de-DE" && skipInGerman.has(key(token)));
+    const protects = token => (keepCapitals && /(?:^|-)[\p{Lu}\p{Lt}]/u.test(token)) ||
+      protectedWords.has(key(token)) || (locale === "de-DE" && skipInGerman.has(key(token)));
     function breaks(word) {
       if (protects(word) || isName(word)) return [];
       const base = engine.breaks(word), normalized = key(word);
       if (exceptions.has(normalized) || !/^[a-zäöüß]+$/.test(normalized)) return base;
       const joint = boundary(word);
-      if (joint < 0) return base;
+      // Supplement plain ASCII only. Never introduce a rival next to a
+      // compound boundary or change positions in a decomposed Unicode word.
+      if (joint < 0) return locale==="en-GB" && /^[A-Za-z]+$/.test(word)
+        ? britishBreaks(normalized,base) : base;
       // Fremdsprachige Zeichen, nicht unterstützte Akzente und explizite
       // Ausnahmen bleiben gesperrt. Positionen gelten immer im Eingangstext.
       if (locale !== "de-DE" && /[^a-z]/.test(normalized)) return base;
@@ -727,13 +827,21 @@ Princeton University and LICENSEE agrees to preserve same.
       const split = position(joint);
       return [...base.filter(p => Math.abs(position(p)-split)>1),joint].sort((a,b)=>a-b);
     }
-    return {
-      locale, source: p.source, breaks,
-      otherLanguage: text => otherLanguage(text, locale),
-      // Für den Satz in Docs weiterhin keine Wörter unter sechs Buchstaben.
-      hyphenator: { protects, isName, boundary,
-        breaks: word => word.normalize("NFC").length < 6 ? [] : breaks(word) },
-    };
+    const layout = { protects, isName, boundary,
+      breaks: word => word.normalize("NFC").length < 6 ? [] : breaks(word) };
+    const foreign = text => otherLanguage(text, locale);
+    // Nothing here goes into the cached engine or into the report. One pass
+    // over the current snapshot also covers references preceding the byline.
+    function forDocument(paragraphs) {
+      if (keepCapitals) return layout;
+      const evidence = paragraphs.filter(p=>!p.skip && p.text.length<=12000 && !foreign(p.text));
+      const names = structure.documentNames(locale, evidence);
+      if (!names.size) return layout;
+      return { ...layout, isName: (term, text, at) =>
+        names.has(term.normalize("NFC")) || isName(term,text,at) };
+    }
+    return { locale, source: p.source, breaks, otherLanguage: foreign, forDocument,
+      hyphenator: { ...layout, forText: text => forDocument([{text}]) } };
   }
   const api = { locales: Object.freeze([...packs.keys()]), get, select };
   if (node) module.exports = api;
