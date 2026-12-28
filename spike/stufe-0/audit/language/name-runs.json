@@ -1,0 +1,131 @@
+{
+  "testBuild": "2d3a129f",
+  "languageSha256": "d7a33d93d3cac95f9ef53cb3d68a2904fa6388e68b4828d0de44448beafc28c8",
+  "profile": "balanced",
+  "cases": {
+    "surname": 90,
+    "initial": 90,
+    "given": 30,
+    "place": 90,
+    "control": 100
+  },
+  "runs": [
+    {
+      "locale": "de-DE",
+      "rows": 400,
+      "offers": {
+        "surname": 65,
+        "initial": 0,
+        "given": 16,
+        "place": 26,
+        "control": 99
+      },
+      "planned": 200,
+      "skipped": 0,
+      "samplePlanned": 177,
+      "pages": 19,
+      "verifiedLineEnds": 200,
+      "sample": 177,
+      "actual": {
+        "surname": 46,
+        "initial": 0,
+        "given": 12,
+        "place": 22,
+        "control": 97
+      },
+      "hitsSha256": "24fa4a3529d634f4e91968a11999226ac37a9d1704301e4fef730916a2d93faa",
+      "marks": 200,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "en-US",
+      "rows": 400,
+      "offers": {
+        "surname": 15,
+        "initial": 0,
+        "given": 0,
+        "place": 8,
+        "control": 80
+      },
+      "planned": 98,
+      "skipped": 0,
+      "samplePlanned": 98,
+      "pages": 19,
+      "verifiedLineEnds": 98,
+      "sample": 98,
+      "actual": {
+        "surname": 15,
+        "initial": 0,
+        "given": 0,
+        "place": 8,
+        "control": 75
+      },
+      "hitsSha256": "087656388503ece2bb43111052f3c4f64956f5e2f26b2773f4ab28c5f00df5ae",
+      "marks": 98,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "en-GB",
+      "rows": 400,
+      "offers": {
+        "surname": 13,
+        "initial": 0,
+        "given": 0,
+        "place": 6,
+        "control": 84
+      },
+      "planned": 112,
+      "skipped": 0,
+      "samplePlanned": 100,
+      "pages": 20,
+      "verifiedLineEnds": 112,
+      "sample": 100,
+      "actual": {
+        "surname": 13,
+        "initial": 0,
+        "given": 0,
+        "place": 6,
+        "control": 81
+      },
+      "hitsSha256": "2d0d664e061a6200519924e6667b9663dd3065e409cd757028c0ba8ba7dad71a",
+      "marks": 112,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "de-DE",
+      "rows": 400,
+      "offers": {
+        "surname": 65,
+        "initial": 0,
+        "given": 16,
+        "place": 26,
+        "control": 99
+      },
+      "protected": 37,
+      "planned": 163,
+      "skipped": 0,
+      "samplePlanned": 140,
+      "pages": 19,
+      "verifiedLineEnds": 163,
+      "sample": 140,
+      "actual": {
+        "surname": 13,
+        "initial": 0,
+        "given": 10,
+        "place": 21,
+        "control": 96
+      },
+      "hitsSha256": "164e9da545a1751da1f4bc9548dfaf61eacd4fdd0a7564e445cc12ae8a956551",
+      "marks": 163,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "dev": {
+    "documents": 8,
+    "pages": 1405,
+    "words": 75,
+    "pairs": 83,
+    "sha256": "d9ecb8de01a2fedd511b56ede65926bf75c2aabe84a8a63031999a4e47714f0d"
+  },
+  "test": {
+    "documents": 14,
+    "pages": 959,
+    "words": 240,
+    "pairs": 271,
+    "sha256": "a514a9a542fd84a35bc69cefab04ba02d236e376cf7b022be6fac4732aacea75"
+  }
+}

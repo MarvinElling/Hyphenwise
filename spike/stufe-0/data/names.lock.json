@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "cities500.zip": "3c01dff23e1c27a25f31c4ce42d70b82bfbee810d393a019c135532c6a47b57a",
+    "cities.zip": "1fc54d0179faf83f29f344ff4ec863e2285c899ea65e7ff4525a84faaeccd070",
+    "familynames.gz": "1a7ddf68084cc7ff161ea67c806f9bb018e2a888c779547a3e0df4c57c10d860",
+    "givennames.gz": "4cfd6ba8b9aa0149a6729a1c8230fb2f84958133eab775543f0693442acce108"
+  },
+  "sha256": "a3b1c28fed8808e4eda2c476b5e048eb8ef1ff0b294e46ca0c8ac4c8f6884659",
+  "review": {
+    "forms": 389976,
+    "bytes": 3515012,
+    "sha256": "a85a458ea876ec028c7d64a0a58a5d4012d34338fe3929794852192165aa88d8"
+  },
+  "places": 36242,
+  "people": 76543,
+  "given": 47331,
+  "total": 111441
+}

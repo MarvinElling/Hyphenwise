@@ -11,7 +11,7 @@ const F = require(path.join(base, "addon", "flow.js"));
 
 const libs = {
   Core: require(path.join(src, "core.js")),
-  Patterns: require(path.join(src, "patterns-de-1996.js")),
+  Languages: require(path.join(src, "languages.js")),
   Pdf: require(path.join(src, "pdfreader.js")),
   Align: require(path.join(src, "align.js")),
   Layout: require(path.join(src, "layout.js")),
@@ -78,9 +78,9 @@ test("Setzen trifft die Vorhersage und Entfernen stellt den Text wieder her", as
   const rep = await flow.runSet();
   assert.strictEqual(rep.hyphensPlanned, 29);
   assert.strictEqual(rep.paragraphsPlanned, 15);
-  assert.deepStrictEqual(rep.verify, { paragraphs: 15, ok: 15, keep: 29, drop: 0, midLine: 0, loneFragment: 0, unmatched: 0 });
+  assert.deepStrictEqual(rep.verify, { paragraphs: 15, ok: 15, keep: 29, drop: 0, midLine: 0, loneFragment: 0, unmatched: 0, longestRun: 4, pageEnds: 0 });
   const { pages, ...fin } = rep.final;
-  assert.deepStrictEqual(fin, { hyphens: 29, hyphensVerified: 29, midLine: 0, loneFragment: 0, unmatched: 0 });
+  assert.deepStrictEqual(fin, { hyphens: 29, hyphensVerified: 29, midLine: 0, loneFragment: 0, unmatched: 0, longestRun: 4, pageEnds: 0 });
   assert.strictEqual(Object.values(pages).reduce((a, b) => a + b, 0), 29); // jede Trennung einer Seite zugeordnet
   assert.strictEqual(rep.ok, true);
   assert.strictEqual(rep.rangesNow, 29);
@@ -124,7 +124,7 @@ test("Probelauf im Testdokument 1 mit den Ausschlussregeln von Code.gs (Erwartun
   assert.strictEqual(rep.paragraphsPlanned, 14);
   assert.strictEqual(rep.hyphensPlanned, 28);
   const { pages, ...fin } = rep.final;
-  assert.deepStrictEqual(fin, { hyphens: 28, hyphensVerified: 28, midLine: 0, loneFragment: 0, unmatched: 0 });
+  assert.deepStrictEqual(fin, { hyphens: 28, hyphensVerified: 28, midLine: 0, loneFragment: 0, unmatched: 0, longestRun: 4, pageEnds: 0 });
   assert.deepStrictEqual(Object.keys(pages).sort(), ["1", "2"]);
   assert.strictEqual(rep.linesPassedGate, 74);
   assert.strictEqual(rep.coverage, 100);
@@ -206,4 +206,13 @@ test("Weiche Trennstriche im Export von Test 4 werden gezählt", async () => {
   const bytes = new Uint8Array(fs.readFileSync(path.join(base, "fixtures", "docs-test4.pdf")));
   const doc = await libs.Pdf.readDocsPdf(bytes, F.browserInflate);
   assert.ok(F.countShy(doc) > 0);
+});
+
+test("Steht ein Wortteil allein in seiner Zeile, gilt der Lauf als nicht bestanden", async () => {
+  // dieselben Exporte, aber mit einer Regel, nach der jede Zeile nur aus einem Wortteil bestünde
+  const Planner = { ...libs.Planner, loneWord: () => true };
+  const rep = await F.createFlow(fakeServer(), { ...libs, Planner }).runSet();
+  assert.strictEqual(rep.final.midLine, 0);
+  assert.strictEqual(rep.final.loneFragment, rep.final.hyphens);
+  assert.strictEqual(rep.ok, false);
 });

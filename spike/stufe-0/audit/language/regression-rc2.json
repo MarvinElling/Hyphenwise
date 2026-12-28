@@ -1,0 +1,313 @@
+{
+  "historicalBuild": "e4be8830",
+  "currentLanguageSha256": "d7a33d93d3cac95f9ef53cb3d68a2904fa6388e68b4828d0de44448beafc28c8",
+  "scope": "isolated-word-offers",
+  "locales": {
+    "de-DE": {
+      "ordinary": {
+        "historical": {
+          "words": 2200,
+          "whole": 100,
+          "exact": 2047,
+          "reference": 5673,
+          "offered": 5515,
+          "extra": 9,
+          "missing": 167,
+          "precision": 99.84,
+          "recall": 97.06
+        },
+        "current": {
+          "words": 2200,
+          "whole": 108,
+          "exact": 2040,
+          "reference": 5673,
+          "offered": 5503,
+          "extra": 8,
+          "missing": 178,
+          "precision": 99.85,
+          "recall": 96.86
+        },
+        "changes": {
+          "changedWords": 9,
+          "newlyWhole": 8,
+          "newlySplit": 0,
+          "addedListed": 0,
+          "addedUnlisted": 0,
+          "removedListed": 11,
+          "removedUnlisted": 1
+        }
+      },
+      "names": {
+        "historical": {
+          "words": 200,
+          "whole": 13,
+          "exact": 160,
+          "reference": 346,
+          "offered": 329,
+          "extra": 18,
+          "missing": 35,
+          "precision": 94.53,
+          "recall": 89.88
+        },
+        "current": {
+          "words": 200,
+          "whole": 104,
+          "exact": 91,
+          "reference": 346,
+          "offered": 178,
+          "extra": 4,
+          "missing": 172,
+          "precision": 97.75,
+          "recall": 50.29
+        },
+        "changes": {
+          "changedWords": 91,
+          "newlyWhole": 91,
+          "newlySplit": 0,
+          "addedListed": 0,
+          "addedUnlisted": 0,
+          "removedListed": 137,
+          "removedUnlisted": 14
+        }
+      },
+      "referencePositions": {
+        "all": {
+          "historical": {
+            "words": 1200,
+            "offered": 1164,
+            "offeredPct": 97,
+            "adjacent": 33
+          },
+          "current": {
+            "words": 1200,
+            "offered": 1127,
+            "offeredPct": 93.92,
+            "adjacent": 24
+          },
+          "changes": {
+            "both": 1127,
+            "newlyOffered": 0,
+            "noLongerOffered": 37,
+            "neither": 36
+          }
+        },
+        "ordinary": {
+          "historical": {
+            "words": 1111,
+            "offered": 1084,
+            "offeredPct": 97.57,
+            "adjacent": 24
+          },
+          "current": {
+            "words": 1111,
+            "offered": 1082,
+            "offeredPct": 97.39,
+            "adjacent": 22
+          },
+          "changes": {
+            "both": 1082,
+            "newlyOffered": 0,
+            "noLongerOffered": 2,
+            "neither": 27
+          }
+        },
+        "names": {
+          "historical": {
+            "words": 89,
+            "offered": 80,
+            "offeredPct": 89.89,
+            "adjacent": 9
+          },
+          "current": {
+            "words": 89,
+            "offered": 45,
+            "offeredPct": 50.56,
+            "adjacent": 2
+          },
+          "changes": {
+            "both": 45,
+            "newlyOffered": 0,
+            "noLongerOffered": 35,
+            "neither": 9
+          }
+        }
+      }
+    },
+    "en-US": {
+      "ordinary": {
+        "historical": {
+          "words": 2200,
+          "whole": 279,
+          "exact": 1403,
+          "reference": 4864,
+          "offered": 4070,
+          "extra": 177,
+          "missing": 971,
+          "precision": 95.65,
+          "recall": 80.04
+        },
+        "current": {
+          "words": 2200,
+          "whole": 276,
+          "exact": 1405,
+          "reference": 4864,
+          "offered": 4073,
+          "extra": 177,
+          "missing": 968,
+          "precision": 95.65,
+          "recall": 80.1
+        },
+        "changes": {
+          "changedWords": 3,
+          "newlyWhole": 0,
+          "newlySplit": 3,
+          "addedListed": 3,
+          "addedUnlisted": 0,
+          "removedListed": 0,
+          "removedUnlisted": 0
+        }
+      },
+      "names": {
+        "historical": {
+          "words": 200,
+          "whole": 66,
+          "exact": 75,
+          "reference": 312,
+          "offered": 176,
+          "extra": 27,
+          "missing": 163,
+          "precision": 84.66,
+          "recall": 47.76
+        },
+        "current": {
+          "words": 200,
+          "whole": 138,
+          "exact": 34,
+          "reference": 312,
+          "offered": 83,
+          "extra": 12,
+          "missing": 241,
+          "precision": 85.54,
+          "recall": 22.76
+        },
+        "changes": {
+          "changedWords": 72,
+          "newlyWhole": 72,
+          "newlySplit": 0,
+          "addedListed": 0,
+          "addedUnlisted": 0,
+          "removedListed": 78,
+          "removedUnlisted": 15
+        }
+      },
+      "compoundBoundaries": {
+        "historical": {
+          "words": 1200,
+          "offered": 1064,
+          "offeredPct": 88.67,
+          "adjacent": 7
+        },
+        "current": {
+          "words": 1200,
+          "offered": 1101,
+          "offeredPct": 91.75,
+          "adjacent": 6
+        },
+        "changes": {
+          "both": 1064,
+          "newlyOffered": 37,
+          "noLongerOffered": 0,
+          "neither": 99
+        }
+      }
+    },
+    "en-GB": {
+      "ordinary": {
+        "historical": {
+          "words": 2200,
+          "whole": 286,
+          "exact": 950,
+          "reference": 4823,
+          "offered": 3928,
+          "extra": 862,
+          "missing": 1757,
+          "precision": 78.05,
+          "recall": 63.57
+        },
+        "current": {
+          "words": 2200,
+          "whole": 281,
+          "exact": 957,
+          "reference": 4823,
+          "offered": 3933,
+          "extra": 861,
+          "missing": 1751,
+          "precision": 78.11,
+          "recall": 63.69
+        },
+        "changes": {
+          "changedWords": 7,
+          "newlyWhole": 0,
+          "newlySplit": 5,
+          "addedListed": 6,
+          "addedUnlisted": 0,
+          "removedListed": 0,
+          "removedUnlisted": 1
+        }
+      },
+      "names": {
+        "historical": {
+          "words": 200,
+          "whole": 58,
+          "exact": 77,
+          "reference": 312,
+          "offered": 179,
+          "extra": 38,
+          "missing": 171,
+          "precision": 78.77,
+          "recall": 45.19
+        },
+        "current": {
+          "words": 200,
+          "whole": 134,
+          "exact": 33,
+          "reference": 312,
+          "offered": 87,
+          "extra": 23,
+          "missing": 248,
+          "precision": 73.56,
+          "recall": 20.51
+        },
+        "changes": {
+          "changedWords": 76,
+          "newlyWhole": 76,
+          "newlySplit": 0,
+          "addedListed": 0,
+          "addedUnlisted": 0,
+          "removedListed": 77,
+          "removedUnlisted": 15
+        }
+      },
+      "compoundBoundaries": {
+        "historical": {
+          "words": 1200,
+          "offered": 1060,
+          "offeredPct": 88.33,
+          "adjacent": 16
+        },
+        "current": {
+          "words": 1200,
+          "offered": 1116,
+          "offeredPct": 93,
+          "adjacent": 4
+        },
+        "changes": {
+          "both": 1060,
+          "newlyOffered": 56,
+          "noLongerOffered": 0,
+          "neither": 84
+        }
+      }
+    }
+  }
+}

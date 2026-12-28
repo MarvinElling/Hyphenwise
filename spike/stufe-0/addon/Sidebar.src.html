@@ -1,121 +1,644 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-<base target="_top">
+<base target="_blank">
 <meta charset="utf-8">
 <style>
-  body { font: 13px Arial, sans-serif; margin: 12px; color: #202124; }
-  h3 { margin: 0 0 8px; }
-  button { display: block; width: 100%; margin: 6px 0; padding: 8px; font: inherit; cursor: pointer; }
-  button:disabled { cursor: default; }
-  .note { background: #fef7e0; padding: 8px; border-radius: 4px; }
-  .ok { color: #137333; font-weight: bold; }
-  .bad { color: #c5221f; font-weight: bold; }
-  #log { white-space: pre-wrap; font-size: 12px; margin: 8px 0; }
-  textarea { width: 100%; height: 160px; font: 11px monospace; box-sizing: border-box; }
-  details { margin: 8px 0; }
+  :root { font: 90%/1.45 Arial, sans-serif; color: #202124; }
+  body { margin: 14px; overflow-wrap: anywhere; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:.3rem; }
+  #switchUI { margin:0; width:auto; padding:.2rem .4rem; font-size:.88rem; }
+  h1 { font-size: 1.25rem; margin: 0; }
+  p { margin: .55rem 0; }
+  .meta, small { color: #555e68; font-size: .88rem; }
+  button, .download { box-sizing: border-box; display: block; width: 100%; margin: .6rem 0;
+    padding: .58rem; background: white; border: 1px solid #9aa0a6; color: #174ea6;
+    border-radius: .45rem; font: inherit; font-weight: 600; cursor: pointer; text-align: center; }
+  .primary, .download { color: white; background: #185abc; border-color: #185abc; }
+  #preview { display: block; text-align: center; padding: .4rem; color: #174ea6; }
+  #checksum { display: block; font-size: .9rem; user-select: all; }
+  :focus-visible { outline: 2px solid #202124; outline-offset: 3px; }
+  button:disabled { background: #eee; border-color: #ddd; color: #666; cursor: default; }
+  #status { background: #f0f4f9; padding: .75rem; border-radius: .45rem; margin: .8rem 0; }
+  #wordList { max-height:15rem; overflow:auto; margin: .3rem 0; }
+  #wordList button { border:0; margin:.18rem 0; background:#edf3ff; text-align:left; font-weight:normal; }
+  #wordList button:hover { text-decoration:underline; }
+  #wordSearch { width:100%; padding:.45rem; box-sizing:border-box; font:inherit; }
+  #review { border-bottom:1px solid #dadce0; padding-bottom:.6rem; }
+  summary { color:#174ea6; font-weight:600; }
+  #skips { display:block; margin:.3rem 0; }
+  #status.bad { background: #fce8e6; color: #8c1d18; }
+  #status.ok { background: #e6f4ea; color: #126432; }
+  label { display: block; }
+  textarea, pre { max-width: 100%; box-sizing: border-box; font: .85rem/1.4 monospace; }
+  textarea { width: 100%; min-height: 12rem; }
+  select, #protect { box-sizing: border-box; display: block; width: 100%; font: inherit;
+    background: white; border: 1px solid #9aa0a6; border-radius: .4rem; padding: .5rem; margin-top: .35rem; }
+  #protect { min-height: 4.5rem; resize: vertical; }
+  select:disabled, #protect:disabled { background: #eee; color: #555e68; }
+  pre { white-space: pre-wrap; }
+  details { margin: 1rem 0; }
+  summary { cursor: pointer; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<h3>Hyphenwise – Stufe 0</h3>
-<p style="font-size:11px;margin-top:-4px">Stand __BUILD__</p>
-<p class="note">Nur in einer Kopie verwenden. Der Bericht enthält keine Dokumenttexte, nur Zahlen, Statusangaben, Absatz- und Seitennummern und Schriftnamen. Bildschirmfotos zeigen dagegen Text.</p>
-<button id="gate">1. Grundprüfung</button>
-<button id="set">2. Setzen</button>
-<button id="remove">3. Entfernen</button>
-<details>
-  <summary>Weitere Messungen</summary>
-  <button id="bench100">Benannte Bereiche: 100</button>
-  <button id="bench1000">Benannte Bereiche: 1000</button>
-  <button id="sleep">Zeitgrenze prüfen (45 Sekunden)</button>
+<header><h1 data-en="Hyphenation">Silbentrennung</h1><button id="switchUI" lang="en">English</button></header>
+<p id="build" class="meta">Testversion __BUILD__</p>
+<p id="roleInfo">Die Vorprüfung liest Text und PDF. Sie ändert nichts am Dokument.</p>
+<div id="status" role="status" aria-live="polite" aria-atomic="true">Dokumentstatus wird geprüft …</div>
+<button id="retry" hidden data-en="Check document status">Dokumentstatus prüfen</button>
+<small id="skips" hidden></small>
+<section id="workspace" hidden>
+  <a id="openWork" data-en="Open working copy" class="download" target="_blank" rel="noopener noreferrer" hidden>Arbeitskopie öffnen</a>
+  <button id="makeWork" class="primary">Arbeitskopie erstellen</button>
+  <button id="abandon" hidden data-en="Discard request without deleting files">Auftrag ohne Löschen aufgeben</button>
+  <small data-en="If access is missing, select this document in the Hyphenwise panel on the right in Google Docs.">Falls der Dateizugriff fehlt, wähle das Dokument zuerst über Hyphenwise rechts in Google Docs aus.</small>
+</section>
+<section id="tools" hidden>
+<label for="language"><strong data-en="Document language">Sprache des Textes</strong></label>
+<select id="language" disabled>
+  <option value="de-DE" data-en="German (current spelling)">Deutsch (neue Rechtschreibung)</option>
+  <option value="en-US" lang="en-US">English (US)</option>
+  <option value="en-GB" lang="en-GB">English (UK)</option>
+</select>
+<small data-en="Applies to the whole document. Check the language before each run.">Gilt für das ganze Dokument. Prüfe die Sprache vor jedem Lauf.</small>
+<p><label for="profile"><strong data-en="Line breaks">Zeilenumbruch</strong></label>
+<select id="profile" disabled aria-describedby="profileHelp">
+  <option value="balanced" data-en="Balanced">Ausgewogen</option>
+  <option value="compact" data-en="Compact">Kompakt</option>
+</select></p>
+<small id="profileHelp" data-en="Balanced limits hyphenation to two consecutive lines per paragraph and avoids page breaks. Compact fits more text per line.">Ausgewogen trennt höchstens zwei Zeilen in Folge pro Absatz und schont Seitenenden. Kompakt nutzt den Platz stärker aus.</small>
+<details id="exceptions">
+  <summary data-en="Protect words">Wörter schützen</summary>
+  <label><input id="capitals" type="checkbox" disabled aria-describedby="capitalHelp"> <span data-en="Keep words starting with a capital letter whole">Wörter mit großem Anfangsbuchstaben schützen</span></label>
+  <small id="capitalHelp" data-en="Useful for lists of names. Also skips sentence beginnings and German nouns.">Hilfreich für Namenslisten. Schützt auch Satzanfänge und deutsche Substantive.</small>
+  <label for="protect" data-en="Names and terms to keep whole">Namen und Fachbegriffe, die ganz bleiben sollen</label>
+  <textarea id="protect" rows="3" spellcheck="false" autocomplete="off" disabled aria-describedby="wordHelp"></textarea>
+  <small id="wordHelp" data-en="Clear name cues can protect repeated spellings during this check. Some names may be missed. Add up to 500 words, one per line. Case does not matter. Your list stays in this open panel.">Klare Namenshinweise können weitere gleich geschriebene Namen bei dieser Prüfung schützen. Manche Namen bleiben unerkannt. Bis zu 500 Wörter, eins pro Zeile. Großschreibung spielt keine Rolle. Die Liste bleibt in dieser geöffneten Seitenleiste.</small>
 </details>
-<div id="status"></div>
-<div id="log"></div>
-<h4>Bericht</h4>
-<textarea id="report" readonly></textarea>
-<button id="copy">Bericht kopieren</button>
-<p style="font-size:11px">Falls Kopieren nicht klappt: ins Berichtsfeld klicken, Strg+A, dann Strg+C.</p>
+<button id="gate" class="primary" disabled data-en="Check document">Vorprüfung starten</button>
+<details id="review" hidden>
+  <summary data-en="Review planned breaks">Geplante Trennungen ansehen</summary>
+  <button id="surnames" data-en="Check for possible surnames">Mögliche Familiennamen prüfen</button>
+  <small id="surnameInfo" role="status" aria-live="polite"></small>
+  <label id="onlyNamesLabel" hidden><input id="onlyNames" type="checkbox"> <span data-en="Only show possible surnames">Nur mögliche Familiennamen zeigen</span></label>
+  <button id="protectNames" hidden data-en="Protect all suggested names">Alle vorgeschlagenen Namen schützen</button>
+  <label for="wordSearch" data-en="Search for a word to keep whole">Wort zum Schützen suchen</label>
+  <input id="wordSearch" type="search" autocomplete="off" spellcheck="false">
+  <small data-en="Select a break to protect the word everywhere. Check the document again before applying.">Klicke auf eine Trennung, um das Wort überall zu schützen. Prüfe den Text danach erneut.</small>
+  <div id="wordList"></div>
+  <button id="more" data-en="Show more" hidden>Weitere anzeigen</button>
+</details>
+<section id="consent" hidden>
+  <p data-en="Real hyphens stay in the text. Keep this panel open and stop editing until the check finishes.">Echte Bindestriche bleiben im Text. Bis zum Abschluss bitte nicht bearbeiten und die Seitenleiste geöffnet lassen.</p>
+  <label><input id="agree" type="checkbox"> <span data-en="Apply hyphenation to this working copy.">Ich möchte die Trennungen in dieser Arbeitskopie setzen.</span></label>
+  <button id="set" class="primary" disabled data-en="Apply and verify">Trennungen setzen und prüfen</button>
+</section>
+<a id="download" class="download" download="Hyphenwise.pdf" hidden data-en="Download verified PDF">Geprüftes PDF herunterladen</a>
+<a id="preview" target="_blank" rel="noopener noreferrer" hidden data-en="Open PDF in new tab">PDF in neuem Tab öffnen</a>
+<button id="drivePdf" hidden data-en="Save PDF privately in My Drive">PDF privat in „Meine Ablage“ speichern</button>
+<a id="openPdf" class="download" target="_blank" rel="noopener noreferrer" hidden data-en="Open saved PDF in Drive">Gespeichertes PDF in Drive öffnen</a>
+<button id="remove" hidden data-en="Remove Hyphenwise breaks">Eigene Trennungen entfernen</button>
+<small data-en="The check applies to this PDF export. Fonts in the editor may change the line breaks. Remove the hyphens before editing.">Die Prüfung gilt für diesen PDF-Export. Andere Schriften im Editor können den Umbruch verändern. Vor dem Bearbeiten Trennungen entfernen.</small>
+<details id="fileInfo" hidden>
+  <summary data-en="PDF checksum">Prüfsumme der PDF-Datei</summary>
+  <p data-en="The browser computes the SHA-256 checksum locally.">Der Browser berechnet den SHA-256-Wert lokal.</p>
+  <code id="checksum"></code>
+</details>
+<details id="diagnostics">
+  <summary data-en="Test report">Testbericht</summary>
+  <p data-en="The report contains measurements and status messages without document text.">Der Bericht enthält Messwerte und Statusmeldungen ohne Dokumenttext.</p>
+  <textarea id="report" aria-label="Testbericht" readonly></textarea>
+  <button id="copy" data-en="Copy report">Bericht kopieren</button>
+</details>
+</section>
+<details id="privacy"><summary data-en="Privacy and data">Datenschutz</summary>
+  <p data-en="Hyphenwise uses Google Docs and Drive to create the copy and render its PDF. Word analysis runs locally. No text goes to third-party services. The working copy remains in My Drive until you delete it.">Hyphenwise erstellt die Kopie und das PDF über Google Docs und Drive. Die Wortanalyse läuft lokal. Kein Text geht an Drittanbieter. Die Kopie bleibt in „Meine Ablage“, bis du sie löschst.</p>
+  <p data-en="Only the Save button creates a separate PDF in Drive. You decide when to delete it. To verify copies and recover from interruptions, the add-on retains job IDs, the last copy ID and checksums in Google Apps Script.">Nur der Speicherknopf legt ein separates PDF in Drive an. Du entscheidest, wann du es löschst. Zur Prüfung und Wiederherstellung speichert das Add-on Auftragskennungen, die letzte Kopie-ID und Prüfsummen in Google Apps Script.</p>
+  <section id="forgetSection" hidden>
+    <p data-en="After removing all breaks you can permanently unlink this copy. The files stay in Drive. Hyphenwise can no longer edit this copy. For a new run, start from the original.">Nach der Rücknahme kannst du die Zuordnung dieser Kopie dauerhaft entfernen. Die Dateien bleiben in Drive. Hyphenwise kann diese Kopie danach nicht mehr bearbeiten. Für einen neuen Lauf starte im Original.</p>
+    <label><input id="forgetCheck" type="checkbox"> <span data-en="I want to unlink this working copy.">Ich möchte diese Arbeitskopie lösen.</span></label>
+    <button id="forget" disabled data-en="Permanently unlink this copy">Zuordnung dieser Kopie dauerhaft entfernen</button>
+  </section>
+  <details id="records" hidden>
+    <summary data-en="Manage other copy records">Weitere Zuordnungen verwalten</summary>
+    <p data-en="This covers your whole account, including live and deleted copies. Hyphenwise uses its last confirmed status. Only unused or fully restored copies and failed requests qualify. This open copy, active work and uncertain records stay protected.">Das betrifft dein ganzes Konto, auch vorhandene und gelöschte Kopien. Es gilt der letzte bestätigte Stand im Add-on. Nur unbenutzte oder vollständig zurückgesetzte Kopien und fehlgeschlagene Aufträge kommen infrage. Die geöffnete Kopie, laufende Vorgänge und unklare Belege bleiben geschützt.</p>
+    <button id="inspectRecords" data-en="Check records">Zuordnungen prüfen</button>
+    <p id="recordsInfo" role="status" aria-live="polite"></p>
+    <div id="recordsConfirm" hidden>
+      <label><input id="recordsCheck" type="checkbox"> <span data-en="Permanently unlink the entire batch. Files stay in Drive. Hyphenwise will no longer be able to edit those copies.">Alle Zuordnungen dieser Gruppe dauerhaft lösen. Dateien bleiben in Drive. Hyphenwise kann die betroffenen Kopien danach nicht mehr bearbeiten.</span></label>
+      <button id="removeRecords" disabled data-en="Remove these records">Diese Zuordnungen entfernen</button>
+    </div>
+  </details>
+</details>
+<details><summary data-en="Licenses and sources">Lizenzen und Quellen</summary><pre>__NOTICES__</pre></details>
 <!--LIBS-->
 <script>
 (function () {
   "use strict";
-  const $ = (id) => document.getElementById(id);
-  // google.script.run als Promise: server.name(args) ruft die gleichnamige Funktion in Code.gs auf
+  const $ = id => document.getElementById(id);
+  const release = __RELEASE__;
+  let en = release && typeof navigator !== "undefined" && !/^de/i.test(navigator.language || "de");
+  let lastMessage = null, role, makeLabel, skipLabel, recordsLabel, cleanupPlan, surnameLabel;
+  const tr = (de,english) => en ? english : de;
+  function localize() {
+    if (document.documentElement) document.documentElement.lang = tr("de","en");
+    for (const node of document.querySelectorAll?.("[data-en]") || []) {
+      if (!node.dataset.de) node.dataset.de = node.textContent;
+      node.textContent = tr(node.dataset.de,node.dataset.en);
+    }
+    $("build").textContent = (release ? "Version " : tr("Testversion ","Test build "))+"__BUILD__";
+    $("diagnostics").hidden = release;
+    $("switchUI").textContent = tr("English","Deutsch");
+    $("switchUI").lang = tr("en","de");
+    if (lastMessage) $("status").textContent = tr(...lastMessage);
+    if (role) $("roleInfo").textContent = tr(...role);
+    if (makeLabel) $("makeWork").textContent = tr(...makeLabel);
+    if (skipLabel) $("skips").textContent = tr(...skipLabel);
+    if (recordsLabel) $("recordsInfo").textContent = tr(...recordsLabel);
+    if (surnameLabel) $("surnameInfo").textContent = tr(...surnameLabel);
+    if (!$("review").hidden) renderReview();
+  }
+  $("switchUI").onclick = () => { en = !en; localize(); };
   const server = new Proxy({}, {
     get: (_, name) => (...args) => new Promise((resolve, reject) => {
-      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+      // Bei einer verlorenen Antwort niemals selbständig erneut schreiben.
+      const timer = typeof setTimeout === "function" ? setTimeout(()=>reject(Error("HW_CONTEXT")),120000) : null;
+      function settle(fn) { return value => { if (timer) clearTimeout(timer); fn(value); }; }
+      google.script.run.withSuccessHandler(settle(resolve)).withFailureHandler(settle(reject))[name](...args);
     }),
   });
-  const logLine = (msg) => { $("log").textContent += msg + "\n"; };
+  function status(text, cls, english) {
+    lastMessage = [text,english || HyphenwiseFlow.englishError(text)];
+    $("status").textContent = tr(...lastMessage);
+    $("status").className = cls || "";
+  }
   const flow = HyphenwiseFlow.createFlow(server, {
-    Core: HyphenwiseCore, Patterns: HyphenwisePatternsDe1996, Pdf: HyphenwisePdf, Align: HyphenwiseAlign,
+    Languages: HyphenwiseLanguages, Pdf: HyphenwisePdf, Align: HyphenwiseAlign,
     Layout: HyphenwiseLayout, Planner: HyphenwisePlanner, inflate: HyphenwiseFlow.browserInflate,
-  }, { log: logLine });
-  const report = { tool: "hyphenwise-stufe-0", build: "__BUILD__", patterns: HyphenwisePatternsDe1996.source, runs: [] };
-  const buttons = ["gate", "set", "remove", "bench100", "bench1000", "sleep"];
-
-  const pct = (x) => (x === null || x === undefined ? "–" : x + " %");
-
-  function summary(r) {
-    if (r.error && r.run !== "zeitgrenze") {
-      return "Fehler" + (r.stage && r.stage !== "start" ? " im Schritt „" + r.stage + "“" : "") + ": " + r.error +
-        (r.rangesNow ? " Im Dokument stehen " + r.rangesNow + " gesetzte Striche: bitte „3. Entfernen“ drücken." : "");
-    }
-    if (r.run === "grundpruefung") return r.ok ? "Grundprüfung bestanden." : "Grundprüfung nicht bestanden" + (r.reason ? " (" + r.reason + ")" : "") + ".";
-    if (r.run === "setzen") {
-      const seen = " Nachgerechnet: " + (r.linesPassedGate || 0) + " von " + r.linesTotal + " Zeilen im PDF.";
-      if (!r.hyphensPlanned) return "Nichts zu setzen." + seen;
-      const f = r.final;
-      const v = r.verify;
-      return (r.ok ? "Gesetzt: " : "Gesetzt, aber mit Auffälligkeiten: ") + f.hyphens + " Striche auf " + r.pages + " Seiten in " +
-        Math.round(r.totalMs / 100) / 10 + " s. Zurückgenommen: " + v.drop + ". Im neuen PDF nicht gefunden: " + v.unmatched +
-        " Absätze. Mitten in der Zeile: " + f.midLine + ". Wortteil allein: " + f.loneFragment + "." +
-        (Object.keys(f.pages || {}).length ? " Striche auf den Seiten: " + Object.keys(f.pages).join(", ") + "." : "") + seen +
-        " Abdeckung dort " + pct(r.coverage) + ", geschätzt für alle zugeordneten Absätze " + pct(r.coverageEstimate) + "." +
-        (r.noWidth.count ? " Ohne bekannte Strichbreite: " + r.noWidth.count + " Trennstellen." : "") +
-        (r.rollbackIncomplete ? " Rücknahme unvollständig!" : "") +
-        (r.warnings.length ? " Hinweise: " + r.warnings.join(", ") + "." : "");
-    }
-    if (r.run === "entfernen") {
-      const same = r.identical === true ? "ja" : r.identical === false ? "nein" : "nicht prüfbar";
-      return "Entfernt: " + r.removed + (r.expected ? " von " + r.expected + " gesetzten" : " (vorher nichts gesetzt)") + ". Text zeichengleich: " + same + "." +
-        (r.notHyphen ? " Markierungen ohne ihr Zeichen: " + r.notHyphen + "." : "") + (r.tabChanged ? " Achtung: anderer Tab als beim Setzen." : "");
-    }
-    if (r.run === "bereiche") return r.n + " Bereiche: anlegen " + r.addMs + " ms, lesen " + r.getMs + " ms, löschen " + r.removeMs + " ms.";
-    if (r.run === "zeitgrenze") return r.ok ? "45 Sekunden gingen durch (" + r.callMs + " ms)." : "Abbruch nach " + r.callMs + " ms: " + r.error;
-    return "";
+  }, { log: text => status(text,"",text.startsWith("Schreiben") ? "Applying breaks …" :
+    text.startsWith("Zurück") ? "Correcting line breaks …" : text.startsWith("Plan") ? "Planning line breaks …" :
+    text.startsWith("Export") ? "Checking PDF export …" : "Reading document layout …"), requireGuard: true });
+  const report = { tool: "Hyphenwise", build: "__BUILD__", runs: [] };
+  $("language").value = "de-DE";
+  $("profile").value = "balanced";
+  let busy = false, pdfUrl = null, displayedRunId = null;
+  let canUnlink = false, unlinkProof = null;
+  let suggestions = [], visible = 20;
+  let surnames = null, candidates = new Set(), inspection = 0;
+  localize();
+  function resetApproval(checking) {
+    $("agree").checked = false;
+    $("agree").disabled = checking;
+    $("set").disabled = true;
   }
-
-  async function runButton(id, fn) {
-    buttons.forEach((b) => { $(b).disabled = true; });
-    $("log").textContent = "";
-    $("status").textContent = "Läuft …";
-    $("status").className = "";
-    let r;
+  function freeSlots() {
+    const words = $("protect").value.normalize("NFC").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+    return Math.max(0,500-new Set(words).size);
+  }
+  function clearReview() {
+    resetApproval(false);
+    suggestions = [];
+    candidates.clear();
+    $("surnames").disabled = $("onlyNames").checked = $("protectNames").disabled = false;
+    $("surnames").hidden = false;
+    $("onlyNamesLabel").hidden = $("protectNames").hidden = true;
+    surnameLabel = null;
+    $("surnameInfo").textContent = "";
+    $("review").hidden = true;
+    $("review").open = false;
+    $("wordSearch").value = "";
+    $("wordList").replaceChildren?.();
+  }
+  function renderReview() {
+    const list = $("wordList");
+    if (!document.createElement) return;
+    const q = $("wordSearch").value.normalize("NFC").trim().toLowerCase();
+    const filtered = suggestions.filter(r => (!$("onlyNames").checked || candidates.has(r.word.normalize("NFC"))) &&
+      r.word.normalize("NFC").toLowerCase().includes(q));
+    const free = freeSlots();
+    $("protectNames").disabled = candidates.size > free;
+    $("protectNames").hidden = !candidates.size || !!q || !$("onlyNames").checked;
+    list.replaceChildren();
+    $("more").hidden = filtered.length <= visible;
+    if (!filtered.length) list.textContent = tr("Keine Treffer","No matches");
+    for (const {word,marked} of filtered.slice(0,visible)) {
+      const control = document.createElement("button");
+      control.disabled = !free;
+      const description = candidates.has(word.normalize("NFC")) ? tr(" · möglicher Name"," · possible name") : "";
+      control.textContent = marked + description;
+      control.setAttribute("aria-label",tr(marked+" ganz lassen","Keep "+marked+" whole") + description);
+      control.onclick = () => {
+        if (busy || $("gate").disabled || control.disabled) return;
+        resetApproval(false);
+        const next = (($("protect").value || "").trim()+"\n"+word).trim();
+        try { HyphenwiseLanguages.select($("language").value,next); }
+        catch(e) { status(flow.errText(e),"bad"); return; }
+        $("protect").value = next;
+        $("protect").oninput();
+        $("exceptions").open = true;
+        $("gate").focus();
+        status("Wort geschützt. Bitte die Vorprüfung erneut starten.","ok","Word protected. Check the document again.");
+      };
+      list.append(control);
+    }
+  }
+  $("wordSearch").oninput = () => { visible = 20; renderReview(); };
+  $("onlyNames").onchange = $("wordSearch").oninput;
+  $("surnames").onclick = async () => {
+    if (busy || !suggestions.length || $("gate").disabled || $("surnames").disabled) return;
+    const current = suggestions;
+    function note(de,eng) {
+      surnameLabel = [de,eng];
+      $("surnameInfo").textContent = tr(...surnameLabel);
+    }
+    $("surnames").disabled = true;
+    resetApproval(true);
+    note("Lokale Prüfung wird vorbereitet …","Preparing local review …");
     try {
-      r = await fn();
-    } catch (e) {
-      r = { run: id, ok: false, error: String((e && e.message) || e) };
+      if (!surnames) {
+        const index = await server.getSurnameIndex();
+        if (typeof index !== "string" || index.length > 2000000) throw Error();
+        const bytes = await HyphenwiseFlow.browserInflate(HyphenwiseFlow.base64ToBytes(index), {maxOutputLength:4000000});
+        const sha = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+        if (Array.from(sha,b=>b.toString(16).padStart(2,"0")).join("") !== "__SURNAME_HASH__") throw Error();
+        surnames = new Set(new TextDecoder().decode(bytes).trimEnd().split("\n"));
+      }
+      if (current !== suggestions) return;
+      candidates = new Set(current.map(x=>x.word.normalize("NFC")).filter(w=>surnames.has(w)));
+      const count = candidates.size;
+      $("wordSearch").value = "";
+      $("surnames").hidden = true;
+      $("onlyNamesLabel").hidden = !count;
+      $("onlyNames").checked = !!count;
+      const free = freeSlots();
+      note(count+" mögliche Familiennamen. Auch normale Wörter können Treffer sein. Bitte prüfen. In der Schutzliste sind "+free+
+        " von 500 Plätzen frei."+(count>free ? " Für alle Treffer reicht der Platz nicht. Bitte die Liste anpassen." : ""),
+        count+" possible surnames. Common words can match too. Please review. The list has "+free+
+        " of 500 spaces left."+(count>free ? " Too many matches to add together. Adjust your list." : ""));
+      visible = 20;
+      renderReview();
+    } catch {
+      if (current !== suggestions) return;
+      $("surnames").disabled = false;
+      note("Namensprüfung nicht verfügbar. Bitte die Liste selbst prüfen.","Name check unavailable. Please inspect the list.");
+    } finally {
+      if (current === suggestions) resetApproval(false);
     }
-    r.at = new Date().toISOString();
-    report.runs.push(r);
-    $("report").value = JSON.stringify(report, null, 1);
-    $("status").textContent = summary(r);
-    $("status").className = r.ok === true ? "ok" : r.ok === null ? "" : "bad";
-    buttons.forEach((b) => { $(b).disabled = false; });
-  }
-
-  $("gate").onclick = () => runButton("grundpruefung", flow.runGate);
-  $("set").onclick = () => runButton("setzen", flow.runSet);
-  $("remove").onclick = () => runButton("entfernen", flow.runRemove);
-  $("bench100").onclick = () => runButton("bereiche", () => flow.runBench(100));
-  $("bench1000").onclick = () => runButton("bereiche", () => flow.runBench(1000));
-  $("sleep").onclick = () => runButton("zeitgrenze", () => flow.runSleep(45));
-  $("copy").onclick = async () => {
-    const area = $("report");
-    try { await navigator.clipboard.writeText(area.value); }
-    catch (e) { area.select(); document.execCommand("copy"); }
   };
+  $("protectNames").onclick = () => {
+    if (busy || $("gate").disabled || $("protectNames").hidden || !candidates.size) return;
+    resetApproval(false);
+    if ($("protectNames").disabled || candidates.size > freeSlots()) return;
+    const next = [$("protect").value.trim(),...candidates].filter(Boolean).join("\n");
+    try { HyphenwiseLanguages.select($("language").value,next); }
+    catch(e) { status(flow.errText(e),"bad"); return; }
+    $("protect").value = next;
+    $("protect").oninput();
+    $("exceptions").open = true;
+    $("gate").focus();
+    status("Namen in die Schutzliste übernommen. Bitte die Vorprüfung erneut starten.","ok",
+      "Names added to the protected list. Check the document again.");
+  };
+  $("more").onclick = () => { visible += 20; renderReview(); };
+  function reset() {
+    clearRecords();
+    clearReview();
+    unlinkProof = null;
+    $("forgetSection").hidden = $("forget").disabled = true;
+    $("forgetCheck").checked = false;
+    $("retry").hidden = true;
+    $("skips").hidden = true;
+    skipLabel = null;
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = null;
+    $("drivePdf").hidden = true;
+    for (const id of ["download", "preview", "openPdf"]) {
+      $(id).removeAttribute("href");
+      $(id).hidden = true;
+    }
+    $("fileInfo").hidden = true;
+    $("fileInfo").open = false;
+    $("checksum").textContent = "";
+    $("consent").hidden = true;
+    $("agree").checked = false;
+    $("set").disabled = true;
+    $("remove").hidden = true;
+    $("gate").disabled = true;
+    $("gate").className = "primary";
+  }
+  async function refresh(initial, checked) {
+    const current = checked || await server.countLeftovers();
+    displayedRunId = current.guard ? current.guard.runId : null;
+    if (current.blocked) {
+      $("retry").hidden = false;
+      status(current.changed
+        ? "Die Arbeitskopie wurde seit dem Setzen geändert. Zum Schutz deiner Änderungen ist die Rücknahme gesperrt. Bitte deine Bearbeitungen sichern."
+        : "Status oder Markierungen sind unklar. Bitte die Arbeitskopie prüfen und eine neue Kopie verwenden.", "bad",
+        current.changed ? "The copy has changed. Removal is blocked to protect your edits. Save your changes." :
+          "The status or marks are uncertain. Check your copy and start with a new one.");
+      return;
+    }
+    $("remove").hidden = !current.stage;
+    $("gate").disabled = !!current.stage;
+    if (canUnlink && !current.stage && current.proof) {
+      unlinkProof = current.proof;
+      $("forgetSection").hidden = false;
+    }
+    if (initial) {
+      if (current.stage === "pending") status("Der vorige Lauf wurde nicht abschließend geprüft. Bitte die Trennungen entfernen.", "bad","The previous run was not verified. Remove its breaks first.");
+      else if (current.stage) status("Diese Kopie enthält Trennungen aus einem früheren Lauf.","","This copy contains earlier Hyphenwise breaks.");
+      else status("Bereit zur Vorprüfung.","","Ready to check the document.");
+    }
+  }
+  async function show(r) {
+    if (r.error || r.leftoverError) return status(r.error || r.leftoverError, "bad");
+    if (r.run === "entfernen") {
+      if (r.ok === null) return status("Keine eigenen Trennungen vorhanden.","","No Hyphenwise breaks found.");
+      if (r.ok) return status(r.removed + " Trennungen entfernt. Ausgangsstand des geprüften Textes wiederhergestellt.", "ok",r.removed+" breaks removed. The checked text has been restored.");
+      return status("Rücknahme nicht bestätigt. Bitte die Arbeitskopie verwerfen.", "bad","Removal could not be verified. Start with a new copy.");
+    }
+    if (r.ok === false) return status("Prüfung fehlgeschlagen. Kein PDF freigegeben. Bitte die Trennungen entfernen oder die Kopie verwerfen.", "bad","Verification failed. No PDF was released. Remove the breaks or start with a new copy.");
+    const skipped = r.statuses["ausgelassen:sprachmix"] || 0;
+    const counts = (r.linesPassedGate || 0) + " von " + r.linesTotal + " Ausgangszeilen geprüft (" + r.locale + ")." +
+      (skipped ? " " + skipped + (skipped === 1 ? " Absatz" : " Absätze") +
+        " mit Hinweisen auf eine andere Sprache ausgelassen." : "");
+    const comparison = r.profile === "balanced" && r.compactCount
+      ? " Kompakt würde " + r.compactCount + " Trennungen planen. " : " ";
+    const omitted = Object.entries(r.statuses).filter(([k])=>!["geplant","keine-trennung"].includes(k)).reduce((n,[,v])=>n+v,0);
+    if (omitted) {
+      skipLabel = [omitted+" Absätze ausgelassen. Dazu zählen geschützte Inhalte und nicht sicher messbare Zeilen.",
+        omitted+" paragraphs skipped, including protected content and uncertain layouts."];
+      $("skips").hidden = false;
+      $("skips").textContent = tr(...skipLabel);
+    }
+    const enCounts = (r.linesPassedGate||0)+" of "+r.linesTotal+" lines checked ("+r.locale+")."+
+      (skipped ? " Skipped "+skipped+" paragraphs with another language." : "");
+    if (!r.hyphensPlanned) return status("Keine passende Trennung geplant." + comparison + counts,"","No suitable breaks. "+enCounts);
+    if (r.run === "grundpruefung") {
+      $("consent").hidden = !r.writable;
+      suggestions = flow.suggestions();
+      visible = 20;
+      $("review").hidden = !suggestions.length;
+      if (suggestions.length) renderReview();
+      if (r.writable) $("gate").className = "";
+      return status(r.hyphensPlanned + " Trennungen geplant." + comparison + counts +
+        (r.writable ? "" : " Für dieses Dokument ist nur die Vorprüfung freigegeben."),"",
+        r.hyphensPlanned+" breaks planned. "+(comparison.trim() ? "Compact would plan "+r.compactCount+" breaks. " : "")+enCounts+
+          (r.writable ? "" : " Read-only check for this document."));
+    }
+    if (r.ok && flow.state.pdf) {
+      const file = new Blob([HyphenwiseFlow.base64ToBytes(flow.state.pdf)], {type:"application/pdf"});
+      flow.state.pdf = null;
+      // Beide Links und die lokale Prüfsumme beziehen sich auf dieselbe, bereits geprüfte Datei.
+      try {
+        const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+        $("checksum").textContent = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+        $("fileInfo").hidden = false;
+        $("drivePdf").hidden = false;
+      } catch {
+        // Die optionale Prüfsumme ist nicht in allen eingebetteten Browsern verfügbar.
+        $("fileInfo").hidden = true;
+      }
+      pdfUrl = URL.createObjectURL(file);
+      for (const id of ["download", "preview"]) {
+        $(id).href = pdfUrl;
+        $(id).hidden = false;
+      }
+      status(r.final.hyphensVerified + " von " + r.hyphensPlanned + " Trennungen im PDF bestätigt. " +
+        "Maximal " + r.final.longestRun + (r.final.longestRun === 1 ? " getrennte Zeile" : " getrennte Zeilen") + " in Folge je Absatz. " +
+        (r.final.pageEnds ? "Am Seitenwechsel verbleiben " + r.final.pageEnds + ". " : "") +
+        (r.rollback ? r.rollback.removed + " zurückgenommen. " : "") + counts +
+        " Dauer " + (r.totalMs / 1000).toFixed(1) + " s.", "ok",
+        r.final.hyphensVerified+" of "+r.hyphensPlanned+" breaks verified in the PDF. "+
+        (r.final.longestRun === 1 ? "No consecutive hyphenated lines per paragraph. " :
+          "At most "+r.final.longestRun+" consecutive hyphenated lines per paragraph. ")+
+        (r.final.pageEnds ? r.final.pageEnds+" at page breaks. " : "")+
+        enCounts+" "+(r.totalMs/1000).toFixed(1)+" s.");
+    }
+  }
+  async function workspace(state) {
+    canUnlink = state.mode === "copy";
+    $("records").hidden = !release && state.mode === "readonly";
+    $("tools").hidden = state.mode === "source";
+    $("workspace").hidden = state.mode !== "source";
+    if (state.mode !== "source") {
+      role = state.reason === "UNLINKED"
+        ? ["Keine aktive Zuordnung für diese Kopie. Bitte im Original beginnen.","This copy has no active record. Start from the original."]
+        : state.mode === "copy"
+        ? ["Private Arbeitskopie · Dein Original bleibt unverändert.","Private working copy · Your original stays unchanged."]
+        : ["Nur Vorprüfung · Diese Datei ist schreibgeschützt.","Preview only · This file is read-only."];
+      $("roleInfo").textContent = tr(...role);
+      return refresh(true);
+    }
+    role = ["Geschütztes Original · Die Kopie wird privat in „Meine Ablage“ erstellt.",
+      "Protected original · Your private copy will be created in My Drive."];
+    $("roleInfo").textContent = tr(...role);
+    $("openWork").hidden = !state.url;
+    if (state.url) $("openWork").href = state.url;
+    else $("openWork").removeAttribute("href");
+    $("makeWork").hidden = false;
+    $("abandon").hidden = !state.pending;
+    makeLabel = state.pending ? ["Status prüfen","Check status"] : state.url ?
+      ["Weitere Kopie erstellen","Create another copy"] : ["Arbeitskopie erstellen","Create working copy"];
+    $("makeWork").textContent = tr(...makeLabel);
+    $("makeWork").className = state.url ? "" : "primary";
+    if (state.pending) status("Kopierstatus unklar. Erneut prüfen legt keine zweite Kopie an.","bad",
+      "Copy status unknown. Checking again will not create a second copy.");
+    else if (state.outdated) status("Stand der letzten Kopie unbestätigt. Bei Änderungen bitte eine neue Kopie erstellen.","bad",
+      "The last copy may be out of date. Create a new copy if your original has changed.");
+    else if (state.message) status(state.message,"bad","Last copy could not be verified. Create a new copy.");
+    else if (state.url) status("Öffne die Arbeitskopie und starte dort Hyphenwise.","","Open the working copy and start Hyphenwise there.");
+    else status("Die Silbentrennung läuft ausschließlich in der Arbeitskopie.","","Hyphenation runs only in the working copy.");
+    async function changeCopy(abandon) {
+      if (busy) return;
+      busy = true;
+      clearRecords();
+      $("abandon").disabled = $("makeWork").disabled = true;
+      $("openWork").hidden = true;
+      if (state.pending) status("Auftrag wird geprüft …","","Checking request …");
+      else status("Private Kopie wird erstellt …","","Creating private copy …");
+      try {
+        const result = await (abandon ? server.abandonCopy(state.ticket) : server.createWorkingCopy(state.ticket));
+        const next = result.mode ? result : await server.getWorkspace();
+        await workspace(next);
+        if (!result.mode && result.message) status(result.message, "bad",result.errorCode ?
+          HyphenwiseFlow.englishError(flow.errText(Error(result.errorCode))) : "Copy not confirmed. Check file access and try again.");
+      } catch {
+        $("abandon").hidden = $("makeWork").hidden = true;
+        $("retry").hidden = false;
+        status("Antwort ausgeblieben. Bitte den Kopierstatus prüfen.", "bad","No response received. Check copy status.");
+      } finally {
+        busy = false;
+        $("abandon").disabled = $("makeWork").disabled = false;
+      }
+    }
+    $("makeWork").onclick = () => changeCopy(false);
+    $("abandon").onclick = () => changeCopy(true);
+  }
+  async function run(fn) {
+    if (busy) return;
+    busy = true;
+    reset();
+    $("capitals").disabled = $("profile").disabled = $("language").disabled = $("protect").disabled = true;
+    status("Prüfung läuft …","","Checking document …");
+    try {
+      if (!fn) return await workspace(await server.getWorkspace());
+      const r = await fn();
+      if (!release) {
+        r.at = new Date().toISOString();
+        report.runs.push(r);
+        if (report.runs.length > 12) report.runs.shift();
+        $("report").value = JSON.stringify(report, null, 1);
+      }
+      if ([r.error,r.leftoverError].includes(flow.errText(Error("HW_COPY")))) {
+        role = ["Schreibzugriff nicht bestätigt.","Write access is unconfirmed."];
+        $("roleInfo").textContent = tr(...role);
+        $("retry").hidden = false;
+        return status(flow.errText(Error("HW_COPY")), "bad");
+      }
+      await refresh(false, r.ok === true ? flow.state.status : null);
+      if (!$("gate").disabled || !$("remove").hidden) await show(r);
+    } catch (e) {
+      reset();
+      $("retry").hidden = false;
+      status("Dokumentstatus unbekannt. " + flow.errText(e) + " Falls die Statusprüfung scheitert, öffne Hyphenwise erneut in dieser Kopie.",
+        "bad","Status unknown. "+HyphenwiseFlow.englishError(flow.errText(e))+" If the check fails, reopen Hyphenwise in this copy.");
+    } finally {
+      busy = false;
+      $("capitals").disabled = $("profile").disabled = $("language").disabled = $("protect").disabled = $("gate").disabled;
+    }
+  }
+  function configure() {
+    flow.configure($("language").value, $("protect").value, $("profile").value, !!$("capitals").checked);
+  }
+  $("capitals").onchange = $("profile").onchange = $("language").onchange = $("protect").oninput = () => {
+    if (busy || $("gate").disabled) return;
+    configure();
+    clearReview();
+    $("skips").hidden = true;
+    $("consent").hidden = true;
+    $("agree").checked = false;
+    $("set").disabled = true;
+    $("gate").className = "primary";
+    status("Einstellungen geändert. Bitte die Vorprüfung starten.","","Settings changed. Check the document again.");
+  };
+  $("retry").onclick = () => run(null);
+  function recordStatus(de,english) {
+    recordsLabel = [de,english];
+    $("recordsInfo").textContent = tr(...recordsLabel);
+  }
+  function clearRecords() {
+    inspection++;
+    cleanupPlan = null;
+    $("recordsConfirm").hidden = $("removeRecords").disabled = true;
+    $("recordsCheck").checked = false;
+    recordStatus("","");
+  }
+  $("privacy").ontoggle = $("records").ontoggle = e => {
+    if (!e.currentTarget.open) {
+      clearRecords();
+      $("forgetCheck").checked = false;
+      $("forget").disabled = true;
+    }
+  };
+  $("recordsCheck").onchange = () => { $("removeRecords").disabled = !$("recordsCheck").checked; };
+  $("inspectRecords").onclick = () => records(false);
+  $("removeRecords").onclick = () => records(true);
+  async function records(remove) {
+    if (busy || (remove && (!cleanupPlan || !$("recordsCheck").checked || $("removeRecords").disabled))) return;
+    busy = $("inspectRecords").disabled = true;
+    const request = remove ? { confirm:true, proof:cleanupPlan.proof, count:cleanupPlan.count } : null;
+    clearRecords();
+    const version = inspection;
+    recordStatus("Zuordnungen werden geprüft …","Checking records …");
+    // Nach einer verlorenen Antwort kann der letzte Verweis bereits entfernt sein.
+    if (remove && !$("workspace").hidden) {
+      $("workspace").hidden = true;
+      $("openWork").removeAttribute("href");
+      $("retry").hidden = false;
+      status("Bitte vor dem nächsten Kopieren den Dokumentstatus prüfen.","","Check document status before creating a copy.");
+    }
+    try {
+      const result = await server.manageCopyRecords(request);
+      if (version !== inspection) return;
+      if (remove) {
+        if (result.removed !== request.count) throw Error("HW_CONFLICT");
+        recordStatus(result.removed+" Zuordnungen entfernt. Alle Dateien bleiben erhalten. Prüfe bei Bedarf die nächste Gruppe.",
+          result.removed+" records removed. All files remain in Drive. Check again for more records.");
+      } else {
+        cleanupPlan = result;
+        recordStatus("Von "+result.total+" verfügbaren Zuordnungen würdest du jetzt "+result.count+" entfernen. Geschützt bleiben "+result.kept+".",
+          "You can remove "+result.count+" of "+result.total+" available records now. "+result.kept+" will stay protected.");
+        $("recordsConfirm").hidden = !result.count;
+      }
+    } catch {
+      recordStatus("Status unbestätigt. Bitte die Zuordnungen erneut prüfen.","Status unknown. Check the records again.");
+    } finally {busy = $("inspectRecords").disabled = false;}
+  }
+  $("forgetCheck").onchange = () => { $("forget").disabled = !$("forgetCheck").checked; };
+  $("forget").onclick = async () => {
+    if (busy || !unlinkProof || !$("forgetCheck").checked || $("forget").disabled) return;
+    busy = true;
+    const proof = unlinkProof;
+    reset();
+    $("tools").hidden = true;
+    $("privacy").open = false;
+    role = null;
+    $("roleInfo").textContent = "";
+    status("Zuordnung wird geprüft …","","Checking the copy record …");
+    try {
+      const result = await server.forgetWorkingCopy({ proof, confirm: true });
+      if (!result.forgotten) throw Error("HW_CONFLICT");
+      canUnlink = false;
+      status("Zuordnung entfernt. Alle Dateien bleiben erhalten. Bitte starte künftig im Original.","ok",
+        "Copy unlinked. All files remain in Drive. Start again from the original.");
+    } catch {
+      $("retry").hidden = false;
+      status("Entfernen der Zuordnung nicht bestätigt. Bitte Dokumentstatus prüfen.","bad",
+        "Unlinking could not be confirmed. Check document status.");
+    } finally {busy = false;}
+  };
+  $("drivePdf").onclick = async () => {
+    if (busy || !pdfUrl || $("drivePdf").hidden || !flow.state.guard || !$("checksum").textContent) return;
+    busy = $("drivePdf").disabled = $("remove").disabled = true;
+    status("PDF mit der geprüften Datei abgleichen …","","Comparing the PDF with the verified file …");
+    try {
+      const {url} = await server.saveVerifiedPdf(flow.state.guard,$("checksum").textContent);
+      if (!/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{20,128}\/view$/.test(url)) throw Error("HW_PDF");
+      $("openPdf").href = url;
+      $("openPdf").hidden = false;
+      $("drivePdf").hidden = true;
+      status("Geprüftes PDF privat in „Meine Ablage“ gespeichert. Die Datei bleibt nach der Rücknahme erhalten.","ok",
+        "Verified PDF saved privately in My Drive. Removing breaks will keep the file.");
+    } catch (e) {
+      status("Speichern nicht bestätigt. Bitte „Meine Ablage“ prüfen oder das geprüfte PDF direkt herunterladen.","bad",
+        "Save not confirmed. Check My Drive or download the verified PDF directly.");
+    } finally { busy = $("drivePdf").disabled = $("remove").disabled = false; }
+  };
+  $("gate").onclick = () => { configure(); return run(flow.runGate); };
+  $("agree").onchange = () => {
+    if ($("agree").disabled || $("consent").hidden) $("agree").checked = false;
+    $("set").disabled = !$("agree").checked;
+  };
+  $("set").onclick = () => {
+    if (!busy && !$("consent").hidden && !$("agree").disabled && $("agree").checked && !$("set").disabled) {
+      configure(); return run(() => flow.runSet(true));
+    }
+  };
+  $("remove").onclick = () => run(() => flow.runRemove(displayedRunId));
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("report").value); $("copy").textContent = "Kopiert"; }
+    catch (e) { $("report").select(); $("copy").textContent = "Markierten Text kopieren"; }
+  };
+  if (release && document.body?.dataset.privacy === "only") {
+    $("privacy").open = $("records").open = true;
+    $("records").hidden = false;
+    $("tools").hidden = $("workspace").hidden = $("status").hidden = true;
+    role = ["Zuordnungen verwalten · Dabei wird kein Dokumenttext gelesen.","Manage records · No document text will be read."];
+    $("roleInfo").textContent = tr(...role);
+  } else run(null);
 })();
 </script>
 </body>

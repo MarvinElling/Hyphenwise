@@ -5,13 +5,18 @@ stehen mehrzeilige Fußnoten, dazu Kopfzeile und eine zweizeilige Fußzeile mit 
 in drei Größen, Blocksatz und linksbündig, einige Absätze mit Einzug rechts. Der Text ist erfunden und
 wird mit festem Startwert erzeugt, jeder Lauf liefert dieselbe Datei.
 
-Aufruf: python3 -I rest/testdoc2-docx.py <ausgabeordner>
-Schreibt testdoc2.docx und spec.json (Absätze mit Stil, Fußnoten) in den Ordner.
+Aufruf: python3 -I rest/testdoc2-docx.py <ausgabeordner> [--nr 3] [--schrift3 Lora] [--striche <set-requests.json>]
+Schreibt testdoc<nr>.docx und spec.json (Absätze mit Stil, Fußnoten) in den Ordner, mit --striche nur
+testdoc<nr>-gesetzt.docx.
+
+Testdokument 3 (14.12.2026) hat denselben Text. Statt Georgia, das Docs vom Rechner des Nutzers nimmt, steht
+darin eine Schrift, die Docs selbst mitliefert. --striche setzt die von rest/flow-run.js geplanten Striche
+gleich in den Text ein (testdoc3-gesetzt.docx); das erspart Hunderte Schreibanfragen.
 """
+import argparse
 import json
 import os
 import random
-import sys
 import zipfile
 from xml.sax.saxutils import escape
 
@@ -219,9 +224,9 @@ def footnotes_xml(footnotes):
     return f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:footnotes {W_NS}>{sep}{items}</w:footnotes>'
 
 
-def header_xml():
+def header_xml(nr):
     return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {W_NS}><w:p><w:pPr><w:jc w:val="right"/></w:pPr>'
-            f'{run_xml("Hyphenwise Stufe 0 – Testdokument 2 (synthetisch, kann gelöscht werden)", "Arial", 18)}</w:p></w:hdr>')
+            f'{run_xml(f"Hyphenwise Stufe 0 – Testdokument {nr} (synthetisch, kann gelöscht werden)", "Arial", 18)}</w:p></w:hdr>')
 
 
 def footer_xml():
@@ -272,11 +277,37 @@ DOC_RELS = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </Relationships>'''
 
 
+def insert_hyphens(paras, path):
+    """Setzt Striche an den Dokumentindizes aus set-requests.json ein (Stand vor dem Schreiben)."""
+    with open(path, encoding="utf-8") as f:
+        wanted = sorted(r["insertText"]["location"]["index"] for r in json.load(f))
+    start, done = 1, 0  # der Haupttext eines Google-Dokuments beginnt bei Index 1
+    for p in paras:
+        text = p["text"]
+        at = [i - start for i in wanted if start < i < start + len(text)]
+        if at and "footnoteAt" in p:
+            raise SystemExit("Strich in einem Absatz mit Fußnote: nicht vorgesehen")
+        p["text"] = "".join(("-" if i in at else "") + ch for i, ch in enumerate(text))
+        done += len(at)
+        start += len(text) + 1 + ("footnoteAt" in p)  # Absatzende und Fußnotenzeichen zählen je einen Index
+    if done != len(wanted):
+        raise SystemExit(f"nur {done} von {len(wanted)} Strichen zugeordnet")
+
+
 def main():
-    out = sys.argv[1]
+    args = argparse.ArgumentParser()
+    args.add_argument("out")
+    args.add_argument("--nr", type=int, default=2)
+    args.add_argument("--schrift3", default="Georgia")
+    args.add_argument("--striche")
+    a = args.parse_args()
+    out = a.out
     os.makedirs(out, exist_ok=True)
+    FONTS[2] = (a.schrift3, FONTS[2][1])
     paras, footnotes = build()
-    path = os.path.join(out, "testdoc2.docx")
+    if a.striche:
+        insert_hyphens(paras, a.striche)
+    path = os.path.join(out, f"testdoc{a.nr}{'-gesetzt' if a.striche else ''}.docx")
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         # Feste Zeitstempel, damit dieselbe Eingabe dieselbe Datei ergibt
         def put(name, data):
@@ -289,10 +320,11 @@ def main():
         put("word/document.xml", document_xml(paras))
         put("word/styles.xml", STYLES)
         put("word/footnotes.xml", footnotes_xml(footnotes))
-        put("word/header1.xml", header_xml())
+        put("word/header1.xml", header_xml(a.nr))
         put("word/footer1.xml", footer_xml())
-    with open(os.path.join(out, "spec.json"), "w", encoding="utf-8") as f:
-        json.dump({"seed": SEED, "paragraphs": paras, "footnotes": footnotes}, f, ensure_ascii=False, indent=1)
+    if not a.striche:
+        with open(os.path.join(out, "spec.json"), "w", encoding="utf-8") as f:
+            json.dump({"seed": SEED, "paragraphs": paras, "footnotes": footnotes}, f, ensure_ascii=False, indent=1)
     chars = sum(len(p["text"]) for p in paras)
     print(json.dumps({"paragraphs": len(paras), "headings": sum(p["style"] == "Heading1" for p in paras),
                       "footnotes": len(footnotes), "chars": chars, "bytes": os.path.getsize(path)}))

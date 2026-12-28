@@ -18,7 +18,7 @@ const { buildSnapshot } = require(path.join(__dirname, "rest-snapshot.js"));
 
 const libs = {
   Core: require(path.join(src, "core.js")),
-  Patterns: require(path.join(src, "patterns-de-1996.js")),
+  Languages: require(path.join(src, "languages.js")),
   Pdf: require(path.join(src, "pdfreader.js")),
   Align: require(path.join(src, "align.js")),
   Layout: require(path.join(src, "layout.js")),

@@ -1,0 +1,92 @@
+{
+  "languageSha256": "b04147ecb95bf1985b726a0ec8b61e7de413c7ad0c045e9078930a52725ffba7",
+  "locales": {
+    "de-DE": {
+      "counts": {
+        "surname": {
+          "words": 600,
+          "markedName": 84,
+          "offered": 484,
+          "inContext": 484
+        },
+        "given": {
+          "words": 300,
+          "markedName": 183,
+          "offered": 113,
+          "inContext": 0
+        },
+        "place": {
+          "words": 600,
+          "markedName": 399,
+          "offered": 195,
+          "inContext": 0
+        },
+        "control": {
+          "words": 1500,
+          "markedName": 12,
+          "offered": 1478,
+          "inContext": 1478
+        }
+      },
+      "decisionsSha256": "dad67b091c98bc9e751fc66084331bf19135f24b65a39a99a431fc38b0f0ea61"
+    },
+    "en-US": {
+      "counts": {
+        "surname": {
+          "words": 90,
+          "markedName": 64,
+          "offered": 15,
+          "inContext": 15
+        },
+        "given": {
+          "words": 110,
+          "markedName": 108,
+          "offered": 1,
+          "inContext": 0
+        },
+        "place": {
+          "words": 500,
+          "markedName": 431,
+          "offered": 53,
+          "inContext": 0
+        },
+        "control": {
+          "words": 800,
+          "markedName": 10,
+          "offered": 680,
+          "inContext": 0
+        }
+      },
+      "decisionsSha256": "6878f3c80b00e8560bc2785da3830005d5553b08e9cbade393347812bf1860c8"
+    },
+    "en-GB": {
+      "counts": {
+        "surname": {
+          "words": 90,
+          "markedName": 64,
+          "offered": 13,
+          "inContext": 13
+        },
+        "given": {
+          "words": 110,
+          "markedName": 108,
+          "offered": 1,
+          "inContext": 0
+        },
+        "place": {
+          "words": 500,
+          "markedName": 431,
+          "offered": 49,
+          "inContext": 0
+        },
+        "control": {
+          "words": 800,
+          "markedName": 10,
+          "offered": 676,
+          "inContext": 0
+        }
+      },
+      "decisionsSha256": "f3ad15a6d50f174c554b4c8728472dbd047f690f9d1d3c389216963e67ea05b8"
+    }
+  }
+}

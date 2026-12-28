@@ -35,11 +35,47 @@ test("Kurze Wörter und fremde Zeichen bleiben ungetrennt", () => {
   assert.deepEqual(h.breaks("Ελληνικά"), []);
 });
 
-test("findBreaks überspringt Bindestriche, Ziffern, Adressen und vorhandene weiche Trennstriche", () => {
-  const text = "„Arzneimittel“, Qualitäts-Sicherung, Version2024, info@beispiel.de, Ver\u00ADantwortung und Herstellungsbetriebe.";
+test("findBreaks überspringt Ziffern, Adressen und vorhandene weiche Trennstriche", () => {
+  const text = "„Arzneimittel“, Version2024, info@beispiel.de, Ver\u00ADantwortung und Herstellungsbetriebe.";
   const words = findBreaks(text, h).map((w) => w.word);
   assert.deepEqual(words, ["Arzneimittel", "Herstellungsbetriebe"]);
   const first = findBreaks(text, h)[0];
   assert.equal(text.slice(first.start, first.start + first.word.length), "Arzneimittel");
   assert.deepEqual(first.breaks, [first.start + 3, first.start + 6, first.start + 9]);
+});
+
+/** Text mit "|" an allen Trennstellen, die findBreaks meldet. */
+function marked(text) {
+  const at = new Set(findBreaks(text, h).flatMap((w) => w.breaks));
+  return [...text].map((ch, i) => (at.has(i) ? "|" : "") + ch).join("");
+}
+
+test("Wörter mit Bindestrich: lange Teile werden wie ein eigenes Wort getrennt", () => {
+  assert.equal(marked("Arzneimittel-Herstellungsbetriebe"), "Arz|nei|mit|tel-Her|stel|lungs|be|trie|be");
+  assert.equal(marked("Dokumentations- und Berichtspflichten"), "Do|ku|men|ta|ti|ons- und Be|richts|pflich|ten");
+  assert.equal(marked("GMP-Verordnung"), "GMP-Ver|ord|nung"); // genau 10 Buchstaben
+});
+
+test("Wörter mit Bindestrich: Teile unter 10 Buchstaben bleiben ganz", () => {
+  for (const t of ["Change-Control-Verfahren", "Service-Center", "Online-Beratung", "Betriebs- und", "und -anlagen"]) {
+    assert.equal(marked(t), t);
+  }
+  assert.equal(marked("Beratung und Verfahren"), "Be|ra|tung und Ver|fah|ren"); // ohne Bindestrich wie bisher
+});
+
+test("Wörter mit Bindestrich: neben dem eigenen Strich bleiben mindestens 3 Buchstaben stehen", () => {
+  assert.equal(marked("(Kfz-Zulassungsstellen),"), "(Kfz-Zulas|sungs|stel|len),"); // nicht „Kfz-Zu-“
+  assert.equal(marked("Maßnahmen und -anordnungen"), "Maß|nah|men und -anord|nun|gen"); // nicht „-an-“
+  assert.equal(marked("Medizinprodukte-Hersteller"), "Me|di|zin|pro|dukte-Her|stel|ler"); // nicht „te-Hersteller“
+});
+
+test("Wörter mit Bindestrich: Ziffern, Adressen und doppelte Striche bleiben ganz ungetrennt", () => {
+  for (const t of ["COVID-19-Schutzmaßnahmen", "www.mein-beispielbetrieb.de", "info@beispielbetrieb-nord.de", "Anlage--Beispielbetrieb", "und/oder-Verknüpfung"]) {
+    assert.deepEqual(findBreaks(t, h), [], t);
+  }
+});
+
+test("Abkürzungen und Namen mit Großbuchstaben im Wort bleiben ungetrennt", () => {
+  assert.deepEqual(findBreaks("EUDAMED INTERPOL PharmaZentrum", h), []);
+  assert.equal(marked("EUDAMED-Registrierung"), "EUDAMED-Regis|trie|rung");
 });

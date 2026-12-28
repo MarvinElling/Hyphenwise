@@ -1,5 +1,12 @@
 # Stufe 0: Probe an echten Dokumenten
 
+> **Seit 24.12.2026 gilt die [neue Anleitung für den geschützten Testbuild](TEST-ADDON.md).**
+> Die folgenden Schritte dokumentieren die ältere Probe. Die schreibende Grundprüfung und
+> die Messknöpfe gibt es nicht mehr. Frühere Markierungen werden nicht automatisch entfernt.
+
+<details>
+<summary>Historische Versuchsanleitung</summary>
+
 Diese Anleitung prüft die Abbruchkriterien aus `docs/PLAN.md` (Abschnitt 7). Planen Sie etwa
 90 Minuten ein, die Sichtprüfung in Ruhe. Am Ende schicken Sie je Dokument den Bericht der Seitenleiste
 und einen kurzen Notizblock in den Chat.
@@ -41,7 +48,7 @@ node tools/build-addon.js
 ```
 
 Danach liegen in `spike/stufe-0/addon/dist/` drei Dateien: `Code.gs`, `appsscript.json` und
-`Sidebar.html` (etwa 335 KB). Die Ausgabe nennt einen **Stand** (acht Zeichen), den die Seitenleiste
+`Sidebar.html` (etwa 340 KB). Die Ausgabe nennt einen **Stand** (acht Zeichen), den die Seitenleiste
 oben anzeigt. Bauen Sie neu, wenn sich die Probe geändert hat.
 
 ## 2. Probe in ein Dokument einbauen
@@ -136,7 +143,9 @@ Lassen Sie die Seitenleiste offen, bis das Dokument fertig ist; der Bericht samm
    und im heruntergeladenen PDF (**Datei → Herunterladen → PDF**):
    - Steht jeder gesetzte Strich am Zeilenende?
    - Steht irgendwo ein Strich mitten in der Zeile, oder ein Wortteil mit Strich allein in einer Zeile?
-   - Brechen die Zeilen im Editor an denselben Stellen um wie im PDF?
+   - Brechen die Zeilen im Editor an denselben Stellen um wie im PDF? Wenn nicht: Welche Schrift hat der
+     Absatz? Fehlt sie auf Ihrem Rechner (unter Linux zum Beispiel Georgia), zeichnet der Editor eine
+     andere und bricht anders um. Das PDF ist dann trotzdem richtig. Die Schrift im Notizblock vermerken.
    - Hängen Kommentare, Links und Lesezeichen an langen Wörtern noch am ganzen Wort (falls vorhanden)?
 5. **„3. Entfernen“.** Erwartet: „Entfernt: N von N gesetzten. Text zeichengleich: ja.“
 6. **„Bericht kopieren“** und mit dem ausgefüllten Notizblock in den Chat schicken.
@@ -160,7 +169,7 @@ Format „Seiten“: war so / umgestellt
 Tabs: einer / mehrere
 Warnung „nicht überprüft“: ja / nein
 Wortlaut der Rechte: …
-Sichtprüfung: Striche am Zeilenende ja/nein · Editor wie PDF ja/nein · geprüfte Seiten: …
+Sichtprüfung: Striche am Zeilenende ja/nein · Editor wie PDF ja/nein (Schrift: …) · geprüfte Seiten: …
 Kommentare/Links/Lesezeichen: keine / vorhanden und intakt / vorhanden und beschädigt
 Rückgängig (nur C): …
 Auffälligkeiten: …
@@ -183,9 +192,11 @@ Auffälligkeiten: …
 Überschriften (auch Titel und Untertitel), Inhaltsverzeichnisse, zentrierte und rechtsbündige
 Absätze, Absätze mit Bildern, Smart Chips (Datum, Personen, Dateien), Formeln, Fußnotenzeichen oder
 Zeilenumbrüchen (Umschalt+Enter), einzeilige Tabellenzellen, Kopf- und Fußzeilen, Fußnoten selbst,
-Text in Schriften ohne bekannte Strichbreite sowie Absätze, deren Umbruch die Probe nicht genau
-nachrechnen kann (zum Beispiel in mehrspaltigen Abschnitten). Der Bericht zählt diese Absätze unter
-`statuses` getrennt.
+Text in Schriften ohne bekannte Strichbreite, Wörter mit Ziffern, Wortteile mit einem Großbuchstaben
+nach dem ersten Buchstaben („EUDAMED“) und in Wörtern mit Bindestrich alle Teile unter 10 Buchstaben
+(„Change-Control“). Ungetrennt bleiben auch Absätze mit einem Wort, das selbst getrennt nicht in seine
+schmale Spalte passt, und Absätze, deren Umbruch die Probe nicht genau nachrechnen kann (zum Beispiel in
+mehrspaltigen Abschnitten). Der Bericht zählt die ausgelassenen Absätze unter `statuses` getrennt.
 
 ## Wenn etwas schiefgeht
 
@@ -201,3 +212,5 @@ Klärt, ob später alle Sprachpakete in ein Apps-Script-Projekt passen. In einer
 `node tools/build-addon.js --size-probe`, dann eine zweite HTML-Datei `Groessenprobe` anlegen, den
 Inhalt von `addon/dist/Groessenprobe.html` (1,5 MB) einfügen und speichern. Melden Sie, ob das
 Speichern klappt.
+
+</details>

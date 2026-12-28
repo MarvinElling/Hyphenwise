@@ -1,0 +1,871 @@
+{
+  "build": "e4be8830",
+  "observationsSha256": "e3f23c7bb14f6a1a5bf5f143c99ff814d99fdb7481fd6f2a1f34b402f86ce26b",
+  "results": {
+    "de-DE": {
+      "all": {
+        "words": 2400,
+        "exact": 2207,
+        "reference": 6019,
+        "offered": 5844,
+        "extra": 27,
+        "missing": 202,
+        "noReference": 107,
+        "extraWords": 27,
+        "missingWords": 184,
+        "precision": 99.54,
+        "recall": 96.64,
+        "exactPct": 91.96
+      },
+      "bootstrap95": {
+        "repetitions": 5000,
+        "precision": [
+          99.37,
+          99.69
+        ],
+        "recall": [
+          96.17,
+          97.1
+        ]
+      },
+      "groups": {
+        "adjectives": {
+          "words": 300,
+          "exact": 289,
+          "reference": 811,
+          "offered": 800,
+          "extra": 0,
+          "missing": 11,
+          "noReference": 0,
+          "extraWords": 0,
+          "missingWords": 11,
+          "precision": 100,
+          "recall": 98.64,
+          "exactPct": 96.33
+        },
+        "long": {
+          "words": 400,
+          "exact": 351,
+          "reference": 1652,
+          "offered": 1604,
+          "extra": 4,
+          "missing": 52,
+          "noReference": 0,
+          "extraWords": 4,
+          "missingWords": 48,
+          "precision": 99.75,
+          "recall": 96.85,
+          "exactPct": 87.75
+        },
+        "names": {
+          "words": 200,
+          "exact": 160,
+          "reference": 346,
+          "offered": 329,
+          "extra": 18,
+          "missing": 35,
+          "noReference": 7,
+          "extraWords": 18,
+          "missingWords": 33,
+          "precision": 94.53,
+          "recall": 89.88,
+          "exactPct": 80
+        },
+        "negative": {
+          "words": 100,
+          "exact": 100,
+          "reference": 0,
+          "offered": 0,
+          "extra": 0,
+          "missing": 0,
+          "noReference": 100,
+          "extraWords": 0,
+          "missingWords": 0,
+          "precision": null,
+          "recall": null,
+          "exactPct": 100
+        },
+        "nouns": {
+          "words": 650,
+          "exact": 607,
+          "reference": 1480,
+          "offered": 1434,
+          "extra": 3,
+          "missing": 49,
+          "noReference": 0,
+          "extraWords": 3,
+          "missingWords": 42,
+          "precision": 99.79,
+          "recall": 96.69,
+          "exactPct": 93.38
+        },
+        "specialist": {
+          "words": 400,
+          "exact": 360,
+          "reference": 1011,
+          "offered": 969,
+          "extra": 2,
+          "missing": 44,
+          "noReference": 0,
+          "extraWords": 2,
+          "missingWords": 40,
+          "precision": 99.79,
+          "recall": 95.65,
+          "exactPct": 90
+        },
+        "verbs": {
+          "words": 350,
+          "exact": 340,
+          "reference": 719,
+          "offered": 708,
+          "extra": 0,
+          "missing": 11,
+          "noReference": 0,
+          "extraWords": 0,
+          "missingWords": 10,
+          "precision": 100,
+          "recall": 98.47,
+          "exactPct": 97.14
+        }
+      },
+      "main": {
+        "words": 1920,
+        "exact": 1765,
+        "reference": 4820,
+        "offered": 4678,
+        "extra": 22,
+        "missing": 164,
+        "noReference": 86,
+        "extraWords": 22,
+        "missingWords": 149,
+        "precision": 99.53,
+        "recall": 96.6,
+        "exactPct": 91.93
+      },
+      "holdout": {
+        "words": 480,
+        "exact": 442,
+        "reference": 1199,
+        "offered": 1166,
+        "extra": 5,
+        "missing": 38,
+        "noReference": 21,
+        "extraWords": 5,
+        "missingWords": 35,
+        "precision": 99.57,
+        "recall": 96.83,
+        "exactPct": 92.08
+      },
+      "outsideExceptions": {
+        "words": 2400,
+        "exact": 2207,
+        "reference": 6019,
+        "offered": 5844,
+        "extra": 27,
+        "missing": 202,
+        "noReference": 107,
+        "extraWords": 27,
+        "missingWords": 184,
+        "precision": 99.54,
+        "recall": 96.64,
+        "exactPct": 91.96
+      },
+      "live": {
+        "wide": {
+          "evaluated": 2320,
+          "marks": 192,
+          "distinct": 192,
+          "extra": 1,
+          "confirmedPct": 99.48,
+          "holdout": {
+            "marks": 45,
+            "distinct": 45,
+            "extra": 0,
+            "confirmedPct": 100
+          },
+          "names": {
+            "marks": 10,
+            "distinct": 10,
+            "extra": 0,
+            "confirmedPct": 100
+          },
+          "regional": {
+            "marks": 0,
+            "distinct": 0,
+            "extra": 0,
+            "confirmedPct": null
+          }
+        },
+        "narrow": {
+          "evaluated": 2400,
+          "marks": 228,
+          "distinct": 228,
+          "extra": 2,
+          "confirmedPct": 99.12,
+          "holdout": {
+            "marks": 44,
+            "distinct": 44,
+            "extra": 0,
+            "confirmedPct": 100
+          },
+          "names": {
+            "marks": 16,
+            "distinct": 16,
+            "extra": 2,
+            "confirmedPct": 87.5
+          },
+          "regional": {
+            "marks": 0,
+            "distinct": 0,
+            "extra": 0,
+            "confirmedPct": null
+          }
+        },
+        "compact": {
+          "evaluated": 2400,
+          "marks": 375,
+          "distinct": 375,
+          "extra": 6,
+          "confirmedPct": 98.4,
+          "holdout": {
+            "marks": 65,
+            "distinct": 65,
+            "extra": 3,
+            "confirmedPct": 95.38
+          },
+          "names": {
+            "marks": 24,
+            "distinct": 24,
+            "extra": 4,
+            "confirmedPct": 83.33
+          },
+          "regional": {
+            "marks": 0,
+            "distinct": 0,
+            "extra": 0,
+            "confirmedPct": null
+          }
+        }
+      },
+      "distinctBulk": {
+        "marks": 705,
+        "distinct": 622,
+        "extra": 8,
+        "confirmedPct": 98.87,
+        "holdout": {
+          "marks": 136,
+          "distinct": 117,
+          "extra": 3,
+          "confirmedPct": 97.79
+        },
+        "names": {
+          "marks": 43,
+          "distinct": 36,
+          "extra": 5,
+          "confirmedPct": 88.37
+        },
+        "regional": {
+          "marks": 0,
+          "distinct": 0,
+          "extra": 0,
+          "confirmedPct": null
+        }
+      },
+      "focus": {
+        "words": 1200,
+        "offered": 1164,
+        "offeredPct": 97,
+        "matched": 1164,
+        "matchedPct": 97,
+        "alternate": 33,
+        "unchanged": 3,
+        "offeredUnused": 0
+      },
+      "combined": {
+        "verified": 2120,
+        "sample": 1992,
+        "control": 128,
+        "wordsWithMark": 1493
+      },
+      "distinctAll": {
+        "marks": 1716,
+        "distinct": 1493,
+        "extra": 12,
+        "confirmedPct": 99.3,
+        "holdout": {
+          "marks": 360,
+          "distinct": 307,
+          "extra": 4,
+          "confirmedPct": 98.89
+        },
+        "names": {
+          "marks": 118,
+          "distinct": 106,
+          "extra": 8,
+          "confirmedPct": 93.22
+        },
+        "regional": {
+          "marks": 0,
+          "distinct": 0,
+          "extra": 0,
+          "confirmedPct": null
+        }
+      }
+    },
+    "en-US": {
+      "all": {
+        "words": 2400,
+        "exact": 1478,
+        "reference": 5176,
+        "offered": 4246,
+        "extra": 204,
+        "missing": 1134,
+        "noReference": 154,
+        "extraWords": 194,
+        "missingWords": 888,
+        "precision": 95.2,
+        "recall": 78.09,
+        "exactPct": 61.58
+      },
+      "bootstrap95": {
+        "repetitions": 5000,
+        "precision": [
+          94.55,
+          95.85
+        ],
+        "recall": [
+          76.92,
+          79.25
+        ]
+      },
+      "groups": {
+        "common": {
+          "words": 650,
+          "exact": 426,
+          "reference": 1097,
+          "offered": 875,
+          "extra": 47,
+          "missing": 269,
+          "noReference": 35,
+          "extraWords": 44,
+          "missingWords": 213,
+          "precision": 94.63,
+          "recall": 75.48,
+          "exactPct": 65.54
+        },
+        "compound": {
+          "words": 200,
+          "exact": 163,
+          "reference": 200,
+          "offered": 172,
+          "extra": 8,
+          "missing": 36,
+          "noReference": 0,
+          "extraWords": 7,
+          "missingWords": 36,
+          "precision": 95.35,
+          "recall": 82,
+          "exactPct": 81.5
+        },
+        "long": {
+          "words": 250,
+          "exact": 147,
+          "reference": 883,
+          "offered": 755,
+          "extra": 16,
+          "missing": 144,
+          "noReference": 0,
+          "extraWords": 15,
+          "missingWords": 102,
+          "precision": 97.88,
+          "recall": 83.69,
+          "exactPct": 58.8
+        },
+        "names": {
+          "words": 200,
+          "exact": 75,
+          "reference": 312,
+          "offered": 176,
+          "extra": 27,
+          "missing": 163,
+          "noReference": 11,
+          "extraWords": 24,
+          "missingWords": 123,
+          "precision": 84.66,
+          "recall": 47.76,
+          "exactPct": 37.5
+        },
+        "negative": {
+          "words": 100,
+          "exact": 95,
+          "reference": 0,
+          "offered": 5,
+          "extra": 5,
+          "missing": 0,
+          "noReference": 100,
+          "extraWords": 5,
+          "missingWords": 0,
+          "precision": 0,
+          "recall": null,
+          "exactPct": 95
+        },
+        "regional": {
+          "words": 1000,
+          "exact": 572,
+          "reference": 2684,
+          "offered": 2263,
+          "extra": 101,
+          "missing": 522,
+          "noReference": 8,
+          "extraWords": 99,
+          "missingWords": 414,
+          "precision": 95.54,
+          "recall": 80.55,
+          "exactPct": 57.2
+        }
+      },
+      "main": {
+        "words": 1920,
+        "exact": 1188,
+        "reference": 4128,
+        "offered": 3390,
+        "extra": 162,
+        "missing": 900,
+        "noReference": 124,
+        "extraWords": 155,
+        "missingWords": 704,
+        "precision": 95.22,
+        "recall": 78.2,
+        "exactPct": 61.88
+      },
+      "holdout": {
+        "words": 480,
+        "exact": 290,
+        "reference": 1048,
+        "offered": 856,
+        "extra": 42,
+        "missing": 234,
+        "noReference": 30,
+        "extraWords": 39,
+        "missingWords": 184,
+        "precision": 95.09,
+        "recall": 77.67,
+        "exactPct": 60.42
+      },
+      "outsideExceptions": {
+        "words": 2399,
+        "exact": 1477,
+        "reference": 5173,
+        "offered": 4243,
+        "extra": 204,
+        "missing": 1134,
+        "noReference": 154,
+        "extraWords": 194,
+        "missingWords": 888,
+        "precision": 95.19,
+        "recall": 78.08,
+        "exactPct": 61.57
+      },
+      "live": {
+        "wide": {
+          "evaluated": 2240,
+          "marks": 118,
+          "distinct": 118,
+          "extra": 10,
+          "confirmedPct": 91.53,
+          "holdout": {
+            "marks": 27,
+            "distinct": 27,
+            "extra": 4,
+            "confirmedPct": 85.19
+          },
+          "names": {
+            "marks": 6,
+            "distinct": 6,
+            "extra": 2,
+            "confirmedPct": 66.67
+          },
+          "regional": {
+            "marks": 55,
+            "distinct": 55,
+            "extra": 5,
+            "confirmedPct": 90.91
+          }
+        },
+        "narrow": {
+          "evaluated": 2400,
+          "marks": 181,
+          "distinct": 181,
+          "extra": 7,
+          "confirmedPct": 96.13,
+          "holdout": {
+            "marks": 34,
+            "distinct": 34,
+            "extra": 1,
+            "confirmedPct": 97.06
+          },
+          "names": {
+            "marks": 11,
+            "distinct": 11,
+            "extra": 0,
+            "confirmedPct": 100
+          },
+          "regional": {
+            "marks": 93,
+            "distinct": 93,
+            "extra": 5,
+            "confirmedPct": 94.62
+          }
+        },
+        "compact": {
+          "evaluated": 2400,
+          "marks": 274,
+          "distinct": 274,
+          "extra": 10,
+          "confirmedPct": 96.35,
+          "holdout": {
+            "marks": 52,
+            "distinct": 52,
+            "extra": 1,
+            "confirmedPct": 98.08
+          },
+          "names": {
+            "marks": 16,
+            "distinct": 16,
+            "extra": 0,
+            "confirmedPct": 100
+          },
+          "regional": {
+            "marks": 147,
+            "distinct": 147,
+            "extra": 5,
+            "confirmedPct": 96.6
+          }
+        }
+      },
+      "distinctBulk": {
+        "marks": 472,
+        "distinct": 425,
+        "extra": 23,
+        "confirmedPct": 95.13,
+        "holdout": {
+          "marks": 96,
+          "distinct": 84,
+          "extra": 6,
+          "confirmedPct": 93.75
+        },
+        "names": {
+          "marks": 21,
+          "distinct": 21,
+          "extra": 2,
+          "confirmedPct": 90.48
+        },
+        "regional": {
+          "marks": 246,
+          "distinct": 221,
+          "extra": 13,
+          "confirmedPct": 94.72
+        }
+      },
+      "focus": {
+        "words": 1200,
+        "offered": 1064,
+        "offeredPct": 88.67,
+        "matched": 1064,
+        "matchedPct": 88.67,
+        "alternate": 8,
+        "unchanged": 128,
+        "offeredUnused": 0
+      },
+      "combined": {
+        "verified": 1645,
+        "sample": 1645,
+        "control": 0,
+        "wordsWithMark": 1497
+      }
+    },
+    "en-GB": {
+      "all": {
+        "words": 2400,
+        "exact": 1027,
+        "reference": 5135,
+        "offered": 4107,
+        "extra": 900,
+        "missing": 1928,
+        "noReference": 155,
+        "extraWords": 766,
+        "missingWords": 1339,
+        "precision": 78.09,
+        "recall": 62.45,
+        "exactPct": 42.79
+      },
+      "bootstrap95": {
+        "repetitions": 5000,
+        "precision": [
+          76.83,
+          79.35
+        ],
+        "recall": [
+          61.08,
+          63.74
+        ]
+      },
+      "groups": {
+        "common": {
+          "words": 650,
+          "exact": 329,
+          "reference": 1097,
+          "offered": 866,
+          "extra": 171,
+          "missing": 402,
+          "noReference": 35,
+          "extraWords": 151,
+          "missingWords": 310,
+          "precision": 80.25,
+          "recall": 63.35,
+          "exactPct": 50.62
+        },
+        "compound": {
+          "words": 200,
+          "exact": 162,
+          "reference": 200,
+          "offered": 168,
+          "extra": 5,
+          "missing": 37,
+          "noReference": 0,
+          "extraWords": 5,
+          "missingWords": 37,
+          "precision": 97.02,
+          "recall": 81.5,
+          "exactPct": 81
+        },
+        "long": {
+          "words": 250,
+          "exact": 60,
+          "reference": 883,
+          "offered": 738,
+          "extra": 172,
+          "missing": 317,
+          "noReference": 0,
+          "extraWords": 138,
+          "missingWords": 187,
+          "precision": 76.69,
+          "recall": 64.1,
+          "exactPct": 24
+        },
+        "names": {
+          "words": 200,
+          "exact": 77,
+          "reference": 312,
+          "offered": 179,
+          "extra": 38,
+          "missing": 171,
+          "noReference": 11,
+          "extraWords": 32,
+          "missingWords": 122,
+          "precision": 78.77,
+          "recall": 45.19,
+          "exactPct": 38.5
+        },
+        "negative": {
+          "words": 100,
+          "exact": 95,
+          "reference": 0,
+          "offered": 5,
+          "extra": 5,
+          "missing": 0,
+          "noReference": 100,
+          "extraWords": 5,
+          "missingWords": 0,
+          "precision": 0,
+          "recall": null,
+          "exactPct": 95
+        },
+        "regional": {
+          "words": 1000,
+          "exact": 304,
+          "reference": 2643,
+          "offered": 2151,
+          "extra": 509,
+          "missing": 1001,
+          "noReference": 9,
+          "extraWords": 435,
+          "missingWords": 683,
+          "precision": 76.34,
+          "recall": 62.13,
+          "exactPct": 30.4
+        }
+      },
+      "main": {
+        "words": 1920,
+        "exact": 819,
+        "reference": 4080,
+        "offered": 3269,
+        "extra": 713,
+        "missing": 1524,
+        "noReference": 126,
+        "extraWords": 612,
+        "missingWords": 1074,
+        "precision": 78.19,
+        "recall": 62.65,
+        "exactPct": 42.66
+      },
+      "holdout": {
+        "words": 480,
+        "exact": 208,
+        "reference": 1055,
+        "offered": 838,
+        "extra": 187,
+        "missing": 404,
+        "noReference": 29,
+        "extraWords": 154,
+        "missingWords": 265,
+        "precision": 77.68,
+        "recall": 61.71,
+        "exactPct": 43.33
+      },
+      "outsideExceptions": {
+        "words": 2400,
+        "exact": 1027,
+        "reference": 5135,
+        "offered": 4107,
+        "extra": 900,
+        "missing": 1928,
+        "noReference": 155,
+        "extraWords": 766,
+        "missingWords": 1339,
+        "precision": 78.09,
+        "recall": 62.45,
+        "exactPct": 42.79
+      },
+      "live": {
+        "wide": {
+          "evaluated": 2160,
+          "marks": 114,
+          "distinct": 114,
+          "extra": 20,
+          "confirmedPct": 82.46,
+          "holdout": {
+            "marks": 20,
+            "distinct": 20,
+            "extra": 4,
+            "confirmedPct": 80
+          },
+          "names": {
+            "marks": 6,
+            "distinct": 6,
+            "extra": 3,
+            "confirmedPct": 50
+          },
+          "regional": {
+            "marks": 59,
+            "distinct": 59,
+            "extra": 12,
+            "confirmedPct": 79.66
+          }
+        },
+        "narrow": {
+          "evaluated": 2400,
+          "marks": 174,
+          "distinct": 174,
+          "extra": 47,
+          "confirmedPct": 72.99,
+          "holdout": {
+            "marks": 39,
+            "distinct": 39,
+            "extra": 11,
+            "confirmedPct": 71.79
+          },
+          "names": {
+            "marks": 9,
+            "distinct": 9,
+            "extra": 2,
+            "confirmedPct": 77.78
+          },
+          "regional": {
+            "marks": 98,
+            "distinct": 98,
+            "extra": 29,
+            "confirmedPct": 70.41
+          }
+        },
+        "compact": {
+          "evaluated": 2400,
+          "marks": 275,
+          "distinct": 275,
+          "extra": 63,
+          "confirmedPct": 77.09,
+          "holdout": {
+            "marks": 59,
+            "distinct": 59,
+            "extra": 10,
+            "confirmedPct": 83.05
+          },
+          "names": {
+            "marks": 11,
+            "distinct": 11,
+            "extra": 2,
+            "confirmedPct": 81.82
+          },
+          "regional": {
+            "marks": 131,
+            "distinct": 131,
+            "extra": 35,
+            "confirmedPct": 73.28
+          }
+        }
+      },
+      "distinctBulk": {
+        "marks": 478,
+        "distinct": 428,
+        "extra": 107,
+        "confirmedPct": 77.62,
+        "holdout": {
+          "marks": 101,
+          "distinct": 90,
+          "extra": 20,
+          "confirmedPct": 80.2
+        },
+        "names": {
+          "marks": 22,
+          "distinct": 20,
+          "extra": 6,
+          "confirmedPct": 72.73
+        },
+        "regional": {
+          "marks": 244,
+          "distinct": 216,
+          "extra": 61,
+          "confirmedPct": 75
+        }
+      },
+      "focus": {
+        "words": 1200,
+        "offered": 1060,
+        "offeredPct": 88.33,
+        "matched": 1060,
+        "matchedPct": 88.33,
+        "alternate": 7,
+        "unchanged": 133,
+        "offeredUnused": 0
+      },
+      "combined": {
+        "verified": 1705,
+        "sample": 1630,
+        "control": 75,
+        "wordsWithMark": 1495
+      }
+    }
+  },
+  "english": {
+    "shared": 1400,
+    "sameOffers": 773,
+    "differentOffers": 627,
+    "paired": {
+      "both": 538,
+      "usOnly": 51,
+      "gbOnly": 44,
+      "neither": 27
+    }
+  }
+}

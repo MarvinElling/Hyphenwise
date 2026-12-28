@@ -1,0 +1,122 @@
+{
+  "pdfs": [
+    {
+      "act": "Local Government Act 1933",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo5/23-24/51/pdfs/ukpga_19330051_en.pdf",
+      "sha256": "23356a7adc99f68efe3357a4c8afe24bc56b59b933d56a134730167b72292a5c"
+    },
+    {
+      "act": "Public Health Act 1936",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo5and1Edw8/26/50/pdfs/ukpga_19360050_en.pdf",
+      "sha256": "eab3e2c71ac5cf1f772856db3086cd089e20ab5fa88957bfe27ea65904c57852"
+    },
+    {
+      "act": "Education Act 1944",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/7-8/31/pdfs/ukpga_19440031_en.pdf",
+      "sha256": "cc2a592cfbe5f49df34871389801012e691dfa5fc9f675a0bfad308afe3e9eb0"
+    },
+    {
+      "act": "Fire Services Act 1947",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/10-11/41/pdfs/ukpga_19470041_en.pdf",
+      "sha256": "15285ad0742ed5d5c261a04ee7adffdd5b4620ab53c395d1c49f9e7233c5ff32"
+    },
+    {
+      "act": "Agriculture Act 1947",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/10-11/48/pdfs/ukpga_19470048_en.pdf",
+      "sha256": "2e86772880b450d1d04bb4487969e566540ad88979508111b419eb79feacbf29"
+    },
+    {
+      "act": "Town and Country Planning Act 1947",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/10-11/51/pdfs/ukpga_19470051_en.pdf",
+      "sha256": "6ba9b737f9e9776eac1bf773122b9c6a4e9884cda40880c97b40df549f45bd7c"
+    },
+    {
+      "act": "Companies Act 1948",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/11-12/38/pdfs/ukpga_19480038_en.pdf",
+      "sha256": "52be834935b39b35199dafde905013004a226eb8471b6bcf4f846fb5fe8fb8cf"
+    },
+    {
+      "act": "Employment and Training Act 1948",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/11-12/46/pdfs/ukpga_19480046_en.pdf",
+      "sha256": "2c987c5fa27fb72ef39c749f8b4e41409e5d4fa93050a2ba956f5546385e3f6e"
+    },
+    {
+      "act": "Marriage Act 1949",
+      "url": "https://www.legislation.gov.uk/ukpga/1949/76/pdfs/ukpga_19490076_en.pdf",
+      "sha256": "04ca6bf050604741829d03e6e1c64cac84471fdd2bd1e1e761112efacbb79369"
+    },
+    {
+      "act": "National Parks and Access to the Countryside Act 1949",
+      "url": "https://www.legislation.gov.uk/ukpga/1949/97/pdfs/ukpga_19490097_en.pdf",
+      "sha256": "68fd4a7454fa89b922509745c730e558aee607a9c04564abdd6190f69772f781"
+    },
+    {
+      "act": "Shops Act 1950",
+      "url": "https://www.legislation.gov.uk/ukpga/1950/28/pdfs/ukpga_19500028_en.pdf",
+      "sha256": "322f37c3fb5013f1e1dd45d48023203eb0ec5a676e91e8b8c916e06a4ac0852c"
+    },
+    {
+      "act": "Sea Fish Industry Act 1951",
+      "url": "https://www.legislation.gov.uk/ukpga/Geo6/14-15/30/pdfs/ukpga_19510030_en.pdf",
+      "sha256": "0e8eec91c785b0fc22c266a568cf42c47e6003611a7f17056d7075ebb80150b7"
+    },
+    {
+      "act": "Income Tax Act 1952",
+      "url": "https://www.legislation.gov.uk/ukpga/1952/10/pdfs/ukpga_19520010_en.pdf",
+      "sha256": "ecfae719f2d2f65741c9827089012b12c09f024c20150d94f8463fa18c83a40e"
+    },
+    {
+      "act": "Post Office Act 1953",
+      "url": "https://www.legislation.gov.uk/ukpga/1953/36/pdfs/ukpga_19530036_en.pdf",
+      "sha256": "0c5d294da71082c57a1a78fae6893a8bfa61fb0b1e885b88e2ec07728e31653f"
+    },
+    {
+      "act": "Mines and Quarries Act 1954",
+      "url": "https://www.legislation.gov.uk/ukpga/Eliz2/2-3/70/pdfs/ukpga_19540070_en.pdf",
+      "sha256": "f201ad41f95dc41fee4f2fbf28135daaca63ca7c03be89303159f22fc4212e90"
+    },
+    {
+      "act": "Housing Act 1957",
+      "url": "https://www.legislation.gov.uk/ukpga/Eliz2/5-6/56/pdfs/ukpga_19570056_en.pdf",
+      "sha256": "d25a1884b3face3b3dbabc10ce65dc7ee2f9552d2e97b5ab31602f27db844cd2"
+    },
+    {
+      "act": "Road Traffic Act 1960",
+      "url": "https://www.legislation.gov.uk/ukpga/1960/16/pdfs/ukpga_19600016_en.pdf",
+      "sha256": "6f145a67aaa03ce9342d7a852fa7906d21924e7541bf25bceab27eee9a9308a7"
+    },
+    {
+      "act": "Factories Act 1961",
+      "url": "https://www.legislation.gov.uk/ukpga/1961/34/pdfs/ukpga_19610034_en.pdf",
+      "sha256": "be3e1f38d48e2540dd1908b941e1a5d90d90b32eeae360dde45509a1e3675fa7"
+    },
+    {
+      "act": "Transport Act 1962",
+      "url": "https://www.legislation.gov.uk/ukpga/1962/46/pdfs/ukpga_19620046_en.pdf",
+      "sha256": "9d6ffc751c3329b6be58efddfdcb138a3d0b42ecde3b1a3546268b3594239836"
+    },
+    {
+      "act": "Licensing Act 1964",
+      "url": "https://www.legislation.gov.uk/ukpga/1964/26/pdfs/ukpga_19640026_en.pdf",
+      "sha256": "0803a0edf07185b78c26e18fcfa42c068f2ce75598f1336a6b1d213e9afa010b"
+    },
+    {
+      "act": "Public Libraries and Museums Act 1964",
+      "url": "https://www.legislation.gov.uk/ukpga/1964/75/pdfs/ukpga_19640075_en.pdf",
+      "sha256": "a610769badf56efb6db97d44e1aca595560e59721900eacb61a3168ca77c7ff5"
+    }
+  ],
+  "previous": {
+    "de-DE-targets.json": "bca83eb54547bc638be7125e075fd9e64efb73c257f5b0a21304d764d2a03563",
+    "de-DE.json": "efa7773e9927682624a10be87079d2b45211da82abff02a74b4f6c9db80f8f49",
+    "en-GB-targets.json": "151a5d9963c87600b3afbdc7e32a9e40ec375db6aa18d97b4382c5d3a1b70cc5",
+    "en-GB.json": "7c8670855d521ecc02a672392c0b1d1a657f7f02e71a490df77ccb1b32fd3795",
+    "en-US-targets.json": "ca689a006daaef8508c89669046f13c5e1956f3f6b000f7ed556a654c8c85938",
+    "en-US.json": "627c11ebc17bf3719f3831440c2d2269fae0690bceb89a51e6fb52b569f28767"
+  },
+  "fresh": {
+    "de-DE.json": "4a954d6699ff70fda453bbee6d3533e8b4392695be074f7082aefb11c3adb3d9",
+    "en-GB.json": "b19c2e54041b181fb034108081a7111b5ff81a086745f401eddeb185bdcd82dc",
+    "en-US.json": "e60172df47c086ae6f8982ba92b6439ed6644db42ae631fc1185b7ce12d87426"
+  }
+}

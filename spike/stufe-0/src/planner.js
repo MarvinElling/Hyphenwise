@@ -9,10 +9,22 @@
   const L = typeof module === "object" && module.exports ? require("./layout.js") : root.HyphenwiseLayout;
   const C = typeof module === "object" && module.exports ? require("./core.js") : root.HyphenwiseCore;
   const A = typeof module === "object" && module.exports ? require("./align.js") : root.HyphenwiseAlign;
+  const T = typeof module === "object" && module.exports ? require("./typography.js") : root.HyphenwiseTypography;
   const SHY = "\u00AD";
+  // So viel Luft (pt) muss ein Strich in seiner Zeile mindestens lassen. An den Testdokumenten war eine Zeile
+  // nie mehr als 0,005 pt breiter als berechnet; die knappste, die Docs dort noch füllte, hatte 0,06 pt Luft.
+  const SAFETY = 0.05;
 
   function same(a, b) {
     return a.length === b.length && a.every((x, i) => x === b[i]);
+  }
+
+  /**
+   * Steht im Abschnitt text[from..to) nur ein Wort oder Wortteil? Endet so eine Zeile mit einem gesetzten
+   * Strich, steht der Wortteil allein in der Zeile; das soll nicht vorkommen (Abbruchkriterium 2).
+   */
+  function loneWord(text, from, to) {
+    return !/\s/.test(text.slice(from, to).trim());
   }
 
   /** Linker Rand je Zeile aus dem Export (Zeile 0 kann eingerückt sein oder ein Aufzählungszeichen tragen). */
@@ -25,10 +37,10 @@
    * @param {{hyphenator: any, scales: Object<string, number>, pdfFonts: any, safety?: number}} ctx
    */
   function planParagraph(para, ctx) {
-    const safety = ctx.safety === undefined ? 0.25 : ctx.safety;
+    const safety = ctx.safety === undefined ? SAFETY : ctx.safety;
     const text = para.text;
     const observed = A.lineBreaks(para.match);
-    const meas = L.measure(text, para.match, ctx.scales);
+    const meas = L.measure(text, para.match, ctx.scales, ctx.pdfFonts);
     if (!meas.ok) return { status: "messung-fehlgeschlagen" };
     const edges = leftEdges(para.match);
     // Folgezeilen beginnen am Rand der zweiten Zeile; ein einzeiliger Absatz hat nur den ersten Rand.
@@ -54,60 +66,86 @@
     if (!same(now.breaks, observed) || !same(nowHi.breaks, observed)) return { status: "nachbau-weicht-ab", observed, predicted: now.breaks, bounds };
 
     // (2) Kandidaten und Wunschumbruch
-    const hw = (pos) => {
-      const key = meas.fonts[pos - 1];
-      return key ? L.hyphenWidth(ctx.pdfFonts, key, ctx.scales) : null;
-    };
-    const all = C.findBreaks(text, ctx.hyphenator).flatMap((w) => w.breaks);
+    const hw = (pos) => L.splitWidth(meas, pos, ctx.pdfFonts, ctx.scales);
+    const words = C.findBreaks(text, ctx.hyphenator);
+    const all = words.flatMap((w) => w.breaks);
     const cands = all.filter((p) => hw(p) !== null);
-    // Trennstellen in Schriften ohne bekannte Strichbreite: bleiben ungetrennt, werden aber gezählt
+    // Trennstellen ohne bekannte Breite (siehe splitWidth): bleiben ungetrennt, werden aber gezählt
     const noWidth = all.filter((p) => hw(p) === null).map((p) => meas.fonts[p - 1] || "?");
-    const excluded = new Set();
-    let result = null;
-    for (let round = 0; round < 12; round++) {
-      const use = cands.filter((p) => !excluded.has(p));
+    /** Umbruch mit Strichen an den Stellen use, wenn jeder Strich reserve pt Luft lassen muss. */
+    const wishFor = (use, reserve) => {
       const virt = buildVirtual(text, meas.widths, use, SHY, 0);
-      // Weiche Trennstriche des Nutzers bleiben Umbruchstellen ohne Breite: Docs zeichnet dort keinen Strich
-      const wish = L.greedy(virt.text, virt.widths, availFor, {
+      const { breaks } = L.greedy(virt.text, virt.widths, availFor, {
         softHyphenDrawsHyphen: true,
-        hyphenWidth: (i) => (virt.isMark[i] ? hw(virt.toOrig[i]) + safety : 0),
+        hyphenWidth: (i, lineStart) => {
+          if (!virt.isMark[i]) return 0; // weicher Trennstrich des Nutzers: Docs zeichnet dort keinen Strich
+          return loneWord(virt.text, lineStart, i) ? Infinity : hw(virt.toOrig[i]) + reserve;
+        },
       });
-      const chosen = wish.breaks.filter((b) => virt.isMark[b - 1]).map((b) => virt.toOrig[b - 1]);
-      // (3) Endzustand nachrechnen: echte Striche an den gewählten Stellen, keine weichen
-      const fin = buildVirtual(text, meas.widths, chosen, "-", (p) => hw(p));
-      const sim = L.greedy(fin.text, fin.widths, availFor);
-      const simHi = L.greedy(fin.text, fin.widths, availHi);
-      const expected = wish.breaks.map((b) => (virt.isMark[b - 1] ? fin.markAt(virt.toOrig[b - 1]) + 1 : fin.fromOrig(virt.toOrig[b])));
-      if (!sim.forced && same(sim.breaks, expected) && same(simHi.breaks, expected)) {
-        result = { chosen, finalText: fin.text, predicted: sim.breaks, wishLines: wish.breaks.length + 1 };
-        break;
+      return { virt, breaks, chosen: breaks.filter((b) => virt.isMark[b - 1]).map((b) => virt.toOrig[b - 1]) };
+    };
+    const balanced = ctx.profile === "balanced";
+    const typography = {
+      text, words, widths: meas.widths, widthFor: availFor, markWidth: hw, safety,
+      lines: para.match.lines, alignment: para.alignment, locale: ctx.locale,
+    };
+    const preferred = balanced ? T.choose(typography) : cands;
+    function simulate(options, strict) {
+      const excluded = new Set();
+      for (let round = 0; round < 12; round++) {
+        const { virt, breaks, chosen } = wishFor(options.filter((p) => !excluded.has(p)), safety);
+        // Nach einer Abweichung kann die verkürzte Auswahl eine neue Serie
+        // erzeugen. Im ausgewogenen Modus den Absatz unverändert lassen.
+        if (strict && !same(options, chosen)) break;
+        // (3) Endzustand nachrechnen: echte Striche an den gewählten Stellen, keine weichen
+        const fin = buildVirtual(text, meas.widths, chosen, "-", (p) => hw(p));
+        const sim = L.greedy(fin.text, fin.widths, availFor);
+        const simHi = L.greedy(fin.text, fin.widths, availHi);
+        const expected = breaks.map((b) => (virt.isMark[b - 1] ? fin.markAt(virt.toOrig[b - 1]) + 1 : fin.fromOrig(virt.toOrig[b])));
+        if (!sim.forced && !simHi.forced && same(sim.breaks, expected) && same(simHi.breaks, expected)) {
+          return { chosen, finalText: fin.text, predicted: sim.breaks };
+        }
+        // Erste Abweichung: den Kandidaten dieser Zeile ausschließen und neu rechnen
+        let k = 0;
+        while (k < expected.length && sim.breaks[k] === expected[k] && simHi.breaks[k] === expected[k]) k++;
+        const lineStart = k > 0 ? expected[k - 1] : 0;
+        const bad = chosen.find((p) => fin.markAt(p) + 1 >= lineStart);
+        if (bad === undefined) break;
+        excluded.add(bad);
       }
-      // Erste Abweichung: den Kandidaten dieser Zeile ausschließen und neu rechnen
-      let k = 0;
-      while (k < expected.length && sim.breaks[k] === expected[k] && simHi.breaks[k] === expected[k]) k++;
-      const lineStart = k > 0 ? expected[k - 1] : 0;
-      const bad = chosen.find((p) => fin.markAt(p) + 1 >= lineStart);
-      if (bad === undefined) break;
-      excluded.add(bad);
+      return null;
     }
+    const result = simulate(preferred, balanced);
     // Idealzahl: wie viele Zeilen ohne Sicherheitsabstand an einem Strich enden würden
-    const ideal = (() => {
-      const virt = buildVirtual(text, meas.widths, cands, SHY, 0);
-      const wish = L.greedy(virt.text, virt.widths, availFor, { softHyphenDrawsHyphen: true, hyphenWidth: (i) => (virt.isMark[i] ? hw(virt.toOrig[i]) : 0) });
-      return wish.breaks.filter((b) => virt.isMark[b - 1]).length;
-    })();
+    const reference = wishFor(cands, 0).chosen;
+    const ideal = reference.length;
+    const compact = balanced ? simulate(cands, false) : result;
+    const retained = new Set(result?.chosen);
+    const comparison = { compactCount: compact?.chosen.length || 0,
+      omitted: compact?.chosen.filter(p => !retained.has(p)).length || 0 };
     // Zeilen, die heute an einem weichen Trennstrich des Nutzers enden (Wort ohne sichtbaren Strich umbrochen)
     const userShyLineEnds = observed.filter((b) => text[b - 1] === SHY).length;
-    if (!result || result.chosen.length === 0) return { status: "keine-trennung", observed, ideal, noWidth, userShyLineEnds };
+    if (!result || result.chosen.length === 0) return { status: "keine-trennung", observed, ideal, ...comparison, noWidth, userShyLineEnds };
+
+    // Nur lokal in der Seitenleiste. Zulässig ist eine Teilmenge der noch
+    // verifizierten Striche. Beide Randannahmen müssen weiterhin passen.
+    function repair(keep, pageEnds, lines) {
+      const retain = new Set(keep);
+      for (const p of pageEnds) retain.delete(p);
+      const subset = T.choose({ ...typography, retain, lines, maxLines: typography.lines.length });
+      return simulate(subset, true)?.chosen || keep.filter(p => p < pageEnds[0]);
+    }
 
     return {
       status: "geplant",
+      repair: balanced ? repair : undefined,
       hyphens: result.chosen,
       finalText: result.finalText,
       predicted: result.predicted,
       linesBefore: observed.length + 1,
       linesAfter: result.predicted.length + 1,
       ideal,
+      ...comparison,
       noWidth,
       userShyLineEnds,
     };
@@ -193,7 +231,7 @@
     return { ok: false, keep, drop, midLine, observed };
   }
 
-  const api = { planParagraph, verify, buildVirtual, inferEdge };
+  const api = { planParagraph, verify, buildVirtual, inferEdge, loneWord, typography: T };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.HyphenwisePlanner = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,6 +1,19 @@
 # Hyphenwise – Plan
 
-Stand: 07.12.2026, abends mit eingearbeiteter
+> Der aktuelle [Freigabestand](FREIGABE.md) und die [Ergebnisse der Wortfugen- und Namenprobe](evidence/2026-12-26-wortfugen.md) bilden die Grundlage für die nächste Veröffentlichung. Dieser Plan dokumentiert auch überholte Prototypen.
+
+> **Fortschreibung vom 26.12.2026.** Kostenlos und Open Source sind entschieden.
+> [MIT](../LICENSE) gilt für den eigenen Code. Für die Arbeitskopie gelten der
+> [Releaseplan](RELEASE.md) und die [Sicherheitsprüfung mit automatischer Kopie](evidence/2026-12-25-arbeitskopie.md).
+> Die Tests dokumentieren [Revisionsschutz und Laufzeiten](evidence/2026-12-25-atomare-aenderungen.md)
+> sowie [Trennqualität und die drei Sprachpakete](evidence/2026-12-25-sprachen.md).
+> Der [Typografievergleich](evidence/2026-12-26-typografie.md) zeigt den neuen Standard
+> „Ausgewogen“ und die bisherige Variante „Kompakt“ im echten Add-on.
+> Die [externe Sprachprüfung](evidence/2026-12-26-sprachpruefung.md) umfasst 2.400 Wortformen
+> je Variante. Die Bewertung strittiger Fälle im Satz durch zwei Personen steht noch aus.
+> Ältere Vorschläge und Entscheidungsfragen unten bleiben als Verlauf erhalten.
+
+Stand: 14.12.2026, mit eingearbeiteter
 [Lückenliste zur Veröffentlichung](research/2026-12-07-luecken-veroeffentlichung.md) · Status: Entwurf,
 noch nicht freigegeben · Code gibt es nur als Wegwerf-Probe für Stufe 0 (`spike/stufe-0/`). Was dabei neu
 hinzukam und noch nicht entschieden ist, steht als **Vorschlag** im Text.
@@ -42,9 +55,10 @@ und ein Werkzeug, das sie in Docs richtig anwendet.
    PDF-Export nachprüft und alles rückstandsfrei wieder entfernen kann.
 
 **Nächster Schritt:** eine Machbarkeitsprobe (Stufe 0) an echten Dokumenten mit festen Abbruchkriterien.
-Erst danach wird gebaut. Erste Ergebnisse an zwei Testdokumenten mit erfundenem Text (vorläufig, über
+Erst danach wird gebaut. Erste Ergebnisse an drei Testdokumenten mit erfundenem Text (vorläufig, über
 die REST-Schnittstelle): Docs bricht vorhersagbar um; je ein Schreibvorgang setzte alle berechneten
-Striche richtig, 29 auf 2 Seiten und 415 auf 24 Seiten ([Beleg](evidence/2026-12-06-stufe-0.md)). Ob
+Striche richtig, 29 auf 2 Seiten und 415 auf 24 Seiten. In einem dritten Dokument, hochgeladen mit den
+berechneten Strichen, standen alle 410 richtig ([Beleg](evidence/2026-12-06-stufe-0.md)). Ob
 der geplante Weg über Apps Script dasselbe leistet (Kriterium 1 in Abschnitt 7), ist offen; der Lauf
 steht aus.
 Was eine öffentliche Veröffentlichung darüber hinaus verlangt, steht am Ende von Abschnitt 7.
@@ -57,7 +71,7 @@ Was eine öffentliche Veröffentlichung darüber hinaus verlangt, steht am Ende 
 | Kein Add-on und kein offenes Skript war zu finden, das im Dokument trennt. Zwei Add-ons erzeugen nur ein getrenntes Buch-PDF außerhalb des Dokuments. Nicht geprüft: der Chrome Web Store. Ein Forenbeitrag vom April 2025 erwähnt ein unveröffentlichtes privates Skript, das weiche Trennstriche einfügt. | Recherche (16 Suchen im Marketplace, GitHub; 4 davon gegengeprüft) |
 | Docs bricht in normalen Dokumenten an weichen Trennstrichen um, zeichnet im PDF-Export aber keinen Strich. Die Ansicht im Editor ist ungeprüft. | eigener Test am PDF-Export |
 | Per HTML importierte Dokumente brechen weder an weichen noch an echten Trennstrichen um. Ursache ungeklärt. | eigener Test |
-| Echte Trennstriche an gemessenen Zeilenenden halten meist: Fünf von sechs standen sofort richtig. Der sechste passte mit Strich nicht mehr in die Zeile und rutschte mit seinem Wortteil in eine eigene kurze Zeile. Überholt: Das war ein früher Test ohne Vorhersage. Der heutige Ablauf rechnet die Breite des Strichs mit ein; in beiden Testdokumenten standen danach alle Striche richtig (über die REST-Schnittstelle; der Weg über Apps Script ist noch nicht gelaufen; [Stufe 0](evidence/2026-12-06-stufe-0.md)). | eigener Test |
+| Echte Trennstriche an gemessenen Zeilenenden halten meist: Fünf von sechs standen sofort richtig. Der sechste passte mit Strich nicht mehr in die Zeile und rutschte mit seinem Wortteil in eine eigene kurze Zeile. Überholt: Das war ein früher Test ohne Vorhersage. Der heutige Ablauf rechnet die Breite des Strichs mit ein; in allen drei Testdokumenten standen danach alle Striche richtig (der Weg über Apps Script ist noch nicht gelaufen; [Stufe 0](evidence/2026-12-06-stufe-0.md)). | eigener Test |
 | Die Docs-Schnittstellen kennen keine Zeilen. Wo eine Zeile endet, zeigt nur der PDF-Export. | Recherche, eigener Test |
 | Der Word-Export nimmt weiche Trennstriche mit; LibreOffice zeigt sie richtig. | eigener Test |
 | Das Trennmuster-Verfahren ist weiterhin Stand der Technik. Neuere Forschung verbessert das Erzeugen der Muster, ersetzt sie aber nicht. Kein neuronaler Trenner ist in einem Browser oder Büroprogramm im Einsatz. | Recherche |
@@ -145,7 +159,12 @@ de.hyphenate("Arzneimittel", "\u00AD"); // "Arz\u00ADnei\u00ADmit\u00ADtel"
   - Ausnahmelisten, zum Beispiel die veröffentlichte Ausnahmeliste für US-Englisch.
 - **Was der Kern überspringt:** kurze Wörter (Vorgabe: unter 6 Buchstaben), Internetadressen und
   E-Mail-Adressen, Wörter mit Ziffern, Wörter mit Buchstaben außerhalb des Alphabets der Sprache.
-  Wörter mit Bindestrich werden nur am vorhandenen Bindestrich umbrochen.
+  In Wörtern mit eigenem Bindestrich werden nur lange Teile ab etwa 10 Buchstaben getrennt
+  („Arzneimittel-Herstel-lungsbetriebe“, aber nicht „Change-Control“). Das hat der Eigentümer am
+  14.12.2026 entschieden; vorher wurden sie nur am eigenen Bindestrich umbrochen.
+  - **Vorschlag** (nicht entschieden, Abschnitt 9, Nr. 13): Neben dem eigenen Bindestrich bleiben
+    mindestens 3 Buchstaben stehen (nicht „Kfz-Zu-“). Wörter und Teile mit einem Großbuchstaben nach dem
+    ersten Buchstaben bleiben ganz („EUDAMED“, „BioNTech“). Die Probe rechnet so.
 - **Eigene Ausnahmen:** Nutzer können Wörter mit festen Trennstellen hinterlegen (Produktnamen,
   Fachwörter). Sie haben Vorrang vor den Mustern.
 
@@ -206,7 +225,9 @@ wird vor der Aufnahme auf Lizenz und auf Trennstellen mit Schreibänderung gepr�
    sich aus dem PDF genau nachbauen. Trifft der Nachbau den Export nicht genau, bleibt der Absatz
    ungetrennt.
 4. Je Absatz berechnen, wo die Zeilen mit Trennstellen enden würden, und den Endzustand mit echten
-   Strichen nachrechnen, mit 0,25 pt Reserve. Geplant wird nur, was dabei sicher am Zeilenende landet.
+   Strichen nachrechnen, mit 0,05 pt Reserve (bis 14.12.2026: 0,25 pt). Dabei zählt mit, dass ein
+   Strich den engen Abstand mancher Buchstabenpaare aufhebt („ff“, „rg“). Geplant wird nur, was dabei
+   sicher am Zeilenende landet.
    Wörter, die schon einen weichen Trennstrich enthalten, bleiben unberührt.
 5. Alle geplanten Striche in einem Schreibvorgang einfügen. Jeder bekommt eine unsichtbare Markierung.
 6. Schlussprüfung am neuen PDF: Jeder Strich steht am Zeilenende, kein Wortteil steht mit seinem Strich
@@ -406,6 +427,10 @@ Tabellen und Fußnoten, eines mit mindestens 20 Seiten:
   - **Vorschlag zur Neufassung** (nicht entschieden): statt „kein selbst eingefügter weicher
     Trennstrich ist übrig“ künftig „jeder gesetzte Strich trägt seine Markierung“. Die Bedingung zu
     weichen Trennstrichen gilt dann nur noch für den Rückfall-Ablauf.
+  - **Vorschlag zur Ergänzung** (nicht entschieden, 14.12.2026): Passt ein Wort auch mit den erlaubten
+    Trennstellen nicht in seine Spalte, etwa in einer schmalen Tabellenzelle, darf ein Wortteil mit seinem
+    Strich allein stehen. Docs bricht solche Wörter heute ohne Strich mitten im Wort um. Die Probe hält sich
+    an die Bedingung und lässt so einen Absatz ganz ungetrennt.
 - Mindestens 95 von 100 der Striche, die ohne Sicherheitsabstand möglich wären, werden gesetzt.
   Gezählt wird in den Zeilen, die nachgerechnet werden konnten. Der Anteil dieser Zeilen am ganzen
   Dokument wird berichtet, ist aber keine Bedingung. Der Rest ist ungetrennt, nicht falsch.
@@ -413,6 +438,9 @@ Tabellen und Fußnoten, eines mit mindestens 20 Seiten:
   Testdokument 2: Je Absatz zählen höchstens so viele Striche, wie ohne Sicherheitsabstand am
   Zeilenende stünden. Mit Abstand können in einem Absatz mehr Zeilen an einem Strich enden; ohne diese
   Regel käme die Abdeckung über 100 %.
+  - **Vorschlag zur Zählweise** (nicht entschieden, 14.12.2026): Striche, nach denen ein Wortteil allein in
+    der Zeile stünde, zählen nicht als möglich, weil die Bedingung darüber sie verbietet. Die Probe zählt
+    so; in den Testdokumenten kam es nicht vor.
 - Höchstens 8 Durchgänge und unter 2 Minuten für 20 Seiten.
   - **Vorschlag zur Neufassung** (nicht entschieden): Der neue Ablauf kennt keine Durchgänge mehr.
     Künftig: ein Schreibvorgang und höchstens eine Rücknahme, unter 2 Minuten für 20 Seiten, gemessen
@@ -500,13 +528,14 @@ sperren (unbestätigt).
 
 | Punkt | Folge | Umgang |
 |---|---|---|
-| Die Editor-Ansicht ist ungeprüft, im seitenlosen Format erst recht. | Bildschirm und PDF könnten sich unterscheiden. | Ein Blick des Eigentümers in das Testdokument; Teil von Stufe 0. Für seitenlose Dokumente fehlt eine Regel (Vorschlag unter Kriterium 6). |
+| Der Editor zeichnet manche Schriften mit denen des Rechners. Fehlt dort eine (auf dem Testrechner: Georgia), nimmt er eine andere. | Der Bildschirm bricht dann anders um als das PDF: Striche stehen mitten in der Zeile oder früher als nötig. Das PDF ist richtig. | Gesehen am 14.12.2026 in Testdokument 2. Mit Arial, Times New Roman und Lora zeigt der Editor dasselbe wie das PDF (Testdokument 3). **Vorschlag:** Die Seitenleiste warnt, wenn eine Schrift des Dokuments auf dem Rechner fehlt (Abschnitt 9, Nr. 14). |
+| Die Ansicht im seitenlosen Format ist ungeprüft. | Bildschirm und PDF könnten sich unterscheiden. | Eine Regel fehlt (Vorschlag unter Kriterium 6). |
 | Manche Dokumente brechen an Trennstrichen gar nicht um (bisher: HTML-Import). | Dort kann nicht gesetzt werden. | Die Schlussprüfung (Schritt 6) soll das erkennen; die Probe hat dafür noch keine eigene Erkennung. **Vorschlag:** eine kleine Vorprobe mit wenigen Strichen vor dem vollen Lauf; sie erspart einen ganzen Lauf mit Rücknahme. Stufe 0 prüft alte und im Editor getippte Dokumente. |
-| Die Vorhersage trifft einen Absatz nicht. | Ein zweiter Schreibaufruf und ein dritter Export; der Absatz bleibt ab der abweichenden Zeile ungetrennt. | Nachbau-Prüfung (Schritt 3) und 0,25 pt Reserve (Schritt 4); was abweicht, wird zurückgenommen (Schritt 6). |
+| Die Vorhersage trifft einen Absatz nicht. | Ein zweiter Schreibaufruf und ein dritter Export; der Absatz bleibt ab der abweichenden Zeile ungetrennt. | Nachbau-Prüfung (Schritt 3) und 0,05 pt Reserve (Schritt 4); was abweicht, wird zurückgenommen (Schritt 6). |
 | Große Dokumente laufen lange. | Laut Quotenseite darf eine Ausführung 6 Minuten dauern (ob das für Aufrufe aus der Seitenleiste gilt, ist offen, Abschnitt 5.3); das PDF geht bis zu dreimal als Base64-Wert an die Seitenleiste, beim Schreiben fallen zwei `DocumentApp`-Aufrufe je Strich an. | Messung in Stufe 0 (Kriterium 4). Eine Regel für Dokumente nahe der Grenze fehlt noch. |
 | Ein Lauf bricht nach dem Schreiben ab (Seitenleiste geschlossen, Netz weg, Zeitgrenze). | Striche stehen ungeprüft im Dokument; bis zum nächsten „Setzen“ kann so ein PDF entstehen. Der Nutzer merkt es nicht. | Fehlt noch; vor Stufe 5 zu lösen. |
 | Einfügen und Markieren sind zwei `DocumentApp`-Aufrufe. Scheitert der zweite, bleibt ein Strich ohne Markierung. | „Entfernen“ findet ihn nicht, und die Restprüfung zählt nur Markierungen. Das Dokument ist nicht rückstandsfrei. | Fehlt noch; vor Stufe 5 zu lösen. |
-| Wörter aus anderen Sprachen werden mit den Mustern der gewählten Sprache getrennt. | Falsche Trennungen; mit den deutschen Mustern nachgerechnet: „nowhe-re“, „lear-ning“, „da-ta-ba-se“. Das verstößt gegen „Richtig vor vollständig“. | Eine Regel für fremdsprachige Wörter fehlt noch. |
+| Wörter aus anderen Sprachen werden mit den Mustern der gewählten Sprache getrennt. | Falsche Trennungen; mit den deutschen Mustern nachgerechnet: „nowhe-re“, „lear-ning“, „da-ta-ba-se“, in Wörtern mit Bindestrich „Mainten-ance-Vertrag“. Das verstößt gegen „Richtig vor vollständig“. | Eine Regel für fremdsprachige Wörter fehlt noch. |
 | Google stellt Editor-Add-ons als ideal für individuelle oder interne Nutzung dar und empfiehlt für viele Nutzer Workspace-Add-ons. | Keine Abkündigung, aber ein Pflegerisiko für die Bauform. | Beobachten. Kern und Sprachpakete hängen nicht an der Bauform. |
 | Zeilen im PDF lassen sich dem Text nicht sicher zuordnen (Tabellen, Fußnoten, Spalten). | Trennungen fehlen dort. | Was nicht sicher zugeordnet ist, bleibt ungetrennt. |
 | Google ändert das Verhalten von Docs oder liefert eine eigene Silbentrennung. | Das Add-on wird teilweise überflüssig. | Die Schlussprüfung bemerkt Änderungen. Kern und Sprachpakete behalten ihren Wert. |
@@ -524,8 +553,8 @@ sperren (unbestätigt).
    (07.12.2026): Die alte Fassung bezog sich auf die Probe mit weichen Trennstrichen, die der neue
    Ablauf nicht mehr braucht. Es gilt die Neufassung in Abschnitt 7. Der Anteil der nachgerechneten
    Zeilen wird nur berichtet; eine Untergrenze gibt es nicht. In Abschnitt 7 stehen seit 07.12.2026
-   Vorschläge zur Neufassung der Kriterien 1, 2 und 4 und zur Ergänzung von Kriterium 6, noch nicht
-   entschieden.
+   Vorschläge zur Neufassung der Kriterien 1, 2 und 4 und zur Ergänzung von Kriterium 6, seit 14.12.2026
+   auch eine Ergänzung zu Kriterium 2 und eine zur Zählweise von Kriterium 3, alle noch nicht entschieden.
 
 Neu aus der [Lückenliste](research/2026-12-07-luecken-veroeffentlichung.md) vom 07.12.2026, alle noch
 offen. Die Punkte 5 bis 7 lassen sich nach dem ersten Eintrag nicht oder nur mit großem Verlust
@@ -552,3 +581,18 @@ umkehren.
     Abschnitt 5.2; die Auflagen von LPPL, MPL und LGPL sind noch nicht gelesen.
 12. **Domain, Projektseite und Support.** Welche Domain, welcher Support-Kanal und welche
     Antwortzeit.
+
+Neu am 14.12.2026 nach dem Blick des Eigentümers in Testdokument 2 (manche Striche hätten später im
+Wort stehen können):
+
+13. **Wörter mit eigenem Bindestrich.** Entschieden am 14.12.2026: Nur lange Teile ab etwa 10 Buchstaben
+    werden getrennt. In Testdokument 2 blieben an solchen Wörtern bis zu 92 pt einer Zeile frei, gut 3 cm;
+    mit der Regel sind es höchstens 32 pt. Dafür hat ein Wort dann mehr als einen Strich. Kurze Teile
+    bleiben ganz, weil sie kaum Lücken lassen und oft englisch sind. Noch offen sind zwei Zusatzregeln,
+    mit denen die Probe rechnet; Vorschlag: beide übernehmen.
+    - Neben dem eigenen Bindestrich bleiben mindestens 3 Buchstaben stehen.
+    - Wörter und Teile mit einem Großbuchstaben nach dem ersten Buchstaben bleiben ganz. Das schützt
+      Abkürzungen und Namen, betrifft aber auch ganz groß geschriebene Wörter wie
+      „VERWALTUNGSVORSCHRIFT“.
+14. **Warnung bei fehlenden Schriften.** Soll die Seitenleiste sagen, wenn der Bildschirm vom PDF
+    abweichen wird, weil eine Schrift auf dem Rechner fehlt? Noch offen. Vorschlag: ja, in Stufe 2.

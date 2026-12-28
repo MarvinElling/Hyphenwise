@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Hyphenwise">
+  <path fill="#123d3b" d="M8 32A24 24 0 0 1 32 8h64a24 24 0 0 1 24 24v64a24 24 0 0 1-24 24H32A24 24 0 0 1 8 96Z"/>
+  <path fill="#fffff4" d="M30 30h16v68H30zm52 0h16v68H82z"/>
+  <path fill="#bcf58a" d="M51 56h26v16H51z"/>
+</svg>

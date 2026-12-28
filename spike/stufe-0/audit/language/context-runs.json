@@ -1,0 +1,359 @@
+{
+  "testBuild": "8bf000c3",
+  "profile": "balanced",
+  "languageSha256": "6e58e4c18e3988cfe474409f87b37b356363e64330faa8249c93a3659870d2fe",
+  "runs": [
+    {
+      "locale": "de-DE",
+      "capitals": false,
+      "rows": 412,
+      "isolated": {
+        "earlier": 60,
+        "anchor": 120,
+        "credit": 60,
+        "alone": 40,
+        "later": 60,
+        "pairedName": 6
+      },
+      "previous": {
+        "planned": 302,
+        "skipped": 0,
+        "sample": 279,
+        "byGroup": {
+          "earlier": 60,
+          "credit": 50,
+          "alone": 40,
+          "control": 57,
+          "later": 60,
+          "pairedName": 6,
+          "pairedControl": 6
+        },
+        "hitsSha256": "f2dfb4bdc431e4fa4560f2637acd8baf22b81724fe2be50e91fd4baad5d9a0b6"
+      },
+      "current": {
+        "planned": 126,
+        "skipped": 0,
+        "sample": 103,
+        "byGroup": {
+          "alone": 40,
+          "control": 57,
+          "pairedControl": 6
+        },
+        "hitsSha256": "8a5e33826c58b81c48e4afb55e02428774eb081821628b0fbad001a67da840db"
+      },
+      "pages": 19,
+      "verifiedLineEnds": 126,
+      "actual": {
+        "sample": 103,
+        "byGroup": {
+          "alone": 40,
+          "control": 57,
+          "pairedControl": 6
+        },
+        "hitsSha256": "8a5e33826c58b81c48e4afb55e02428774eb081821628b0fbad001a67da840db"
+      },
+      "marks": 126,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "de-DE",
+      "capitals": true,
+      "rows": 412,
+      "isolated": {
+        "earlier": 60,
+        "anchor": 120,
+        "credit": 60,
+        "alone": 40,
+        "later": 60,
+        "pairedName": 6
+      },
+      "previous": {
+        "planned": 302,
+        "skipped": 0,
+        "sample": 279,
+        "byGroup": {
+          "earlier": 60,
+          "credit": 50,
+          "alone": 40,
+          "control": 57,
+          "later": 60,
+          "pairedName": 6,
+          "pairedControl": 6
+        },
+        "hitsSha256": "f2dfb4bdc431e4fa4560f2637acd8baf22b81724fe2be50e91fd4baad5d9a0b6"
+      },
+      "current": {
+        "planned": 6,
+        "skipped": 0,
+        "sample": 0,
+        "byGroup": {},
+        "hitsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "pages": 19,
+      "verifiedLineEnds": 6,
+      "actual": {
+        "sample": 0,
+        "byGroup": {},
+        "hitsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "marks": 6,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "en-US",
+      "capitals": false,
+      "rows": 412,
+      "isolated": {
+        "earlier": 16,
+        "anchor": 34,
+        "credit": 54,
+        "alone": 38,
+        "later": 18,
+        "pairedName": 6
+      },
+      "previous": {
+        "planned": 328,
+        "skipped": 0,
+        "sample": 328,
+        "byGroup": {
+          "earlier": 14,
+          "credit": 51,
+          "alone": 35,
+          "control": 44,
+          "later": 17,
+          "modern": 99,
+          "modernExact": 94,
+          "focus": 60,
+          "focusExact": 60,
+          "pairedName": 5,
+          "pairedControl": 3
+        },
+        "hitsSha256": "c37fc0f458a0cdc9802dc783b43861720c389f82a948b0d0fa747434d8e3022b"
+      },
+      "current": {
+        "planned": 242,
+        "skipped": 0,
+        "sample": 242,
+        "byGroup": {
+          "alone": 35,
+          "control": 44,
+          "modern": 99,
+          "modernExact": 94,
+          "focus": 60,
+          "focusExact": 60,
+          "pairedControl": 4
+        },
+        "hitsSha256": "0a9c7a6737ff84037b35b78ed2ced668e11a7f36f783f68560c1a7837446e85f"
+      },
+      "pages": 19,
+      "verifiedLineEnds": 242,
+      "actual": {
+        "sample": 242,
+        "byGroup": {
+          "alone": 35,
+          "control": 44,
+          "modern": 99,
+          "modernExact": 94,
+          "focus": 60,
+          "focusExact": 60,
+          "pairedControl": 4
+        },
+        "hitsSha256": "0a9c7a6737ff84037b35b78ed2ced668e11a7f36f783f68560c1a7837446e85f"
+      },
+      "marks": 242,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "en-US",
+      "capitals": true,
+      "rows": 412,
+      "isolated": {
+        "earlier": 16,
+        "anchor": 34,
+        "credit": 54,
+        "alone": 38,
+        "later": 18,
+        "pairedName": 6
+      },
+      "previous": {
+        "planned": 328,
+        "skipped": 0,
+        "sample": 328,
+        "byGroup": {
+          "earlier": 14,
+          "credit": 51,
+          "alone": 35,
+          "control": 44,
+          "later": 17,
+          "modern": 99,
+          "modernExact": 94,
+          "focus": 60,
+          "focusExact": 60,
+          "pairedName": 5,
+          "pairedControl": 3
+        },
+        "hitsSha256": "c37fc0f458a0cdc9802dc783b43861720c389f82a948b0d0fa747434d8e3022b"
+      },
+      "current": {
+        "planned": 159,
+        "skipped": 0,
+        "sample": 159,
+        "byGroup": {
+          "modern": 99,
+          "modernExact": 94,
+          "focus": 60,
+          "focusExact": 60
+        },
+        "hitsSha256": "826bc0a1a43603773a702a7e5e5e414550cf22de57b9086d5ec7195bdcacd30f"
+      },
+      "pages": 19,
+      "verifiedLineEnds": 159,
+      "actual": {
+        "sample": 159,
+        "byGroup": {
+          "modern": 99,
+          "modernExact": 94,
+          "focus": 60,
+          "focusExact": 60
+        },
+        "hitsSha256": "826bc0a1a43603773a702a7e5e5e414550cf22de57b9086d5ec7195bdcacd30f"
+      },
+      "marks": 159,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "en-GB",
+      "capitals": false,
+      "rows": 412,
+      "isolated": {
+        "earlier": 18,
+        "anchor": 38,
+        "credit": 51,
+        "alone": 34,
+        "later": 20,
+        "pairedName": 6
+      },
+      "previous": {
+        "planned": 309,
+        "skipped": 0,
+        "sample": 297,
+        "byGroup": {
+          "earlier": 17,
+          "credit": 49,
+          "alone": 30,
+          "control": 44,
+          "later": 20,
+          "modern": 90,
+          "modernExact": 68,
+          "focus": 39,
+          "focusExact": 21,
+          "pairedName": 5,
+          "pairedControl": 3
+        },
+        "hitsSha256": "9ec9299417e5fdae2e6027a5108da84cbbd6d372fa1922f86d426decfcc4254b"
+      },
+      "current": {
+        "planned": 240,
+        "skipped": 0,
+        "sample": 228,
+        "byGroup": {
+          "alone": 30,
+          "control": 44,
+          "modern": 90,
+          "modernExact": 70,
+          "focus": 60,
+          "focusExact": 60,
+          "pairedControl": 4
+        },
+        "hitsSha256": "936ae437429567113b24699b5911962b045e021f190b951f8126af55e9491a61"
+      },
+      "pages": 20,
+      "verifiedLineEnds": 240,
+      "actual": {
+        "sample": 228,
+        "byGroup": {
+          "alone": 30,
+          "control": 44,
+          "modern": 90,
+          "modernExact": 70,
+          "focus": 60,
+          "focusExact": 60,
+          "pairedControl": 4
+        },
+        "hitsSha256": "936ae437429567113b24699b5911962b045e021f190b951f8126af55e9491a61"
+      },
+      "marks": 240,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    },
+    {
+      "locale": "en-GB",
+      "capitals": true,
+      "rows": 412,
+      "isolated": {
+        "earlier": 18,
+        "anchor": 38,
+        "credit": 51,
+        "alone": 34,
+        "later": 20,
+        "pairedName": 6
+      },
+      "previous": {
+        "planned": 309,
+        "skipped": 0,
+        "sample": 297,
+        "byGroup": {
+          "earlier": 17,
+          "credit": 49,
+          "alone": 30,
+          "control": 44,
+          "later": 20,
+          "modern": 90,
+          "modernExact": 68,
+          "focus": 39,
+          "focusExact": 21,
+          "pairedName": 5,
+          "pairedControl": 3
+        },
+        "hitsSha256": "9ec9299417e5fdae2e6027a5108da84cbbd6d372fa1922f86d426decfcc4254b"
+      },
+      "current": {
+        "planned": 162,
+        "skipped": 0,
+        "sample": 150,
+        "byGroup": {
+          "modern": 90,
+          "modernExact": 70,
+          "focus": 60,
+          "focusExact": 60
+        },
+        "hitsSha256": "26c50db74fbe612307b9c5db8df13b2060c24679fb4271f6ee8c995720cf4c7b"
+      },
+      "pages": 20,
+      "verifiedLineEnds": 162,
+      "actual": {
+        "sample": 150,
+        "byGroup": {
+          "modern": 90,
+          "modernExact": 70,
+          "focus": 60,
+          "focusExact": 60
+        },
+        "hitsSha256": "26c50db74fbe612307b9c5db8df13b2060c24679fb4271f6ee8c995720cf4c7b"
+      },
+      "marks": 162,
+      "textMatches": true,
+      "tabsRestored": true,
+      "pdfRestored": true
+    }
+  ]
+}

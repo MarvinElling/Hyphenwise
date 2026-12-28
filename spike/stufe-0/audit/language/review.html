@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Hyphenwise · Trennstellen im echten Add-on</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#182f33;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1420px,96%);margin:2rem auto 4rem}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.04;letter-spacing:-.04em;margin:.45em 0}
+p{max-width:85ch}small,.hint{color:#4d6265;font-size:.86rem}header>strong{font-size:.84rem;letter-spacing:.13em;text-transform:uppercase;color:#136b59}
+.filters,.pages{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filters{margin:1.6rem 0 1rem}
+label{font-weight:620;font-size:.83rem}input,select,button{display:block;color:inherit;background:white;font:inherit;border:1px solid #95a7a5;border-radius:6px;padding:.65rem;max-width:100%}
+input,select{margin-top:.25rem;font-weight:450;font-size:.96rem}button{cursor:pointer;font-size:.92rem;padding:.54rem .9rem}
+button:disabled{opacity:.55;cursor:default}button:hover:enabled{color:#085440;background:#effff5}
+:focus-visible{outline:3px solid #066859;outline-offset:3px}.pages{align-items:center;margin-bottom:.75rem}
+#count{margin-right:auto}section{overflow:auto;background:white;border:1px solid #d5dfdc;border-radius:10px;max-height:62vh}
+table{width:100%;border-spacing:0;font-size:.91rem;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#164641;color:white}
+th,td{padding:.68rem .8rem;border-bottom:1px solid #e6ebe9;vertical-align:top}tr:hover{background:#f4faf8}td:first-child{font-weight:650}
+td small{display:block;font-weight:400}.caution{color:#933f01;background:#fff2df;font-weight:630}.empty{color:#5d7376}
+a{color:#0a6456}details{margin-top:1rem}summary{cursor:pointer;font-weight:650}footer{margin-top:1.5rem;color:#4d6265;font-size:.85rem}
+</style>
+<main>
+<header><strong>Hyphenwise &nbsp; / &nbsp; Sprachprüfung 26.12.2026</strong>
+<h1>Wo trennt das Add-on?</h1>
+<p>15 Läufe in Google Docs mit Build e4be8830. Jede Zeile zeigt eine Wortform in einer Sprachvariante. Die drei Spalten für Wortlisten und der Zieltest zeigen die im PDF bestätigten Trennungen.</p>
+<p class="hint">Orange markiert eine Abweichung zur Quelle. Sie kann eine zulässige Alternative sein. LADEC belegt nur die Wortfuge. Für Deutsch zeigt die Zielspalte zusätzlich die vorab gewählte Stelle.</p></header>
+<div class="filters">
+<label>Sprachvariante<select id="locale"><option value="">Alle drei Varianten</option><option>de-DE</option><option>en-US</option><option>en-GB</option></select></label>
+<label>Auswahl<select id="status">
+<option value="diff">Abweichende Stellen im PDF</option><option value="all">Alle Wortformen</option>
+<option value="second">Mit zusätzlicher Gegenprobe</option>
+<option value="printed">Im PDF getrennt</option><option value="extra">Weitere angebotene Stellen</option>
+<option value="missing">Fehlende Referenzstellen</option><option value="targets">Alle Zielwörter</option>
+<option value="miss">Zielstelle verfehlt</option><option value="holdout">Zurückgehaltene Stichprobe</option>
+<option value="regional">Regionale Wortliste</option><option value="names">Eigennamen</option>
+</select></label>
+<label>Wort oder Kennung<input type="search" placeholder="z. B. hometown" id="query" autocomplete="off"></label>
+<button id="reset">Alle anzeigen</button>
+</div>
+<div class="pages"><strong id="count" role="status"></strong><button id="prev">Zurück</button><button id="next">Weiter</button></div>
+<section tabindex="0" aria-label="Messungen">
+<table><thead><tr><th>Wortform</th><th>Referenz</th><th>Angeboten</th><th>Ausgewogen<br>breit</th><th>Ausgewogen<br>schmal</th><th>Kompakt<br>schmal</th><th>Kompakt<br>Zieltest</th><th>Gegenprobe</th></tr></thead><tbody></tbody></table>
+</section>
+<details><summary>Zeichen und Testaufbau</summary>
+<p>Ein Punkt trennt mögliche Teilstücke. Ein Strich zeigt den tatsächlichen Umbruch. „Ganz“ bedeutet, dass das Wort unverändert blieb. „Ausgelassen“ kennzeichnet einen vorsichtshalber übersprungenen Absatz. Ein Gedankenstrich bedeutet, dass dieses Wort in der betreffenden Anordnung nicht vorkam.</p>
+<p>Die Kennung beginnt mit der Sprachvariante. W steht für die Wortliste, Z für zusätzliche englische Zielwörter. Die 1.200 deutschen Zielwörter sind eine Teilmenge der 2.400 deutschen Wortformen. Die 1.200 englischen Zielwörter je Variante kommen zusätzlich zu den 2.400 Wortformen hinzu. Überschneidungen zwischen den englischen Varianten sind beabsichtigt.</p>
+<p>Die Abweichungen zur Wortliste haben Vorrang in der Sortierung. Ein Vergleich mit Moby erlaubt keine verbindliche Bewertung der britischen Satzkonvention. Zwei unabhängige sprachkundige Urteile zu strittigen Stellen stehen noch aus.</p>
+</details>
+<footer>Lokale Forschungsunterlage. Keine Dokumentinhalte oder Kennungen aus Google Drive. Externe Daten haben eigene Nutzungsbedingungen.<br>
+<a href="https://kaikki.org/dewiktionary/rawdata.html">Wiktionary-Mitwirkende über Kaikki</a> (CC BY-SA, Auswahl und Positionsangaben) ·
+<a href="https://www.gutenberg.org/cache/epub/3204/pg3204-images.html">Grady Ward, Moby</a> ·
+<a href="https://doi.org/10.7939/r3-dyqx-9b36">Gagné, Spalding &amp; Schmidtke, LADEC</a> (Auswahl und Wortfugen, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). Nur für die lokale, nichtkommerzielle Auswertung.</footer>
+</main>
+<script>
+"use strict";
+const rows = /*DATA*/[];
+const $ = id => document.getElementById(id);
+const predicates = {
+  all: () => true, printed: r => r.printed, diff: r => r.disputed, extra: r => r.extra.length, second: r => r.second,
+  missing: r => r.missing.length, targets: r => r.target, miss: r => r.target && r.focus !== r.target,
+  holdout: r => r.split === "holdout", regional: r => r.group === "regional", names: r => r.group === "names"
+};
+const size = 60;
+let page = 0;
+const table = document.querySelector("tbody");
+function positions(word, offsets, sep) {
+  return offsets.reduceRight((s,i) => s.slice(0,i) + sep + s.slice(i), word);
+}
+function row(item) {
+  const tr = table.insertRow();
+  function cell(text, label, warn) {
+    const td = tr.insertCell();
+    td.textContent = text;
+    if (warn) td.className = "caution";
+    else if (text === "—" || text === "ganz") td.className = "empty";
+    if (label) { const subtitle = document.createElement("small"); subtitle.textContent = label; td.append(subtitle); }
+  }
+  cell(item.word, item.id);
+  cell(positions(item.word,item.reference,"·"),item.source);
+  cell(positions(item.word,item.offered,"·"), item.offered.length ? null : "keine Stelle");
+  function actual(marks, label) {
+    if (marks == null) return cell(marks === null ? "ausgelassen" : "—");
+    const warn = marks.some(p => !item.reference.includes(p));
+    cell(marks.length ? positions(item.word,marks,"-") : "ganz", label || (warn ? "abweichend" : ""), warn);
+  }
+  for (let k=0; k<3; k++) actual(item.actual[k]);
+  actual(!item.target ? undefined : item.focus ? [item.focus] : [], item.target && "Ziel " + positions(item.word,[item.target],"·"));
+  cell(item.second || "—");
+}
+function render() {
+  const query = $("query").value.toLowerCase().trim();
+  const matches = rows.filter(r => (!$("locale").value || r.locale === $("locale").value) &&
+    predicates[$("status").value](r) && (!query || (r.word + " " + r.id).toLowerCase().includes(query)));
+  const start = page * size, end = Math.min(start+size,matches.length);
+  table.replaceChildren();
+  matches.slice(start,end).forEach(row);
+  document.querySelector("section").scrollTop = 0;
+  $("prev").disabled = page === 0;
+  $("next").disabled = end === matches.length;
+  $("count").textContent = matches.length ? (start+1)+"–"+end+" von "+matches.length.toLocaleString("de-DE")+" Wortformen" : "Keine Treffer. Auswahl oder Suche ändern.";
+}
+rows.sort((a,b) => a.priority-b.priority || Number(!!b.second)-Number(!!a.second) || a.word.localeCompare(b.word,"de"));
+["locale","status","query"].forEach(id => $(id).oninput = () => { page=0; render(); });
+$("prev").onclick = () => { page--; render(); };
+$("next").onclick = () => { page++; render(); };
+$("reset").onclick = () => { $("locale").value=""; $("status").value="all"; $("query").value=""; page=0; render(); };
+render();
+</script>
+</html>

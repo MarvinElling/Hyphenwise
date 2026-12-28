@@ -1,6 +1,6 @@
 // Hyphenwise Stufe 0 – kleiner Leser für die PDF-Dateien, die Google Docs exportiert.
-// Liefert je Seite die Textzeilen mit der Lage jedes Zeichens. Was er nicht versteht, lässt er aus
-// (eine Seite mit unbekanntem Inhalt liefert keine Zeilen), statt zu raten.
+// Liefert je Seite die Textzeilen mit der Lage jedes Zeichens. Bei beschädigter Struktur oder
+// überschrittenen Grenzen wird der gesamte Export verworfen, bevor ein Trennplan entstehen kann.
 (function (root) {
   "use strict";
 
@@ -8,18 +8,39 @@
 
   const WS = new Set([0, 9, 10, 12, 13, 32]);
   const DELIM = new Set("()<>[]{}/%".split("").map((c) => c.charCodeAt(0)));
+  const MIB = 1024 * 1024;
+  const MAX_DEPTH = 64;
+  const MAX_STREAM = 16 * MIB;
+  const refId = Symbol("ref");
+
+  // Ein PDF darf auf denselben Strom oder dieselbe Tabelle mehrfach verweisen. Die Budgets
+  // zählen deshalb die tatsächlich geleistete Arbeit aller Seiten und eingebetteten Schriften.
+  function budget() {
+    return {
+      encoded: 64 * MIB, decoded: 64 * MIB, streams: 16384, objectTokens: 1500000, contentTokens: 8000000,
+      mappings: 500000, glyphs: 1000000, chars: 2000000,
+    };
+  }
+
+  function check(valid) {
+    if (!valid) throw new Error("HW_PDF");
+  }
 
   /** Zerlegt PDF-Syntax (Objekte oder Inhaltsströme) in Tokens. s ist ein latin1-String. */
-  function* tokenize(s, start, end) {
-    let i = start || 0;
+  function* tokenize(s, start, end, remaining) {
+    let i = start === undefined ? 0 : start;
+    let tokens = 0;
     const n = end === undefined ? s.length : end;
+    check(Number.isSafeInteger(i) && Number.isSafeInteger(n) && i >= 0 && i <= n && n <= s.length);
     while (i < n) {
       const c = s.charCodeAt(i);
       if (WS.has(c)) { i++; continue; }
       if (c === 37) { while (i < n && s[i] !== "\n" && s[i] !== "\r") i++; continue; } // %
+      if (remaining) check(++tokens <= 1000000 && --remaining.contentTokens >= 0);
       if (c === 47) { // /Name
         let j = i + 1;
         while (j < n && !WS.has(s.charCodeAt(j)) && !DELIM.has(s.charCodeAt(j))) j++;
+        check(j - i <= 4096);
         const raw = s.slice(i + 1, j).replace(/#([0-9A-Fa-f]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
         yield { t: "name", v: raw, end: j };
         i = j; continue;
@@ -27,12 +48,14 @@
       if (c === 40) { // (literal string)
         let depth = 1, j = i + 1, out = "";
         while (j < n && depth > 0) {
+          check(j - i <= MIB && depth <= MAX_DEPTH);
           const ch = s[j];
           if (ch === "\\") {
+            check(j + 1 < n);
             const nx = s[j + 1];
             const map = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f", "(": "(", ")": ")", "\\": "\\" };
             if (nx in map) { out += map[nx]; j += 2; continue; }
-            if (/[0-7]/.test(nx)) { const m = s.slice(j + 1, j + 4).match(/^[0-7]{1,3}/)[0]; out += String.fromCharCode(parseInt(m, 8)); j += 1 + m.length; continue; }
+            if (/[0-7]/.test(nx)) { const m = s.slice(j + 1, Math.min(n, j + 4)).match(/^[0-7]{1,3}/)[0]; out += String.fromCharCode(parseInt(m, 8)); j += 1 + m.length; continue; }
             if (nx === "\r" || nx === "\n") { j += nx === "\r" && s[j + 2] === "\n" ? 3 : 2; continue; }
             j += 1; continue;
           }
@@ -40,102 +63,85 @@
           if (ch === ")") { depth--; if (depth === 0) break; }
           out += ch; j++;
         }
+        check(depth === 0);
         yield { t: "str", v: out, end: j + 1 };
         i = j + 1; continue;
       }
       if (c === 60) { // < or <<
-        if (s[i + 1] === "<") { yield { t: "<<", end: i + 2 }; i += 2; continue; }
+        if (i + 1 < n && s[i + 1] === "<") { yield { t: "<<", end: i + 2 }; i += 2; continue; }
         const j = s.indexOf(">", i);
-        let hex = s.slice(i + 1, j).replace(/\s+/g, "");
+        check(j > i && j < n && j - i <= 2 * MIB);
+        let hex = s.slice(i + 1, j).replace(/[\x00\t\n\f\r ]+/g, "");
+        check(!/[^0-9a-f]/i.test(hex));
         if (hex.length % 2) hex += "0";
         let out = "";
         for (let k = 0; k < hex.length; k += 2) out += String.fromCharCode(parseInt(hex.slice(k, k + 2), 16));
         yield { t: "str", v: out, hex: true, end: j + 1 };
         i = j + 1; continue;
       }
-      if (c === 62 && s[i + 1] === ">") { yield { t: ">>", end: i + 2 }; i += 2; continue; }
+      if (c === 62 && i + 1 < n && s[i + 1] === ">") { yield { t: ">>", end: i + 2 }; i += 2; continue; }
       if (c === 91) { yield { t: "[", end: i + 1 }; i++; continue; }
       if (c === 93) { yield { t: "]", end: i + 1 }; i++; continue; }
-      if (c === 123 || c === 125) { i++; continue; }
       let j = i;
       while (j < n && !WS.has(s.charCodeAt(j)) && !DELIM.has(s.charCodeAt(j))) j++;
+      check(j > i && j - i <= 256);
       const word = s.slice(i, j);
-      if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(word)) yield { t: "num", v: parseFloat(word), end: j };
+      if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(word)) yield { t: "num", v: Number(word), end: j };
       else yield { t: "op", v: word, end: j };
       i = j;
     }
   }
 
   /** Liest ein PDF-Objekt (Dict, Array, Zahl, Name, String, Referenz) ab Token-Iterator. */
-  function parseObject(it, first) {
+  function parseObject(it, first, depth = 0) {
     const tok = first || it.next().value;
-    if (!tok) return undefined;
+    check(tok && depth <= MAX_DEPTH);
     if (tok.t === "<<") {
-      const dict = {};
+      const dict = Object.create(null);
       for (;;) {
         const k = it.next().value;
-        if (!k || k.t === ">>") return dict;
-        if (k.t !== "name") throw new Error("PDF: Schlüssel erwartet");
-        dict[k.v] = parseObject(it);
+        if (k && k.t === ">>") return dict;
+        check(k && k.t === "name" && !(k.v in dict));
+        dict[k.v] = parseObject(it, undefined, depth + 1);
       }
     }
     if (tok.t === "[") {
       const arr = [];
       for (;;) {
         const x = it.next().value;
-        if (!x || x.t === "]") return arr;
-        arr.push(parseObject(it, x));
+        check(x && arr.length <= 100000);
+        if (x.t === "]") return arr;
+        arr.push(parseObject(it, x, depth + 1));
       }
     }
     if (tok.t === "num") return tok.v;
+    if (tok.t === "ref") return { [refId]: tok.v };
     if (tok.t === "name") return { name: tok.v };
     if (tok.t === "str") return { str: tok.v };
     if (tok.t === "op") {
-      if (tok.v === "R") return { ref: true };
       if (tok.v === "true") return true;
       if (tok.v === "false") return false;
       if (tok.v === "null") return null;
     }
-    return { op: tok.v };
+    throw new Error("HW_PDF");
   }
 
   /** Wie parseObject, erkennt aber "12 0 R" als Referenz. */
-  function parseValue(s, start, end) {
-    const toks = [...tokenize(s, start, end)];
-    // Referenzen zusammenziehen: num num R -> {ref: num}
+  function parseValue(s, start, end, remaining) {
     const merged = [];
-    for (let k = 0; k < toks.length; k++) {
-      if (toks[k].t === "num" && toks[k + 1] && toks[k + 1].t === "num" && toks[k + 2] && toks[k + 2].t === "op" && toks[k + 2].v === "R") {
-        merged.push({ t: "ref", v: toks[k].v });
-        k += 2;
-      } else merged.push(toks[k]);
+    for (const tok of tokenize(s, start, end)) {
+      check(--remaining.objectTokens >= 0 && merged.length < 200000);
+      if (tok.t === "op" && tok.v === "R") {
+        const generation = merged.pop(), id = merged.pop();
+        check(generation && generation.t === "num" && generation.v === 0);
+        check(id && id.t === "num" && Number.isSafeInteger(id.v) && id.v > 0);
+        merged.push({ t: "ref", v: id.v });
+      } else merged.push(tok);
     }
-    let p = 0;
-    function read() {
-      const tok = merged[p++];
-      if (!tok) return undefined;
-      if (tok.t === "ref") return { ref: tok.v };
-      if (tok.t === "<<") {
-        const dict = {};
-        while (merged[p] && merged[p].t !== ">>") {
-          const k = merged[p++];
-          dict[k.v] = read();
-        }
-        p++;
-        return dict;
-      }
-      if (tok.t === "[") {
-        const arr = [];
-        while (merged[p] && merged[p].t !== "]") arr.push(read());
-        p++;
-        return arr;
-      }
-      if (tok.t === "num") return tok.v;
-      if (tok.t === "name") return { name: tok.v };
-      if (tok.t === "str") return { str: tok.v };
-      return { op: tok.v };
-    }
-    return read();
+    const it = merged.values();
+    const value = parseObject(it);
+    check(it.next().done);
+    return value;
   }
 
   function bytesToLatin1(bytes) {
@@ -145,10 +151,12 @@
     return out;
   }
 
-  function utf16be(raw) {
+  /** Textangabe im PDF: mit Kennung FE FF in UTF-16, sonst ein Byte je Zeichen („fl“ bei Ligaturen). */
+  function textString(raw) {
+    if (!raw.startsWith("\u00FE\u00FF")) return raw;
+    check(raw.length % 2 === 0);
     let out = "";
-    let k = raw.length >= 2 && raw.charCodeAt(0) === 0xfe && raw.charCodeAt(1) === 0xff ? 2 : 0;
-    for (; k + 1 < raw.length; k += 2) out += String.fromCharCode((raw.charCodeAt(k) << 8) | raw.charCodeAt(k + 1));
+    for (let k = 2; k + 1 < raw.length; k += 2) out += String.fromCharCode((raw.charCodeAt(k) << 8) | raw.charCodeAt(k + 1));
     return out;
   }
 
@@ -162,125 +170,238 @@
 
   // ---------- Dokumentstruktur ----------
 
-  function indexObjects(s) {
-    if (/\/ObjStm\b/.test(s)) throw new Error("PDF: Objektströme werden im Spike nicht unterstützt");
+  const streamBytes = Symbol("stream");
+  function indexObjects(s, trailer, xref, size) {
     const objs = new Map();
-    const re = /(\d+)\s+0\s+obj\b/g;
+    if (xref >= 0) {
+      // Die von Docs erzeugte klassische xref-Tabelle liefert Bytepositionen. So bleiben
+      // Zeichenfolgen wie „endobj“ im Dokumenttext und in Binärströmen normale Nutzdaten.
+      const end = /^startxref\s+(\d{1,10})\s+%%EOF\s*$/.exec(s.slice(xref));
+      check(end && Number.isSafeInteger(size) && size > 1 && size <= 100001);
+      const at = Number(end[1]);
+      const header = /^xref\s+0\s+(\d+)\s+/.exec(s.slice(at, trailer));
+      check(header && Number(header[1]) === size);
+      const entry = /(\d{10}) (\d{5}) ([fn])\s+/y;
+      entry.lastIndex = at + header[0].length;
+      const offsets = [];
+      for (let id = 0; id < size; id++) {
+        const m = entry.exec(s);
+        check(m && entry.lastIndex <= trailer);
+        if (m[3] === "f") continue;
+        check(id > 0 && m[2] === "00000" && Number(m[1]) < at);
+        offsets.push({ id, pos: Number(m[1]) });
+      }
+      check(entry.lastIndex === trailer);
+      offsets.sort((a, b) => a.pos - b.pos);
+      for (let k = 0; k < offsets.length; k++) {
+        const { id, pos } = offsets[k];
+        const obj = s.slice(pos, offsets[k + 1]?.pos ?? at);
+        const head = /^(\d{1,10})\s+0\s+obj\b/.exec(obj);
+        const endAt = obj.lastIndexOf("endobj");
+        check(head && Number(head[1]) === id && endAt > head[0].length && /^\s*$/.test(obj.slice(endAt + 6)));
+        objs.set(id, { start: pos + head[0].length, end: pos + endAt });
+      }
+      return objs;
+    }
+
+    // Kleine synthetische Beispiele ohne xref. Fehlende Abschlüsse dürfen den Suchindex
+    // auch hier niemals rückwärts versetzen.
+    check(size === undefined && !/\bxref\b/.test(s));
+    const re = /\b(\d{1,10})\s+0\s+obj\b/g;
     let m;
     while ((m = re.exec(s)) !== null) {
       const start = m.index + m[0].length;
       const end = s.indexOf("endobj", start);
-      objs.set(Number(m[1]), { start, end });
-      re.lastIndex = end;
+      const id = Number(m[1]);
+      check(end > start && id > 0 && !objs.has(id) && objs.size < 100000);
+      objs.set(id, { start, end });
+      re.lastIndex = end + 6;
     }
     return objs;
   }
 
   function createDoc(bytes) {
+    check(bytes instanceof Uint8Array && bytes.length <= 32 * MIB);
+    const remaining = budget();
     const s = bytesToLatin1(bytes);
-    const objs = indexObjects(s);
-    const cache = new Map();
-    function get(num) {
+    check(/^%PDF-\d\.\d\b/.test(s));
+    const trailer = s.lastIndexOf("trailer"), xref = s.lastIndexOf("startxref");
+    check(trailer >= 0 && (xref < 0 || xref > trailer));
+    const info = parseValue(s, trailer + 7, xref < 0 ? s.length : xref, remaining);
+    check(info && !info.Encrypt && !info.Prev && !info.XRefStm);
+    const objs = indexObjects(s, trailer, xref, info.Size);
+    const cache = new Map(), loading = new Set();
+    function get(num, depth = 0) {
       if (cache.has(num)) return cache.get(num);
       const o = objs.get(num);
-      if (!o) return undefined;
-      const streamAt = s.indexOf("stream", o.start);
-      const hasStream = streamAt !== -1 && streamAt < o.end && /^\s*>>\s*$/.test(s.slice(o.start, streamAt).replace(/[\s\S]*>>/, ">>"));
-      const val = parseValue(s, o.start, hasStream ? streamAt : o.end);
-      if (hasStream && val && typeof val === "object") {
-        let dataStart = streamAt + 6;
-        if (s[dataStart] === "\r") dataStart++;
-        if (s[dataStart] === "\n") dataStart++;
+      check(o && depth <= MAX_DEPTH && !loading.has(num));
+      loading.add(num);
+      const stream = />>[\x00\t\n\f\r ]*stream(?:\r\n|\n|\r)/.exec(s.slice(o.start, o.end));
+      const val = parseValue(s, o.start, stream ? o.start + stream.index + 2 : o.end, remaining);
+      if (stream) {
+        const dataStart = o.start + stream.index + stream[0].length;
         let len = val.Length;
-        if (len && len.ref !== undefined) len = get(len.ref);
-        let dataEnd = typeof len === "number" ? dataStart + len : s.lastIndexOf("endstream", o.end);
-        val.__stream = bytes.subarray(dataStart, dataEnd);
+        if (len && len[refId] !== undefined) len = get(len[refId], depth + 1);
+        check(Number.isSafeInteger(len) && len >= 0 && len <= o.end - dataStart);
+        const dataEnd = dataStart + len;
+        check(/^[\r\n]*endstream\s*$/.test(s.slice(dataEnd, o.end)));
+        val[streamBytes] = bytes.subarray(dataStart, dataEnd);
       }
       cache.set(num, val);
+      loading.delete(num);
       return val;
     }
-    function deref(v) { return v && v.ref !== undefined ? get(v.ref) : v; }
+    function deref(v) { return v && v[refId] !== undefined ? get(v[refId]) : v; }
     function catalog() {
-      const tr = s.match(/trailer\s*<<[\s\S]*?\/Root\s+(\d+)\s+0\s+R/);
-      if (tr) return get(Number(tr[1]));
-      for (const num of objs.keys()) { const v = get(num); if (v && v.Type && v.Type.name === "Catalog") return v; }
-      throw new Error("PDF: kein Katalog");
+      const root = deref(info.Root);
+      check(root && root.Type && root.Type.name === "Catalog");
+      return root;
     }
-    return { get, deref, catalog };
+    return { deref, catalog, remaining };
   }
 
   function pageList(doc) {
     const out = [];
-    function walk(node, inherited) {
+    const visited = new Set();
+    function walk(node, inherited, depth = 0) {
       node = doc.deref(node);
-      const inh = Object.assign({}, inherited);
+      check(node && node.Type && depth <= MAX_DEPTH && !visited.has(node));
+      visited.add(node);
+      const inh = Object.assign(Object.create(null), inherited);
       for (const key of ["Resources", "MediaBox"]) if (node[key]) inh[key] = node[key];
-      if (node.Type && node.Type.name === "Pages") for (const kid of node.Kids) walk(kid, inh);
-      else out.push(Object.assign({}, inh, node));
+      if (node.Type.name === "Pages") {
+        const before = out.length, kids = doc.deref(node.Kids);
+        check(Array.isArray(kids) && kids.length > 0 && kids.length <= 1000);
+        for (const kid of kids) walk(kid, inh, depth + 1);
+        check(doc.deref(node.Count) === out.length - before);
+      } else {
+        check(node.Type.name === "Page" && out.length < 1000);
+        out.push(Object.assign(inh, node));
+      }
     }
     walk(doc.catalog().Pages, {});
     return out;
   }
 
-  function parseCMap(text) {
+  // Docs verwendet ein oder zwei Bytes pro Quellcode. Die Bereiche müssen vor dem
+  // Durchlaufen geprüft sein, auch wenn ein einzelnes Token Milliarden Codes angibt.
+  function parseCMap(text, remaining = budget()) {
+    check(text.length <= MAX_STREAM);
     const map = new Map();
-    let codeBytes = 2;
-    const cs = text.match(/begincodespacerange\s*<([0-9A-Fa-f]+)>/);
-    if (cs) codeBytes = cs[1].length / 2;
-    const hexToStr = (h) => { let o = ""; for (let k = 0; k < h.length; k += 4) o += String.fromCharCode(parseInt(h.slice(k, k + 4), 16)); return o; };
-    for (const block of text.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
-      for (const m of block[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]*)>/g)) map.set(parseInt(m[1], 16), hexToStr(m[2]));
+    const it = tokenize(text, 0, text.length, remaining);
+    let codeBytes = 0;
+    function code(token) {
+      check(token && token.hex && (token.v.length === 1 || token.v.length === 2));
+      if (!codeBytes) codeBytes = token.v.length;
+      check(token.v.length === codeBytes);
+      return codeBytes === 1 ? token.v.charCodeAt(0) : token.v.charCodeAt(0) * 256 + token.v.charCodeAt(1);
     }
-    for (const block of text.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
-      for (const m of block[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(<[0-9A-Fa-f]+>|\[[^\]]*\])/g)) {
-        const lo = parseInt(m[1], 16), hi = parseInt(m[2], 16);
-        if (m[3][0] === "[") {
-          const items = [...m[3].matchAll(/<([0-9A-Fa-f]+)>/g)].map((x) => hexToStr(x[1]));
-          for (let c = lo; c <= hi; c++) map.set(c, items[c - lo]);
+    function unicode(token) {
+      check(token && token.hex && token.v.length % 2 === 0 && token.v.length <= 256);
+      let out = "";
+      for (let i = 0; i < token.v.length; i += 2) out += String.fromCharCode(token.v.charCodeAt(i) * 256 + token.v.charCodeAt(i + 1));
+      return out;
+    }
+    function put(id, value) {
+      check(!map.has(id));
+      map.set(id, value);
+    }
+    // Ein Durchlauf mit dem Tokenizer vermeidet wiederholte Volltextsuchen bei einem
+    // fehlenden Blockende. Kommentare und Zeilenumbrüche bleiben erlaubt.
+    let expected;
+    for (const tok of it) {
+      if (tok.t !== "op" || !["begincodespacerange", "beginbfchar", "beginbfrange"].includes(tok.v)) {
+        expected = tok.t === "num" ? tok.v : undefined;
+        continue;
+      }
+      const end = "end" + tok.v.slice(5);
+      let count = 0;
+      for (;;) {
+        const first = it.next().value;
+        if (first && first.t === "op" && first.v === end) break;
+        const lo = code(first);
+        const hi = tok.v === "beginbfchar" ? lo : code(it.next().value);
+        check(hi >= lo && ++count <= 65536);
+        if (tok.v === "begincodespacerange") continue;
+        check((remaining.mappings -= hi - lo + 1) >= 0);
+        const dst = it.next().value;
+        if (dst && dst.t === "[" && tok.v === "beginbfrange") {
+          for (let c = lo; c <= hi; c++) put(c, unicode(it.next().value));
+          check(it.next().value?.t === "]");
         } else {
-          const base = m[3].slice(1, -1);
-          const last = parseInt(base.slice(-4), 16);
-          for (let c = lo; c <= hi; c++) map.set(c, hexToStr(base.slice(0, -4)) + String.fromCharCode(last + (c - lo)));
+          const base = unicode(dst);
+          if (lo === hi) put(lo, base);
+          else {
+            const last = base.charCodeAt(base.length - 1), prefix = base.slice(0, -1);
+            check(last + hi - lo <= 65535);
+            for (let c = lo; c <= hi; c++) put(c, prefix + String.fromCharCode(last + c - lo));
+          }
         }
       }
+      check(expected === undefined || count === expected);
+      expected = undefined;
     }
+    check(codeBytes > 0);
     return { map, codeBytes };
   }
 
   async function loadFont(doc, ref, inflate) {
     const f = doc.deref(ref);
+    check(f && f.Type && f.Type.name === "Font");
     const font = { name: f.BaseFont ? f.BaseFont.name : "?", widths: new Map(), dw: 1000, codeBytes: 1, toUnicode: null };
+    function widths(first, last, value) {
+      check(Number.isSafeInteger(first) && Number.isSafeInteger(last) && first >= 0 && first <= last && last <= 65535);
+      check((doc.remaining.mappings -= last - first + 1) >= 0);
+      for (let c = first; c <= last; c++) {
+        const width = Array.isArray(value) ? value[c - first] : value;
+        check(Number.isFinite(width));
+        font.widths.set(c, width);
+      }
+    }
     if (f.ToUnicode) {
       const tu = doc.deref(f.ToUnicode);
-      const raw = await streamData(tu, inflate);
-      const cm = parseCMap(bytesToLatin1(raw));
+      const raw = await streamData(tu, inflate, doc.remaining);
+      const cm = parseCMap(bytesToLatin1(raw), doc.remaining);
       font.toUnicode = cm.map;
       font.codeBytes = cm.codeBytes;
     }
     if (f.Subtype && f.Subtype.name === "Type0") {
+      check(!font.toUnicode || font.codeBytes === 2);
       font.codeBytes = 2;
       const cid = doc.deref(doc.deref(f.DescendantFonts)[0]);
       if (typeof cid.DW === "number") font.dw = cid.DW;
       const W = doc.deref(cid.W) || [];
+      check(Array.isArray(W));
       for (let k = 0; k < W.length;) {
-        const first = W[k];
-        if (Array.isArray(W[k + 1])) { W[k + 1].forEach((w, d) => font.widths.set(first + d, w)); k += 2; }
-        else { for (let c = first; c <= W[k + 1]; c++) font.widths.set(c, W[k + 2]); k += 3; }
+        const first = W[k], next = W[k + 1];
+        if (Array.isArray(next)) { widths(first, first + next.length - 1, next); k += 2; }
+        else { widths(first, next, W[k + 2]); k += 3; }
       }
-    } else if (Array.isArray(f.Widths)) {
+    } else if (f.Widths) {
       const fc = f.FirstChar || 0;
-      f.Widths.forEach((w, d) => font.widths.set(fc + d, w));
+      const values = doc.deref(f.Widths);
+      check(Array.isArray(values));
+      widths(fc, fc + values.length - 1, values);
     }
     return font;
   }
 
-  async function streamData(obj, inflate) {
-    let data = obj.__stream;
+  async function streamData(obj, inflate, remaining) {
+    check(obj && obj[streamBytes] && --remaining.streams >= 0);
+    let data = obj[streamBytes];
+    check((remaining.encoded -= data.length) >= 0);
     const filter = obj.Filter;
     const filters = Array.isArray(filter) ? filter : filter ? [filter] : [];
+    check(filters.length <= 4);
+    if (!filters.length) {
+      check(data.length <= MAX_STREAM && (remaining.decoded -= data.length) >= 0);
+    }
     for (const fl of filters) {
-      if (fl.name !== "FlateDecode") throw new Error("PDF: Filter " + fl.name + " nicht unterstützt");
-      data = await inflate(data);
+      const maxOutputLength = Math.min(MAX_STREAM, remaining.decoded);
+      check(fl && fl.name === "FlateDecode" && maxOutputLength > 0);
+      data = await inflate(data, { maxOutputLength });
+      check(data instanceof Uint8Array && data.length <= maxOutputLength);
+      remaining.decoded -= data.length;
     }
     return data;
   }
@@ -290,19 +411,30 @@
   async function readPage(doc, page, inflate, fontCache) {
     const res = doc.deref(page.Resources) || {};
     const fontDict = doc.deref(res.Font) || {};
-    const fonts = {};
-    for (const key of Object.keys(fontDict)) {
+    const fonts = Object.create(null);
+    const keys = Object.keys(fontDict);
+    check(keys.length <= 1024);
+    for (const key of keys) {
       const ref = fontDict[key];
-      const id = ref.ref !== undefined ? ref.ref : key;
-      if (!fontCache.has(id)) fontCache.set(id, await loadFont(doc, ref, inflate));
-      fonts[key] = fontCache.get(id);
+      const font = doc.deref(ref);
+      if (!fontCache.has(font)) {
+        check(fontCache.size < 4096);
+        fontCache.set(font, await loadFont(doc, ref, inflate));
+      }
+      fonts[key] = fontCache.get(font);
     }
     const contents = doc.deref(page.Contents);
-    const parts = Array.isArray(contents) ? contents.map((c) => doc.deref(c)) : [contents];
+    const parts = Array.isArray(contents) ? contents : contents === undefined ? [] : [contents];
+    check(parts.length <= 1024);
     let text = "";
-    for (const part of parts) text += bytesToLatin1(await streamData(part, inflate)) + "\n";
+    for (const part of parts) {
+      const raw = await streamData(doc.deref(part), inflate, doc.remaining);
+      check(text.length + raw.length <= MAX_STREAM);
+      text += bytesToLatin1(raw) + "\n";
+    }
 
-    const mb = doc.deref(page.MediaBox) || [0, 0, 612, 792];
+    const mb = doc.deref(page.MediaBox);
+    check(Array.isArray(mb) && mb.length === 4 && mb.every(Number.isFinite) && mb[3] > mb[1] && mb[2] > mb[0]);
     const pageHeight = mb[3] - mb[1];
     const glyphs = [];
     const stack = [];
@@ -314,9 +446,13 @@
     let unsupported = null;
 
     function show(raw) {
+      check(ts && tm && typeof raw === "string");
       const font = ts.font;
       if (!font) { unsupported = "Text ohne Schrift"; return; }
       const step = font.codeBytes;
+      check(raw.length % step === 0 && (doc.remaining.glyphs -= raw.length / step) >= 0);
+      const span = mc.slice().reverse().find((m) => m.actual !== null);
+      const owner = mc.find((m) => m.mcid !== undefined);
       for (let k = 0; k + step - 1 < raw.length; k += step) {
         let code = 0;
         for (let b = 0; b < step; b++) code = (code << 8) | raw.charCodeAt(k + b);
@@ -325,7 +461,6 @@
         const x = trm[4], y = pageHeight - trm[5];
         let ch = font.toUnicode ? font.toUnicode.get(code) : String.fromCharCode(code);
         if (ch === undefined) ch = "�";
-        const span = [...mc].reverse().find((m) => m.actual !== null);
         let actual = false;
         if (span) {
           actual = true;
@@ -333,28 +468,30 @@
         }
         const tx = ((w0 / 1000) * ts.size + ts.charSpacing + (step === 1 && code === 32 ? ts.wordSpacing : 0)) * ts.scale;
         const scaleX = Math.hypot(trm[0], trm[1]) / (ts.size * ts.scale || 1);
-        const owner = mc.find((m) => m.mcid !== undefined);
-        glyphs.push({ ch, x, y, adv: tx * scaleX, w0, size: ts.size * Math.hypot(trm[2], trm[3]) / (ts.size || 1), font: font.name, actual, code, mcid: owner ? owner.mcid : undefined });
+        const adv = tx * scaleX, size = ts.size * Math.hypot(trm[2], trm[3]) / (ts.size || 1);
+        check(Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(size) && Number.isFinite(adv));
+        check((doc.remaining.chars -= ch.length) >= 0);
+        glyphs.push({ ch, x, y, adv, w0, size, font: font.name, actual, code, mcid: owner ? owner.mcid : undefined });
         tm = mul([1, 0, 0, 1, tx, 0], tm);
       }
     }
 
-    const it = tokenize(text);
+    const it = tokenize(text, 0, text.length, doc.remaining);
     for (let tok = it.next(); !tok.done; tok = it.next()) {
       const t = tok.value;
       if (t.t !== "op") {
-        if (t.t === "[" || t.t === "<<") operands.push(parseObject(it, t));
-        else operands.push(t.t === "num" ? t.v : t.t === "name" ? { name: t.v } : { str: t.v });
+        check(operands.length < 4096);
+        operands.push(parseObject(it, t));
         continue;
       }
       const op = t.v;
       const a = operands.splice(0);
       switch (op) {
-        case "q": stack.push(gs); gs = { ctm: gs.ctm.slice() }; break;
-        case "Q": gs = stack.pop() || gs; break;
+        case "q": check(stack.length < MAX_DEPTH); stack.push(gs); gs = { ctm: gs.ctm.slice() }; break;
+        case "Q": check(stack.length > 0); gs = stack.pop(); break;
         case "cm": gs.ctm = mul(a, gs.ctm); break;
-        case "BT": tm = [1, 0, 0, 1, 0, 0]; tlm = tm.slice(); ts = ts || { font: null, size: 0, scale: 1, charSpacing: 0, wordSpacing: 0, leading: 0, rise: 0 }; break;
-        case "ET": tm = null; break;
+        case "BT": check(!tm); tm = [1, 0, 0, 1, 0, 0]; tlm = tm.slice(); ts = ts || { font: null, size: 0, scale: 1, charSpacing: 0, wordSpacing: 0, leading: 0, rise: 0 }; break;
+        case "ET": check(tm); tm = null; break;
         case "Tf": ts.font = fonts[a[0].name] || null; ts.size = a[1]; break;
         case "Tm": tm = a.slice(0, 6); tlm = tm.slice(); break;
         case "Td": tlm = mul([1, 0, 0, 1, a[0], a[1]], tlm); tm = tlm.slice(); break;
@@ -376,19 +513,22 @@
           }
           break;
         case "BDC": {
+          check(mc.length < MAX_DEPTH);
           let props = a[1];
           if (props && props.name) { const pr = doc.deref(res.Properties) || {}; props = doc.deref(pr[props.name]); }
-          const at = props && props.ActualText ? utf16be(props.ActualText.str) : null;
+          if (props && props.ActualText) check((doc.remaining.decoded -= props.ActualText.str.length) >= 0);
+          const at = props && props.ActualText ? textString(props.ActualText.str) : null;
           mc.push({ actual: at, used: false, mcid: props && typeof props.MCID === "number" ? props.MCID : undefined });
           break;
         }
-        case "BMC": mc.push({ actual: null, used: false }); break;
-        case "EMC": mc.pop(); break;
+        case "BMC": check(mc.length < MAX_DEPTH); mc.push({ actual: null, used: false }); break;
+        case "EMC": check(mc.length > 0); mc.pop(); break;
         case "BI": unsupported = "Inline-Bild"; break;
         default: break; // Grafikoperatoren sind für Text ohne Belang
       }
       if (unsupported) break;
     }
+    check(unsupported || (!tm && !stack.length && !mc.length && !operands.length));
     return { glyphs: unsupported ? [] : glyphs, width: mb[2] - mb[0], height: pageHeight, unsupported };
   }
 
@@ -429,20 +569,25 @@
   /**
    * Liest ein PDF aus Google Docs.
    * @param {Uint8Array} bytes
-   * @param {(data: Uint8Array) => Uint8Array|Promise<Uint8Array>} inflate  zlib-Entpacker
+   * @param {(data: Uint8Array, options: {maxOutputLength: number}) => Uint8Array|Promise<Uint8Array>} inflate  zlib-Entpacker
    */
   async function readDocsPdf(bytes, inflate) {
-    const doc = createDoc(bytes);
-    const fontCache = new Map();
-    const pages = [];
-    const list = pageList(doc);
-    for (let p = 0; p < list.length; p++) {
-      const page = await readPage(doc, list[p], inflate, fontCache);
-      pages.push({ index: p, width: page.width, height: page.height, unsupported: page.unsupported, lines: groupLines(page.glyphs, p) });
+    try {
+      const doc = createDoc(bytes);
+      const fontCache = new Map();
+      const pages = [];
+      const list = pageList(doc);
+      for (let p = 0; p < list.length; p++) {
+        const page = await readPage(doc, list[p], inflate, fontCache);
+        pages.push({ index: p, width: page.width, height: page.height, unsupported: page.unsupported, lines: groupLines(page.glyphs, p) });
+      }
+      const fonts = Object.create(null);
+      for (const f of fontCache.values()) fonts[f.name] = f;
+      return { pages, lines: pages.flatMap((pg) => pg.lines), fonts };
+    } catch {
+      // Auch Decoderfehler dürfen keinen Dokumentinhalt oder externe Fehlermeldungen ausgeben.
+      throw new Error("HW_PDF");
     }
-    const fonts = {};
-    for (const f of fontCache.values()) fonts[f.name] = f;
-    return { pages, lines: pages.flatMap((pg) => pg.lines), fonts };
   }
 
   const api = { readDocsPdf, parseCMap, tokenize };

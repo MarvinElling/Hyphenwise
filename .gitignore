@@ -1,0 +1,13 @@
+# Private Arbeitsdateien, Quell- und Installationsarchive
+/output/
+**/addon/dist/
+**/__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.log
+.DS_Store
+.env
+.env.*
+.clasp*.json
+*.pem

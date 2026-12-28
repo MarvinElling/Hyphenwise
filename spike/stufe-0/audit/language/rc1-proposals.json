@@ -1,0 +1,17 @@
+{
+  "languageSha256": "b04147ecb95bf1985b726a0ec8b61e7de413c7ad0c045e9078930a52725ffba7",
+  "proposals": {
+    "de-DE": {
+      "base": "dc6612e59d691e4450b349418fe410e620e0aadecadf13b4bcabdfed724913d0",
+      "update": "d8f2a1797e7ef72286a9f64c7b3ad1123e67d339af7a2a3cf9260b56e8831c2d"
+    },
+    "en-US": {
+      "base": "0d9b752a55d77a465be2ebb56005bdda5520707f7604c285398a572b09cd10a8",
+      "update": "4e830c96d51a8606eb18f721582eb5adedbd71479665286dace090cc0169f009"
+    },
+    "en-GB": {
+      "base": "8c37df37492a91a0547e0629cea2b5759d15169e37737fea9970a8884b908e82",
+      "update": "3fb2bbaa2d7ed67ddb96ca7537b0c4aa7325e0e24edc7edae236ec12589242b9"
+    }
+  }
+}

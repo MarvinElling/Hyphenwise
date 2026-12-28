@@ -1,0 +1,156 @@
+[
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2039894",
+    "doi": "10.3310/KODQ0769",
+    "year": 2022,
+    "sha256": "63c53908501f053e7646925d4c2f868a1b064f2aa6e830e60fe642d394027166",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2041802",
+    "doi": "10.3310/EQAB4594",
+    "year": 2022,
+    "sha256": "dd9abff828218f8426b40c9bfe7873710362bfb74cebc4407419d3c3cd7a1a9d",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2042149",
+    "doi": "10.3310/AQXC8219",
+    "year": 2023,
+    "sha256": "da501418d347f9df7101b5d15e97275e03b146471a56736f96e86fdd0157b1d6",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2042959",
+    "doi": "10.3310/YWXQ8757",
+    "year": 2023,
+    "sha256": "2f19e85eb26e052b47fe09f8ca829abfbd301578734a922466a0f11fce87eeaf",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2044203",
+    "doi": "10.3310/GRMA6711",
+    "year": 2023,
+    "sha256": "5a85c84a3c49786396b4496d97710626c86fb270c683a23106d4405b178de84d",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2044396",
+    "doi": "10.3310/BVCF6192",
+    "year": 2023,
+    "sha256": "14afc01d79417fc7c62fcf0a09ac727d857bbe19c0f6a0bfcf81061c75fe6b53",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2044422",
+    "doi": "10.3310/VGTR7431",
+    "year": 2023,
+    "sha256": "1b770c68ca17efceba91c24233ab1421b9b8360bc937a496b05707a96858ac2a",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2044692",
+    "doi": "10.3310/JKTY6144",
+    "year": 2024,
+    "sha256": "0989cb99c984f0729f24283361e9758c7d1b05d16e3a3d0b4a24bddf52a19e0d",
+    "group": "dev"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2045431",
+    "doi": "10.3310/GJTR5006",
+    "year": 2025,
+    "sha256": "5905ddef69860796ca3cfab89c65c95fed43c603719f6a29ce9f7e91ddf30d4a",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047156",
+    "doi": "10.3310/FQLN7416",
+    "year": 2025,
+    "sha256": "94d41e2daeca3b8cf622c57ef1524ef4cac4cc38b6d35c1c7e855af69729f62f",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047294",
+    "doi": "10.3310/WTJH4379",
+    "year": 2025,
+    "sha256": "bac6ebd480ec4eb731c890ddfdf69730109cb5d15d9f8d38d6575304d0bdda72",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047481",
+    "doi": "10.3310/FNHD8546",
+    "year": 2025,
+    "sha256": "edf3c65d55f58892e7229b9fbdd663561be7858d2f7fe0c67d691e7d9515d4df",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047495",
+    "doi": "10.3310/KKDS6622",
+    "year": 2025,
+    "sha256": "394b9101fbad80fb4ab6ee0f138f3a13edd5d4c4715f504e9c442ac82a8cae90",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047551",
+    "doi": "10.3310/MBCV1794",
+    "year": 2026,
+    "sha256": "618b2bbf781fa6a079a83fb4b733b5e59838552ea42193bae9938e6e509b7e73",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047605",
+    "doi": "10.3310/FWXV5380",
+    "year": 2025,
+    "sha256": "8e4b10a5c0f8827506e152974af419b5a5797692a0406d44fa5aec25a9049d77",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047751",
+    "doi": "10.3310/RNDH1135",
+    "year": 2025,
+    "sha256": "89b030ac80bc03da8968bc0adc775f19f3bb3ec37621dfd09479020f7c6e9c75",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2047835",
+    "doi": "10.3310/YTUB8251",
+    "year": 2025,
+    "sha256": "c6c947683959f7b4ea771444c4f55e6403fefcc17219829f02ca1ee7d3664f1f",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2048486",
+    "doi": "10.3310/GJTI2327",
+    "year": 2025,
+    "sha256": "4a9ea1794e286c1e444b686e62ca2dd2ea1083d71970dc669bc531b713d1302c",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2048487",
+    "doi": "10.3310/MPRT2139",
+    "year": 2025,
+    "sha256": "b2457b97ab1df96778597080e6f056e271f361cf152c6f1fccac1f54b4171ec4",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2048503",
+    "doi": "10.3310/JHFR0841",
+    "year": 2025,
+    "sha256": "ffc43c35a4324565b2b52459ee33299b5126bb4522737b1bb6e4b508dde98eba",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2049177",
+    "doi": "10.3310/GJLD2428",
+    "year": 2026,
+    "sha256": "46152aabbdc0f8a10d184148c953f41cf5cf91be987973e1e4dafe9d587e6bba",
+    "group": "test"
+  },
+  {
+    "url": "https://njl-admin.nihr.ac.uk/document/download/2049362",
+    "doi": "10.3310/GJEG0718",
+    "year": 2025,
+    "sha256": "d1106c9e344565718f13cc07b0d768e5ac4d0191725c4128cfff894d4dbc3142",
+    "group": "test"
+  }
+]

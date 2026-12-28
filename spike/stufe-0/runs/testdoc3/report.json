@@ -1,0 +1,137 @@
+{
+ "run": "setzen",
+ "stage": "fertig",
+ "statuses": {
+  "ausgelassen:ueberschrift": 14,
+  "ausgelassen:nicht-nur-text": 14,
+  "geplant": 63,
+  "keine-trennung": 2
+ },
+ "linesByStatus": {
+  "ausgelassen:ueberschrift": 14,
+  "ausgelassen:nicht-nur-text": 158,
+  "geplant": 838,
+  "keine-trennung": 10
+ },
+ "tableStatuses": {},
+ "ideal": 409,
+ "userShyLineEnds": 0,
+ "noWidth": {
+  "count": 0,
+  "fonts": {}
+ },
+ "failed": [],
+ "hyphensPlanned": 410,
+ "warnings": [],
+ "tabs": 1,
+ "tables": 0,
+ "pageWidth": 595.2755905511812,
+ "marginRight": 70.85,
+ "pages": 25,
+ "unsupportedPages": 0,
+ "pdfBytes": 399645,
+ "readMs": 531,
+ "linesTotal": 1118,
+ "scales": {
+  "AAAAAA+ArialMT@9.00": 1.0000000000000022,
+  "BAAAAA+Arial-BoldMT@16.00": 0.9997564748841486,
+  "AAAAAA+ArialMT@11.00": 0.9992897582147183,
+  "AAAAAA+ArialMT@8.00": 0.9990234108108041,
+  "CAAAAA+TimesNewRomanPS-BoldMT@16.00": 0.9997564748841518,
+  "DAAAAA+TimesNewRomanPSMT@12.00": 1,
+  "EAAAAA+Lora-Bold@16.00": 0.999759363087416,
+  "FAAAAA+Lora-Regular@10.50": 0.9999956431026019,
+  "AAAAAA+ArialMT@6.60": 0.9996433075107063,
+  "AAAAAA+ArialMT@5.40": 0.9982639306658515
+ },
+ "linesMatched": 1020,
+ "linesPassedGate": 848,
+ "linesNotPlanned": 0,
+ "paragraphsUnmatched": 0,
+ "planMs": 479,
+ "paragraphsPlanned": 63,
+ "applied": 410,
+ "applySkipped": 0,
+ "applyFailed": 0,
+ "verify": {
+  "paragraphs": 63,
+  "ok": 63,
+  "keep": 410,
+  "drop": 0,
+  "midLine": 0,
+  "loneFragment": 0,
+  "unmatched": 0
+ },
+ "final": {
+  "hyphens": 410,
+  "hyphensVerified": 410,
+  "midLine": 0,
+  "loneFragment": 0,
+  "unmatched": 0,
+  "pages": {
+   "1": 21,
+   "2": 24,
+   "3": 16,
+   "4": 21,
+   "5": 13,
+   "6": 22,
+   "7": 18,
+   "8": 18,
+   "9": 9,
+   "10": 10,
+   "11": 17,
+   "12": 11,
+   "13": 20,
+   "14": 16,
+   "15": 17,
+   "16": 11,
+   "17": 22,
+   "18": 21,
+   "19": 23,
+   "20": 20,
+   "21": 17,
+   "22": 22,
+   "23": 21
+  }
+ },
+ "rangesNow": 410,
+ "probeRangesNow": 0,
+ "softHyphensAdded": 0,
+ "idealCounted": 409,
+ "coverage": 100,
+ "coverageEstimate": 100,
+ "calls": [
+  {
+   "name": "countLeftovers",
+   "ms": 0
+  },
+  {
+   "name": "getSnapshot",
+   "ms": 0,
+   "serverMs": 0
+  },
+  {
+   "name": "exportPdf",
+   "ms": 1,
+   "serverMs": 0
+  },
+  {
+   "name": "applyHyphens",
+   "ms": 2,
+   "serverMs": 0
+  },
+  {
+   "name": "exportPdf",
+   "ms": 1,
+   "serverMs": 0
+  },
+  {
+   "name": "countLeftovers",
+   "ms": 0
+  }
+ ],
+ "exports": 2,
+ "writes": 1,
+ "totalMs": 1369,
+ "ok": true
+}

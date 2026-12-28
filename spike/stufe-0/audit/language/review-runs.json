@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "build": "cfc24b88",
+  "languageSha256": "b04147ecb95bf1985b726a0ec8b61e7de413c7ad0c045e9078930a52725ffba7",
+  "indexSha256": "a85a458ea876ec028c7d64a0a58a5d4012d34338fe3929794852192165aa88d8",
+  "runs": [
+    {
+      "locale": "de-DE",
+      "firstMs": 16282,
+      "gateMs": 16802,
+      "applyMs": 32927,
+      "removeMs": 28719,
+      "pages": 52,
+      "marks": 845,
+      "sample": 822,
+      "hitsSha256": "c0388eb67b6d31830941756072861e66c67e47fab20601b749c6f6532b2f2db4",
+      "review": {
+        "before": 897,
+        "selected": 52,
+        "categories": {
+          "person": 35,
+          "place": 6,
+          "compound": 9,
+          "control": 2
+        }
+      },
+      "actual": {
+        "compound": {
+          "total": 400,
+          "exact": 390,
+          "adjacent": 0,
+          "other": 0,
+          "whole": 10
+        },
+        "person": {
+          "total": 200,
+          "split": 19,
+          "withCue": 0
+        },
+        "place": {
+          "total": 200,
+          "split": 16,
+          "withCue": 0
+        },
+        "control": {
+          "total": 400,
+          "split": 397,
+          "unlisted": 0
+        }
+      }
+    },
+    {
+      "locale": "en-US",
+      "firstMs": 18286,
+      "gateMs": 15234,
+      "applyMs": 41143,
+      "removeMs": 30600,
+      "pages": 52,
+      "marks": 714,
+      "sample": 714,
+      "hitsSha256": "c737414c8527193ecf02e73861986ba201dd25ab722233b4ea1e659562596733",
+      "review": {
+        "before": 724,
+        "selected": 10,
+        "categories": {
+          "person": 8,
+          "place": 0,
+          "compound": 0,
+          "control": 2
+        }
+      },
+      "actual": {
+        "compound": {
+          "total": 400,
+          "exact": 358,
+          "adjacent": 1,
+          "other": 1,
+          "whole": 40
+        },
+        "person": {
+          "total": 200,
+          "split": 0,
+          "withCue": 0
+        },
+        "place": {
+          "total": 200,
+          "split": 6,
+          "withCue": 0
+        },
+        "control": {
+          "total": 400,
+          "split": 348,
+          "unlisted": 9
+        }
+      }
+    },
+    {
+      "locale": "en-GB",
+      "firstMs": 15744,
+      "gateMs": 11970,
+      "applyMs": 30582,
+      "removeMs": 39263,
+      "pages": 53,
+      "marks": 739,
+      "sample": 727,
+      "hitsSha256": "790c897c5ee2e8f6aec2b27baf68511043a6d6f22fa14d440e5492fe78d654e6",
+      "review": {
+        "before": 747,
+        "selected": 8,
+        "categories": {
+          "person": 6,
+          "place": 0,
+          "compound": 0,
+          "control": 2
+        }
+      },
+      "actual": {
+        "compound": {
+          "total": 400,
+          "exact": 372,
+          "adjacent": 0,
+          "other": 0,
+          "whole": 28
+        },
+        "person": {
+          "total": 200,
+          "split": 0,
+          "withCue": 0
+        },
+        "place": {
+          "total": 200,
+          "split": 6,
+          "withCue": 0
+        },
+        "control": {
+          "total": 400,
+          "split": 349,
+          "unlisted": 81
+        }
+      }
+    }
+  ]
+}

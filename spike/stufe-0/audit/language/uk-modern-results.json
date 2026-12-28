@@ -1,0 +1,52 @@
+{
+  "languageSha256": "6e58e4c18e3988cfe474409f87b37b356363e64330faa8249c93a3659870d2fe",
+  "dev": {
+    "words": 75,
+    "pairs": 83,
+    "before": 59,
+    "after": 67,
+    "gained": 8,
+    "lost": 0,
+    "absentInUS": {
+      "pairs": 4,
+      "before": 2,
+      "after": 2,
+      "gained": 0,
+      "lost": 0
+    },
+    "offeredBefore": 178,
+    "offeredAfter": 189,
+    "decisionsSha256": "6081c2630d87d86a515e47b781e0a73827fe957a1c9606b6034144249f78915f"
+  },
+  "test": {
+    "words": 240,
+    "pairs": 271,
+    "before": 181,
+    "after": 185,
+    "gained": 4,
+    "lost": 0,
+    "absentInUS": {
+      "pairs": 13,
+      "before": 5,
+      "after": 5,
+      "gained": 0,
+      "lost": 0
+    },
+    "offeredBefore": 485,
+    "offeredAfter": 491,
+    "decisionsSha256": "bf2ce8caf2343e9e901b686156b023b463bd239b867e1ece8271fb0971afdb93"
+  },
+  "vocabulary": {
+    "words": 103286,
+    "changed": 399,
+    "added": 399,
+    "lost": 1,
+    "adjacent": 315,
+    "usChanges": 0,
+    "moby": {
+      "comparable": 322,
+      "supported": 322
+    },
+    "changesSha256": "46fdf7d73c59c14b46dac2a548e94b74aa255b5461ccbbdcdc9972b991f04ec1"
+  }
+}

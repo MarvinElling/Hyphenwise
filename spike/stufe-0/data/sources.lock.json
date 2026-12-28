@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "repo": "hyphenation/tex-hyphen",
+  "commit": "6d38cfcb04af70a57607bd8f698938755f1b68b3",
+  "directory": "hyph-utf8/tex/generic/hyph-utf8/patterns/tex",
+  "packages": {
+    "de-DE": {
+      "tag": "de-1996",
+      "sha256": "374ad1ce3263f8a2791ec070ef9b516c532dae64456f3fb656e617e8ae53a9d3",
+      "upstreamVersion": "2024-02-28",
+      "licence": "MIT",
+      "alphabet": "abcdefghijklmnopqrstuvwxyzßàáâäçèéêëíïñóôöü",
+      "leftMin": 2, "rightMin": 2, "count": 36709, "exceptionCount": 0
+    },
+    "en-US": {
+      "tag": "en-us",
+      "sha256": "f4ffcd96c5cbc886bdad23f95dcae8edc3cd3620eae62f7946eceda97c4e68f8",
+      "upstreamVersion": "2005-05-30",
+      "licence": "LicenseRef-Kuiken",
+      "alphabet": "abcdefghijklmnopqrstuvwxyz",
+      "leftMin": 2, "rightMin": 3, "count": 4938, "exceptionCount": 14
+    },
+    "en-GB": {
+      "tag": "en-gb",
+      "sha256": "e95bb4ab350f620c41c231c4785d7bdb4f91949d3e631b30e08b3ead3c340a52",
+      "upstreamVersion": "1.0a (2005-10-18)",
+      "licence": "MIT",
+      "alphabet": "abcdefghijklmnopqrstuvwxyz",
+      "leftMin": 2, "rightMin": 3, "count": 8527, "exceptionCount": 8
+    }
+  }
+}

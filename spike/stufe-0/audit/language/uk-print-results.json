@@ -1,0 +1,60 @@
+{
+  "documents": 21,
+  "pages": 3290,
+  "observed": 1764,
+  "pairs": 1332,
+  "words": 1094,
+  "sha256": "a2ddff76286a1345848d8f67c1dc83c464c9fd2b43af918536271b2424c5286a",
+  "results": {
+    "all": {
+      "pairs": 1332,
+      "words": 1094,
+      "gbOffered": 2111,
+      "usOffered": 2162,
+      "both": 1045,
+      "gbOnly": 54,
+      "usOnly": 184,
+      "neither": 49
+    },
+    "eligible": {
+      "pairs": 1326,
+      "words": 1088,
+      "gbOffered": 2111,
+      "usOffered": 2162,
+      "both": 1045,
+      "gbOnly": 54,
+      "usOnly": 184,
+      "neither": 43
+    },
+    "multipleDocuments": {
+      "pairs": 560,
+      "words": 469,
+      "gbOffered": 925,
+      "usOffered": 948,
+      "both": 460,
+      "gbOnly": 19,
+      "usOnly": 73,
+      "neither": 8
+    },
+    "unambiguousMoby": {
+      "pairs": 985,
+      "words": 797,
+      "gbOffered": 1557,
+      "usOffered": 1611,
+      "both": 775,
+      "gbOnly": 40,
+      "usOnly": 140,
+      "neither": 30
+    },
+    "positionMissingInMoby": {
+      "pairs": 55,
+      "words": 54,
+      "gbOffered": 122,
+      "usOffered": 126,
+      "both": 3,
+      "gbOnly": 22,
+      "usOnly": 9,
+      "neither": 21
+    }
+  }
+}
